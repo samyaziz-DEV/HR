@@ -244,7 +244,6 @@
             z-index: 50;
         }
 
-        /* جرس الإشعارات والقائمة المنسدلة */
         .bell-wrapper { position: relative; }
         .bell-dot {
             position: absolute;
@@ -931,7 +930,6 @@
                             <input type="number" step="any" id="gLng" class="clean-input" placeholder="Longitude">
                         </div>
 
-                        <!-- الخريطة التفاعلية لتحديد النطاق -->
                         <div id="geofenceMap" style="height: 320px; width: 100%; border-radius: 16px; margin-bottom: 14px; border: 1.5px solid var(--border-line); z-index: 1;"></div>
 
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1122,15 +1120,50 @@
         let approveReqId = null;
         let finModalMode = 'PENALTY';
 
-        // متتبع الإشعارات والجرس
         let knownLogSignatures = null;
         let unreadNotifs = 0;
         let liveNotifHistory = [];
 
-        // متغيرات الخريطة التفاعلية
         let adminMap = null;
         let officeMarker = null;
         let officeCircle = null;
+
+        // ================= حفظ واسترجاع الجلسة عند الريفريش =================
+        function saveCurrentSession() {
+            if (!activeUser) return;
+            localStorage.setItem('hrs_saved_session', JSON.stringify({
+                user: activeUser,
+                companyCode: currentCompany.company_code
+            }));
+        }
+
+        async function restoreSessionOnRefresh() {
+            const raw = localStorage.getItem('hrs_saved_session');
+            if (!raw) return;
+
+            try {
+                const session = JSON.parse(raw);
+                if (!session || !session.user) return;
+
+                activeUser = session.user;
+                currentCompany.company_code = session.companyCode || 'MAIN';
+
+                document.getElementById('loginView').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+
+                if (activeUser.role === 'superadmin') {
+                    buildNav();
+                    await loadSuperAdminData();
+                } else {
+                    await syncCloud();
+                    buildNav();
+                    if (syncInterval) clearInterval(syncInterval);
+                    syncInterval = setInterval(syncCloud, 7000);
+                }
+            } catch (e) {
+                localStorage.removeItem('hrs_saved_session');
+            }
+        }
 
         // ================= شاشة Super Admin =================
         async function loadSuperAdminData() {
@@ -1303,7 +1336,11 @@
                         applyFilters();
                     } else if (activeUser.role === 'employee') {
                         const me = db.users.find(u => u.id === activeUser.id && u.role === 'employee');
-                        if (me) { activeUser = me; renderEmpDashboard(); }
+                        if (me) {
+                            activeUser = me;
+                            saveCurrentSession();
+                            renderEmpDashboard();
+                        }
                     }
                 }
                 return true;
@@ -1313,14 +1350,12 @@
             }
         }
 
-        // معالجة إشعارات الخروج والعودة والطلبات في جرس الإشعارات
         function processOwnerNotifications(logs, reqs) {
             const currentSigs = new Set();
             logs.forEach(l => currentSigs.add(`LOG_${l.id}_${l.returnTime}`));
             reqs.filter(r => r.status === 'PENDING').forEach(r => currentSigs.add(`REQ_${r.id}`));
 
             if (knownLogSignatures === null) {
-                // أول تحميل: بناء قائمة الإشعارات الموجودة
                 knownLogSignatures = currentSigs;
                 liveNotifHistory = [];
                 [...logs].reverse().slice(0, 15).forEach(l => {
@@ -1334,7 +1369,6 @@
                 return;
             }
 
-            // اكتشاف أي حركة خروج أو عودة أو طلب جديد
             logs.forEach(l => {
                 const sig = `LOG_${l.id}_${l.returnTime}`;
                 if (!knownLogSignatures.has(sig)) {
@@ -1429,6 +1463,9 @@
 
             if (code === SUPER_ADMIN.code && u === SUPER_ADMIN.user && p === SUPER_ADMIN.pass) {
                 activeUser = { id: 0, name: "Samy Aziz (Platform Owner)", role: "superadmin" };
+                currentCompany.company_code = "MASTER";
+                saveCurrentSession();
+
                 document.getElementById('loginView').style.display = 'none';
                 document.getElementById('mainApp').style.display = 'block';
                 buildNav();
@@ -1460,6 +1497,8 @@
             }
 
             activeUser = found;
+            saveCurrentSession();
+
             document.getElementById('loginView').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             buildNav();
@@ -1472,6 +1511,7 @@
             if (timerId) clearInterval(timerId);
             if (watchId) navigator.geolocation.clearWatch(watchId);
             if (syncInterval) clearInterval(syncInterval);
+            localStorage.removeItem('hrs_saved_session');
             activeUser = null;
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginView').style.display = 'flex';
@@ -1810,7 +1850,7 @@
             document.getElementById('gRad').value = currentCompany.radius;
         }
 
-        // ================= منطق الموظف (عداد الوردية + الأوفرتايم التلقائي كـ Request) =================
+        // ================= منطق الموظف =================
         function renderEmpDashboard() {
             const p = calcPay(activeUser);
             document.getElementById('empNetPay').innerText = `${p.net} EGP`;
@@ -1842,7 +1882,6 @@
                     const s = String(sec % 60).padStart(2, '0');
                     document.getElementById('empClock').innerText = `${h}:${m}:${s}`;
 
-                    // تنبيه حي للموظف إذا تجاوز 9 ساعات وبدأ عد الأوفرتايم
                     const nineHoursSec = 9 * 3600;
                     if (sec > nineHoursSec) {
                         const extraMins = Math.floor((sec - nineHoursSec) / 60);
@@ -1918,7 +1957,6 @@
                 bIn.disabled = true;
             }
 
-            // التتبع الصامت الدائم في السحابة بدون تدخل الموظف
             if (activeUser.isCheckedIn) {
                 const today = new Date().toISOString().slice(0, 10);
                 await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
@@ -1960,6 +1998,7 @@
             activeUser.isCheckedIn = true;
             activeUser.inZone = true;
             localStorage.setItem(`hrs_ts_${activeUser.id}`, Date.now().toString());
+            saveCurrentSession();
             await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
                 method: "PATCH",
                 body: JSON.stringify({ is_checked_in: true, in_zone: true })
@@ -1968,7 +2007,6 @@
             refreshGps();
         }
 
-        // عند الانصراف: إذا تجاوز 9 ساعات، يُرسل الأوفرتايم تلقائياً كـ Request للأدمن للموافقة عليه
         async function empCheckOut() {
             const startTs = parseInt(localStorage.getItem(`hrs_ts_${activeUser.id}`));
             let autoOtCreated = false;
@@ -2001,6 +2039,7 @@
 
             localStorage.removeItem(`hrs_ts_${activeUser.id}`);
             activeUser.isCheckedIn = false;
+            saveCurrentSession();
 
             await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
                 method: "PATCH",
@@ -2250,6 +2289,7 @@
         }
 
         applyLang();
+        restoreSessionOnRefresh();
     </script>
 </body>
 </html>
