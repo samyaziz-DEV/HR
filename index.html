@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#2563eb">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>HR Solutions | Enterprise Multi-Company Platform</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -178,6 +177,7 @@
         .btn:disabled { opacity: 0.45; cursor: not-allowed; }
         .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
         .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+        .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
         .btn-rose { background: var(--rose); color: #fff; border-color: var(--rose); }
         .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
         .btn-wa { background: #25D366; color: #fff; border-color: #25D366; }
@@ -290,6 +290,7 @@
         }
         .notif-item.exit { border-inline-start-color: var(--rose); background: #fef2f2; }
         .notif-item.enter { border-inline-start-color: var(--emerald); background: #f0fdf4; }
+        .notif-item.warn { border-inline-start-color: var(--amber); background: #fffbeb; }
 
         .live-toast-banner {
             display: none;
@@ -308,6 +309,11 @@
             background: #f0fdf4;
             border-color: var(--emerald);
             color: #065f46;
+        }
+        .live-toast-banner.expiry-warn {
+            background: #fffbeb;
+            border-color: var(--amber);
+            color: #92400e;
         }
 
         .filter-bar {
@@ -395,8 +401,25 @@
             z-index: 1000; align-items: center; justify-content: center; padding: 14px;
         }
         .modal-card {
-            background: #fff; border-radius: 20px; width: 100%; max-width: 440px; padding: 22px;
+            background: #fff; border-radius: 20px; width: 100%; max-width: 480px; padding: 22px;
             box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        /* تصميم الفاتورة الرسمية للطباعة */
+        .invoice-paper {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 13px;
+            line-height: 1.85;
+            color: #0f172a;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printableInvoiceArea, #printableInvoiceArea * { visibility: visible; }
+            #printableInvoiceArea { position: fixed; left: 0; top: 0; width: 100%; padding: 24px; }
+            .no-print { display: none !important; }
         }
 
         .mobile-dock {
@@ -535,6 +558,18 @@
                     </div>
                 </header>
 
+                <!-- بانر تنبيه انتهاء الاشتراك للأونر قبلها بـ 7 أيام -->
+                <div id="subscriptionWarningBanner" class="live-toast-banner expiry-warn">
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span id="subscriptionWarningText">تنبيه: عقد الاشتراك الخاص بشركتك أوشك على الانتهاء!</span>
+                    </div>
+                    <a id="renewContactBtn" href="#" target="_blank" class="btn btn-amber" style="padding: 5px 12px; font-size: 12px; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp"></i> تجديد الاشتراك
+                    </a>
+                </div>
+
+                <!-- بانر تنبيه خروج/عودة الموظفين -->
                 <div id="ownerLiveAlertBanner" class="live-toast-banner">
                     <div>
                         <i id="ownerLiveAlertIcon" class="fa-solid fa-triangle-exclamation"></i>
@@ -575,60 +610,165 @@
                     </div>
                 </div>
 
-                <!-- ==================== 0. شاشتك الخاصة (Super Admin + إدارة الاشتراكات) ==================== -->
-                <section id="superAdminPane" class="section-pane">
+                <!-- ==================== 0. شاشات Super Admin المستقلة (الشركات + العقود والفواتير والتقارير) ==================== -->
+                <!-- تبويب 1: إدارة الشركات -->
+                <section id="saCompaniesPane" class="section-pane">
                     <div class="kpi-row">
                         <div class="light-glass kpi-card">
-                            <span>إجمالي الشركات / الأماكن</span>
+                            <span>إجمالي الشركات المسجلة</span>
                             <h2 style="color: var(--purple);" id="saTotalCompanies">0</h2>
-                            <small style="color: var(--purple);">Active SaaS Tenants</small>
+                            <small style="color: var(--purple);">Registered Companies</small>
                         </div>
                         <div class="light-glass kpi-card">
-                            <span>إجمالي الموظفين على المنصة</span>
+                            <span>إجمالي الموظفين بالمنصة</span>
                             <h2 style="color: var(--primary);" id="saTotalEmps">0</h2>
-                            <small style="color: var(--emerald);">Across All Companies</small>
+                            <small style="color: var(--emerald);">Active Workforce</small>
+                        </div>
+                        <div class="light-glass kpi-card">
+                            <span>إجمالي الإيرادات المحصلة (Paid)</span>
+                            <h2 style="color: var(--emerald);" id="saTotalRevenue">0 EGP</h2>
+                            <small style="color: var(--emerald);">Confirmed Invoices</small>
+                        </div>
+                        <div class="light-glass kpi-card">
+                            <span>فواتير معلقة / غير مدفوعة</span>
+                            <h2 style="color: var(--rose);" id="saUnpaidTotal">0 EGP</h2>
+                            <small style="color: var(--rose);">Blocked Until Paid</small>
                         </div>
                     </div>
 
                     <div class="light-glass card-panel">
                         <div class="panel-header">
-                            <h3><i class="fa-solid fa-building-shield" style="color: var(--purple);"></i> <span>إنشاء مكان / شركة جديدة وتحديد الباقة والاشتراك</span></h3>
+                            <h3><i class="fa-solid fa-building-user" style="color: var(--purple);"></i> <span>تسجيل شركة / عميل جديد في المنصة</span></h3>
                         </div>
                         <div class="form-grid">
-                            <input type="text" id="saCompCode" class="clean-input" placeholder="كود المكان (مثال: NOUR10)">
-                            <input type="text" id="saCompName" class="clean-input" placeholder="اسم المكان / الشركة">
-                            <input type="email" id="saOwnerEmail" class="clean-input" placeholder="إيميل الأونر">
+                            <input type="text" id="saCompCode" class="clean-input" placeholder="كود الشركة (مثال: NOUR10)">
+                            <input type="text" id="saCompName" class="clean-input" placeholder="اسم الشركة / المكان">
+                            <input type="email" id="saOwnerEmail" class="clean-input" placeholder="إيميل الأونر الحقيقي">
                             <input type="tel" id="saOwnerPhone" class="clean-input" placeholder="واتساب الأونر (2010...)">
                         </div>
                         <div class="form-grid">
                             <input type="text" id="saAdminUser" class="clean-input" placeholder="اسم دخول الأونر">
                             <input type="text" id="saAdminPass" class="clean-input" placeholder="كلمة مرور الأونر">
-                            <input type="number" id="saMaxEmps" class="clean-input" placeholder="الحد الأقصى للموظفين (مثال: 20)" value="20">
-                            <input type="date" id="saExpiryDate" class="clean-input" title="تاريخ انتهاء الاشتراك">
+                            <button class="btn btn-purple" onclick="createCompanyOnly()">
+                                <i class="fa-solid fa-plus-circle"></i> تسجيل بيانات الشركة
+                            </button>
                         </div>
-                        <button class="btn btn-purple" onclick="createCompanyBySuperAdmin()">
-                            <i class="fa-solid fa-plus-circle"></i> إنشاء الشركة وتفعيل الاشتراك
-                        </button>
                     </div>
 
                     <div class="light-glass card-panel">
                         <div class="panel-header">
-                            <h3><i class="fa-solid fa-list-check" style="color: var(--primary);"></i> <span>إدارة الشركات والاشتراكات والباقات</span></h3>
+                            <h3><i class="fa-solid fa-building-circle-check" style="color: var(--primary);"></i> <span>قائمة الشركات وحالة تفعيلها</span></h3>
                         </div>
                         <div class="table-wrap">
                             <table>
                                 <thead>
                                     <tr>
                                         <th>الكود</th>
-                                        <th>اسم المكان</th>
+                                        <th>الشركة</th>
                                         <th>الأونر (يوزر / باسورد)</th>
                                         <th>الموظفين / الباقة</th>
-                                        <th>انتهاء الاشتراك</th>
-                                        <th>حالة الاشتراك</th>
-                                        <th>تحكم</th>
+                                        <th>فترة العقد</th>
+                                        <th>الحالة</th>
+                                        <th>إجراءات</th>
                                     </tr>
                                 </thead>
                                 <tbody id="saCompaniesTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تبويب 2: قسم العقود والاشتراكات والفواتير (منفصل تماماً) -->
+                <section id="saContractsPane" class="section-pane">
+                    <div class="light-glass card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-file-signature" style="color: var(--emerald);"></i> <span>إنشاء عقد اشتراك جديد وإصدار فاتورة</span></h3>
+                        </div>
+                        <div class="form-grid">
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>اختر الشركة:</label>
+                                <select id="subCompSelect" class="clean-select"></select>
+                            </div>
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>بداية العقد (من تاريخ):</label>
+                                <input type="date" id="subStartDate" class="clean-input">
+                            </div>
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>نهاية العقد (إلى تاريخ):</label>
+                                <input type="date" id="subEndDate" class="clean-input">
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>الحد الأقصى للموظفين:</label>
+                                <input type="number" id="subMaxEmps" class="clean-input" value="20">
+                            </div>
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>قيمة العقد (EGP):</label>
+                                <input type="number" id="subAmount" class="clean-input" placeholder="مثال: 1500">
+                            </div>
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <label>حالة الدفع الآن:</label>
+                                <select id="subPayStatus" class="clean-select">
+                                    <option value="UNPAID">غير مدفوع (محظور لحين السداد)</option>
+                                    <option value="PAID">مدفوع (تفعيل فوري)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-emerald" onclick="createContractAndInvoice()">
+                            <i class="fa-solid fa-file-invoice-dollar"></i> إصدار العقد والفاتورة
+                        </button>
+                    </div>
+
+                    <div class="light-glass card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-receipt" style="color: var(--primary);"></i> <span>سجل العقود والفواتير (الطباعة، التحصيل، وتنبيهات الانتهاء)</span></h3>
+                            <button class="btn" style="padding: 6px 12px; font-size: 12px;" onclick="exportSuperAdminCSV()">
+                                <i class="fa-solid fa-download"></i> تصدير تقرير الفواتير CSV
+                            </button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الفاتورة</th>
+                                        <th>الشركة (الكود)</th>
+                                        <th>مدة العقد (من - إلى)</th>
+                                        <th>المتبقي</th>
+                                        <th>المبلغ</th>
+                                        <th>حالة الدفع</th>
+                                        <th>الفاتورة والتفعيل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="saInvoicesTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- تبويب 3: تقارير الشركات الشاملة -->
+                <section id="saReportsPane" class="section-pane">
+                    <div class="light-glass card-panel">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-chart-line" style="color: var(--purple);"></i> <span>التقرير المالي والتشغيلي الشامل لكل شركة</span></h3>
+                            <button class="btn" style="padding: 6px 12px; font-size: 12px;" onclick="exportSuperAdminCSV()">
+                                <i class="fa-solid fa-file-excel"></i> تحميل التقرير الشامل
+                            </button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الشركة</th>
+                                        <th>بيانات التواصل</th>
+                                        <th>الموظفين المسجلين</th>
+                                        <th>عدد العقود</th>
+                                        <th>إجمالي المدفوع (Paid)</th>
+                                        <th>المستحق / غير المدفوع</th>
+                                        <th>حالة الحساب</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="saCompanySummaryTable"></tbody>
                             </table>
                         </div>
                     </div>
@@ -1006,7 +1146,7 @@
         </div>
     </div>
 
-    <!-- مودال Payslip -->
+    <!-- مودال Payslip الموظف -->
     <div class="modal-bg" id="slipModal">
         <div class="modal-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -1022,8 +1162,28 @@
         </div>
     </div>
 
+    <!-- مودال فاتورة الاشتراك الرسمية (للطباعة والإرسال للأونر) -->
+    <div class="modal-bg" id="contractInvoiceModal">
+        <div class="modal-card" id="printableInvoiceArea">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <div>
+                    <h3 style="font-weight: 900; color: var(--primary);">HR Solutions</h3>
+                    <small style="color: var(--text-muted);">SaaS Subscription Contract & Invoice</small>
+                </div>
+                <span id="invStatusTag" class="tag t-green">PAID</span>
+            </div>
+            <div id="contractInvoiceBody" class="invoice-paper"></div>
+            <div class="no-print" style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة / PDF</button>
+                <a id="invWaLink" href="#" target="_blank" class="btn btn-wa" style="flex: 1; text-decoration: none;"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+                <a id="invMailLink" href="#" class="btn" style="flex: 1; text-decoration: none;"><i class="fa-solid fa-envelope"></i> إيميل</a>
+                <button class="btn btn-rose" onclick="closeModals()">X</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ================= PWA Manifest الديناميكي لتثبيت التطبيق على الموبايل =================
+        // ================= PWA Manifest الديناميكي =================
         (function setupDynamicPWA() {
             const manifest = {
                 name: "HR Solutions",
@@ -1069,10 +1229,10 @@
         const SUPER_ADMIN = {
             code: "MASTER",
             user: "samyaziz",
-            pass: "Samy@2026"
+            pass: "Samy@2026",
+            supportPhone: "201008600748"
         };
 
-        // توليد بصمة ثابتة للجهاز لمنع مشاركة الحساب بين الموظفين
         function getBrowserDeviceId() {
             let did = null;
             try { did = localStorage.getItem('hrs_device_fp'); } catch(e) {}
@@ -1102,7 +1262,7 @@
             return text ? JSON.parse(text) : [];
         }
 
-        // ================= الترجمة الكاملة (عربي / إنجليزي) =================
+        // ================= الترجمة =================
         const I18N = {
             ar: {
                 installApp: "تثبيت التطبيق",
@@ -1211,11 +1371,17 @@
             lng: 31.2357,
             radius: 150,
             max_employees: 50,
+            start_date: "2026-01-01",
             expiry_date: "2027-12-31",
+            contract_amount: 0,
             is_active: true
         };
 
         let db = { users: [], requests: [], silentLogs: [] };
+        let saAllCompanies = [];
+        let saAllEmployees = [];
+        let saAllInvoices = [];
+
         let activeUser = null;
         let timerId = null;
         let watchId = null;
@@ -1232,7 +1398,7 @@
         let officeMarker = null;
         let officeCircle = null;
 
-        // ================= حفظ واسترجاع الجلسة عند الريفريش =================
+        // ================= حفظ واسترجاع الجلسة =================
         function saveCurrentSession() {
             if (!activeUser) return;
             const payload = JSON.stringify({
@@ -1291,24 +1457,44 @@
             }
         }
 
-        // ================= شاشة Super Admin وإدارة الاشتراكات =================
+        // ================= شاشات Super Admin المستقلة (الشركات + العقود والفواتير والتقارير) =================
         async function loadSuperAdminData() {
-            const [allComps, allEmps] = await Promise.all([
+            const [allComps, allEmps, allInvs] = await Promise.all([
                 sbFetch("hr_companies?select=*&order=id.desc"),
-                sbFetch("hr_employees?select=id,company_code")
+                sbFetch("hr_employees?select=id,company_code"),
+                sbFetch("hr_subscriptions?select=*&order=id.desc")
             ]);
 
-            document.getElementById('saTotalCompanies').innerText = (allComps || []).length;
-            document.getElementById('saTotalEmps').innerText = (allEmps || []).length;
+            saAllCompanies = allComps || [];
+            saAllEmployees = allEmps || [];
+            saAllInvoices = allInvs || [];
+
+            let paidRev = 0, unpaidRev = 0;
+            saAllInvoices.forEach(inv => {
+                if (inv.payment_status === 'PAID') paidRev += Number(inv.amount) || 0;
+                else unpaidRev += Number(inv.amount) || 0;
+            });
+
+            document.getElementById('saTotalCompanies').innerText = saAllCompanies.length;
+            document.getElementById('saTotalEmps').innerText = saAllEmployees.length;
+            document.getElementById('saTotalRevenue').innerText = `${paidRev.toLocaleString()} EGP`;
+            document.getElementById('saUnpaidTotal').innerText = `${unpaidRev.toLocaleString()} EGP`;
+
+            // تعبئة قائمة الشركات في تبويب العقود
+            const compSel = document.getElementById('subCompSelect');
+            compSel.innerHTML = saAllCompanies.map(c => `<option value="${c.company_code}">${c.company_name} (${c.company_code})</option>`).join('');
 
             const today = new Date().toISOString().slice(0, 10);
+
+            // 1. جدول الشركات
             const tbody = document.getElementById('saCompaniesTable');
             tbody.innerHTML = '';
-            (allComps || []).forEach(c => {
-                const empCount = (allEmps || []).filter(e => e.company_code === c.company_code).length;
+            saAllCompanies.forEach(c => {
+                const empCount = saAllEmployees.filter(e => e.company_code === c.company_code).length;
                 const maxE = c.max_employees || 20;
-                const exp = c.expiry_date || '2027-12-31';
-                const active = c.is_active !== false && exp >= today;
+                const startD = c.start_date || '2026-01-01';
+                const expD = c.expiry_date || '2027-12-31';
+                const active = c.is_active !== false && expD >= today;
 
                 tbody.innerHTML += `
                     <tr>
@@ -1316,32 +1502,80 @@
                         <td><strong>${c.company_name}</strong><br><small style="color:var(--text-muted)">${c.owner_email}</small></td>
                         <td><code>${c.admin_user}</code> / <code>${c.admin_pass}</code></td>
                         <td><strong>${empCount} / ${maxE}</strong></td>
-                        <td>${exp}</td>
-                        <td><span class="tag ${active ? 't-green' : 't-red'}">${active ? 'نشط (Active)' : 'موقوف / منتهي'}</span></td>
+                        <td><small>${startD} ➔ ${expD}</small></td>
+                        <td><span class="tag ${active ? 't-green' : 't-red'}">${active ? 'مفعل (Active)' : 'محظور / منتهي'}</span></td>
                         <td style="display:flex;gap:5px;">
-                            <button class="btn ${active ? 'btn-amber' : 'btn-emerald'}" style="padding:4px 9px;font-size:11px;" onclick="toggleCompanyStatus('${c.company_code}', ${!active})">
-                                ${active ? 'إيقاف' : 'تفعيل'}
+                            <button class="btn ${active ? 'btn-rose' : 'btn-emerald'}" style="padding:4px 9px;font-size:11px;" onclick="toggleCompanyStatus('${c.company_code}', ${!active})">
+                                ${active ? 'حظر' : 'تفعيل'}
                             </button>
                             ${c.company_code !== 'MAIN' ? `<button class="btn btn-rose" style="padding:4px 9px;font-size:11px;" onclick="deleteCompanyBySuperAdmin('${c.company_code}')"><i class="fa-solid fa-trash"></i></button>` : ''}
                         </td>
                     </tr>`;
             });
+
+            // 2. جدول العقود والفواتير
+            const invBody = document.getElementById('saInvoicesTable');
+            invBody.innerHTML = '';
+            saAllInvoices.forEach(inv => {
+                const isPaid = inv.payment_status === 'PAID';
+                const daysLeft = Math.ceil((new Date(inv.end_date) - new Date()) / 86400000);
+                let remBadge = `<span class="tag t-green">${daysLeft} يوم</span>`;
+                if (daysLeft <= 0) remBadge = `<span class="tag t-red">منتهي</span>`;
+                else if (daysLeft <= 7) remBadge = `<span class="tag t-amber">باقي ${daysLeft} أيام!</span>`;
+
+                const remindWa = `https://wa.me/${inv.owner_phone}?text=${encodeURIComponent(`مرحباً ${inv.company_name}، تذكير بخصوص عقد اشتراك HR Solutions رقم (${inv.invoice_no}) بقيمة ${inv.amount} EGP ينتهي في ${inv.end_date}.`)}`;
+
+                invBody.innerHTML += `
+                    <tr>
+                        <td><strong>${inv.invoice_no}</strong></td>
+                        <td>${inv.company_name} <span class="tag t-blue">${inv.company_code}</span></td>
+                        <td>${inv.start_date} ➔ ${inv.end_date}</td>
+                        <td>${remBadge}</td>
+                        <td><strong>${Number(inv.amount).toLocaleString()} EGP</strong></td>
+                        <td><span class="tag ${isPaid ? 't-green' : 't-red'}">${isPaid ? 'مدفوع (Paid)' : 'غير مدفوع (Blocked)'}</span></td>
+                        <td style="display:flex;gap:5px;flex-wrap:wrap;">
+                            <button class="btn btn-primary" style="padding:4px 9px;font-size:11px;" onclick="openInvoiceModal(${inv.id})"><i class="fa-solid fa-print"></i> الفاتورة</button>
+                            ${!isPaid ? `<button class="btn btn-emerald" style="padding:4px 9px;font-size:11px;" onclick="markInvoicePaid(${inv.id}, '${inv.company_code}', '${inv.start_date}', '${inv.end_date}', ${inv.max_employees}, ${inv.amount})"><i class="fa-solid fa-check"></i> تأكيد الدفع وتفعيل</button>` : ''}
+                            ${daysLeft <= 7 ? `<a href="${remindWa}" target="_blank" class="btn btn-amber" style="padding:4px 9px;font-size:11px;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> تذكير</a>` : ''}
+                        </td>
+                    </tr>`;
+            });
+
+            // 3. جدول التقارير الشاملة لكل شركة
+            const sumBody = document.getElementById('saCompanySummaryTable');
+            sumBody.innerHTML = '';
+            saAllCompanies.forEach(c => {
+                const empCount = saAllEmployees.filter(e => e.company_code === c.company_code).length;
+                const compInvs = saAllInvoices.filter(i => i.company_code === c.company_code);
+                const cPaid = compInvs.filter(i => i.payment_status === 'PAID').reduce((s, i) => s + Number(i.amount), 0);
+                const cUnpaid = compInvs.filter(i => i.payment_status !== 'PAID').reduce((s, i) => s + Number(i.amount), 0);
+                const active = c.is_active !== false && (c.expiry_date || '2027-12-31') >= today;
+
+                sumBody.innerHTML += `
+                    <tr>
+                        <td><strong>${c.company_name}</strong> (${c.company_code})</td>
+                        <td>${c.owner_email}<br><small>${c.owner_phone}</small></td>
+                        <td>${empCount} / ${c.max_employees || 20}</td>
+                        <td>${compInvs.length} عقد</td>
+                        <td style="color:var(--emerald);font-weight:800;">${cPaid.toLocaleString()} EGP</td>
+                        <td style="color:var(--rose);font-weight:800;">${cUnpaid.toLocaleString()} EGP</td>
+                        <td><span class="tag ${active ? 't-green' : 't-red'}">${active ? 'نشط' : 'محظور'}</span></td>
+                    </tr>`;
+            });
         }
 
-        async function createCompanyBySuperAdmin() {
+        async function createCompanyOnly() {
             const code = document.getElementById('saCompCode').value.trim().toUpperCase();
             const cName = document.getElementById('saCompName').value.trim();
             const email = document.getElementById('saOwnerEmail').value.trim();
             const phone = document.getElementById('saOwnerPhone').value.trim();
             const aUser = document.getElementById('saAdminUser').value.trim().toLowerCase();
             const aPass = document.getElementById('saAdminPass').value.trim();
-            const maxEmps = parseInt(document.getElementById('saMaxEmps').value) || 20;
-            const expiry = document.getElementById('saExpiryDate').value || '2027-12-31';
 
             if (!code || !cName || !email || !aUser || !aPass) {
-                return alert("يرجى إدخال كود المكان واسمه وإيميل الأونر وبيانات الدخول");
+                return alert("يرجى إدخال كافة بيانات الشركة والأونر");
             }
-            if (code === 'MASTER') return alert("هذا الكود محجوز للإدارة العليا");
+            if (code === 'MASTER') return alert("هذا الكود محجوز");
 
             try {
                 await sbFetch("hr_companies", {
@@ -1356,9 +1590,8 @@
                         lat: 30.0444,
                         lng: 31.2357,
                         radius: 150,
-                        max_employees: maxEmps,
-                        expiry_date: expiry,
-                        is_active: true
+                        max_employees: 20,
+                        is_active: false // محظور تلقائياً لحين إنشاء عقد مدفوع له
                     }])
                 });
 
@@ -1370,18 +1603,111 @@
                 document.getElementById('saAdminPass').value = '';
 
                 await loadSuperAdminData();
-                alert(`تم إنشاء الشركة (${cName}) بنجاح!\nكود الدخول: ${code}\nيوزر الأونر: ${aUser}\nالباسورد: ${aPass}`);
+                alert(`تم تسجيل الشركة (${cName}) بنجاح! انتقل الآن لتبويب (العقود والاشتراكات) لإصدار عقد وفاتورة لها.`);
             } catch (err) {
-                alert("خطأ أثناء الإنشاء: " + err.message);
+                alert("خطأ: " + err.message);
             }
         }
 
+        async function createContractAndInvoice() {
+            const code = document.getElementById('subCompSelect').value;
+            const startD = document.getElementById('subStartDate').value;
+            const endD = document.getElementById('subEndDate').value;
+            const maxE = parseInt(document.getElementById('subMaxEmps').value) || 20;
+            const amt = parseFloat(document.getElementById('subAmount').value) || 0;
+            const paySt = document.getElementById('subPayStatus').value;
+
+            if (!code || !startD || !endD || amt <= 0) {
+                return alert("يرجى اختيار الشركة وتحديد تاريخ البداية والنهاية وقيمة العقد");
+            }
+
+            const comp = saAllCompanies.find(c => c.company_code === code);
+            const invNo = "INV-" + Date.now().toString().slice(-6);
+
+            await sbFetch("hr_subscriptions", {
+                method: "POST",
+                body: JSON.stringify([{
+                    invoice_no: invNo,
+                    company_code: code,
+                    company_name: comp ? comp.company_name : code,
+                    owner_email: comp ? comp.owner_email : '',
+                    owner_phone: comp ? comp.owner_phone : '',
+                    start_date: startD,
+                    end_date: endD,
+                    max_employees: maxE,
+                    amount: amt,
+                    payment_status: paySt
+                }])
+            });
+
+            // تحديث حالة الشركة: إذا كان مدفوع تُفعل، وإذا غير مدفوع تظل محظورة
+            await sbFetch(`hr_companies?company_code=eq.${code}`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    start_date: startD,
+                    expiry_date: endD,
+                    max_employees: maxE,
+                    contract_amount: amt,
+                    is_active: paySt === 'PAID'
+                })
+            });
+
+            await loadSuperAdminData();
+            alert(`تم إصدار العقد والفاتورة رقم (${invNo}) بنجاح!`);
+        }
+
+        async function markInvoicePaid(invId, code, startD, endD, maxE, amt) {
+            await sbFetch(`hr_subscriptions?id=eq.${invId}`, {
+                method: "PATCH",
+                body: JSON.stringify({ payment_status: 'PAID' })
+            });
+            await sbFetch(`hr_companies?company_code=eq.${code}`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    start_date: startD,
+                    expiry_date: endD,
+                    max_employees: maxE,
+                    contract_amount: amt,
+                    is_active: true
+                })
+            });
+            await loadSuperAdminData();
+            alert("تم تسجيل الدفع وتفعيل اشتراك الشركة بنجاح!");
+        }
+
+        function openInvoiceModal(invId) {
+            const inv = saAllInvoices.find(x => x.id === invId);
+            if (!inv) return;
+            const isPaid = inv.payment_status === 'PAID';
+            const tag = document.getElementById('invStatusTag');
+            tag.className = `tag ${isPaid ? 't-green' : 't-red'}`;
+            tag.innerText = isPaid ? 'PAID / مدفوعة' : 'UNPAID / مستحقة الدفع';
+
+            document.getElementById('contractInvoiceBody').innerHTML = `
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:8px;">
+                    <span><strong>رقم الفاتورة:</strong> ${inv.invoice_no}</span>
+                    <span><strong>كود الشركة:</strong> ${inv.company_code}</span>
+                </div>
+                <strong>اسم الشركة / العميل:</strong> ${inv.company_name}<br>
+                <strong>البريد الإلكتروني:</strong> ${inv.owner_email}<br>
+                <strong>رقم الهاتف:</strong> ${inv.owner_phone}<br>
+                <hr style="margin:8px 0;border-color:#e2e8f0;">
+                <strong>مدة العقد:</strong> من <code>${inv.start_date}</code> إلى <code>${inv.end_date}</code><br>
+                <strong>الباقة المتعاقد عليها:</strong> حتى ${inv.max_employees} موظف<br>
+                <strong>حالة السداد:</strong> ${isPaid ? 'تم السداد بالكامل' : 'معلق لحين السداد'}<br>
+                <hr style="margin:8px 0;border-color:#e2e8f0;">
+                <div style="font-size:16px;font-weight:900;color:#2563eb;">إجمالي قيمة العقد: ${Number(inv.amount).toLocaleString()} EGP</div>
+                <div style="font-size:11px;color:#64748b;margin-top:8px;">Issued by HR Solutions • Powered by Samy Aziz</div>
+            `;
+
+            const msg = `فاتورة اشتراك HR Solutions%0Aرقم الفاتورة: ${inv.invoice_no}%0Aالشركة: ${inv.company_name} (${inv.company_code})%0Aالفترة: من ${inv.start_date} إلى ${inv.end_date}%0Aالباقة: ${inv.max_employees} موظف%0Aالمبلغ: ${inv.amount} EGP%0Aالحالة: ${isPaid ? 'مدفوعة' : 'غير مدفوعة'}`;
+            document.getElementById('invWaLink').href = `https://wa.me/${inv.owner_phone}?text=${msg}`;
+            document.getElementById('invMailLink').href = `mailto:${inv.owner_email}?subject=Invoice ${inv.invoice_no} - HR Solutions&body=${msg}`;
+            document.getElementById('contractInvoiceModal').style.display = 'flex';
+        }
+
         async function toggleCompanyStatus(code, newState) {
-            const nextYear = new Date();
-            nextYear.setFullYear(nextYear.getFullYear() + 1);
-            const payload = { is_active: newState };
-            if (newState) payload.expiry_date = nextYear.toISOString().slice(0, 10);
-            await sbFetch(`hr_companies?company_code=eq.${code}`, { method: "PATCH", body: JSON.stringify(payload) });
+            await sbFetch(`hr_companies?company_code=eq.${code}`, { method: "PATCH", body: JSON.stringify({ is_active: newState }) });
             await loadSuperAdminData();
         }
 
@@ -1392,7 +1718,18 @@
             }
         }
 
-        // ================= مزامنة بيانات الشركة والجرس =================
+        function exportSuperAdminCSV() {
+            let csv = "\uFEFFInvoice No,Company Code,Company Name,Start Date,End Date,Max Employees,Amount (EGP),Payment Status\n";
+            saAllInvoices.forEach(i => {
+                csv += `"${i.invoice_no}","${i.company_code}","${i.company_name}","${i.start_date}","${i.end_date}",${i.max_employees},${i.amount},"${i.payment_status}"\n`;
+            });
+            const a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            a.download = `HRSolutions_Subscriptions_Report_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+        }
+
+        // ================= مزامنة بيانات الشركة والجرس وإشعار انتهاء العقد =================
         async function ensureDefaultRecords(code) {
             if (code !== 'MAIN') return;
             try {
@@ -1437,7 +1774,9 @@
                     lng: Number(compRes[0].lng),
                     radius: Number(compRes[0].radius) || 150,
                     max_employees: Number(compRes[0].max_employees) || 20,
+                    start_date: compRes[0].start_date || '2026-01-01',
                     expiry_date: compRes[0].expiry_date || '2027-12-31',
+                    contract_amount: Number(compRes[0].contract_amount) || 0,
                     is_active: compRes[0].is_active !== false
                 };
 
@@ -1488,7 +1827,16 @@
                 }));
 
                 if (activeUser) {
+                    // إذا تم حظر الشركة أثناء الجلسة، يخرج فوراً
+                    const today = new Date().toISOString().slice(0, 10);
+                    if (!currentCompany.is_active || currentCompany.expiry_date < today) {
+                        alert("تم إيقاف اشتراك الشركة لانتهاء العقد أو عدم السداد.");
+                        handleLogout();
+                        return false;
+                    }
+
                     if (activeUser.role === 'owner') {
+                        checkSubscriptionExpiryAlert();
                         processOwnerNotifications(db.silentLogs, db.requests);
                         populateFilterDropdowns();
                         applyFilters();
@@ -1508,6 +1856,22 @@
             }
         }
 
+        // إشعار تلقائي للأونر قبل انتهاء العقد بـ 7 أيام أو أقل
+        function checkSubscriptionExpiryAlert() {
+            const daysLeft = Math.ceil((new Date(currentCompany.expiry_date) - new Date()) / 86400000);
+            const banner = document.getElementById('subscriptionWarningBanner');
+            if (daysLeft <= 7 && daysLeft >= 0) {
+                const msg = curLang === 'ar'
+                    ? `تنبيه هام: متبقي (${daysLeft} أيام) فقط على انتهاء عقد اشتراككم (${currentCompany.expiry_date}). يرجى التجديد لتجنب إيقاف الخدمة تلقائياً.`
+                    : `Important: Your subscription expires in (${daysLeft} days) on ${currentCompany.expiry_date}. Please renew to avoid service suspension.`;
+                document.getElementById('subscriptionWarningText').innerText = msg;
+                document.getElementById('renewContactBtn').href = `https://wa.me/${SUPER_ADMIN.supportPhone}?text=${encodeURIComponent(`مرحباً إدارة HR Solutions، نرغب في تجديد اشتراك شركة ${currentCompany.company_name} (${currentCompany.company_code})`)}`;
+                banner.style.display = 'flex';
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
         function processOwnerNotifications(logs, reqs) {
             const currentSigs = new Set();
             logs.forEach(l => currentSigs.add(`LOG_${l.id}_${l.returnTime}`));
@@ -1516,6 +1880,18 @@
             if (knownLogSignatures === null) {
                 knownLogSignatures = currentSigs;
                 liveNotifHistory = [];
+
+                // إضافة تنبيه انتهاء العقد في الجرس إن وجد
+                const daysLeft = Math.ceil((new Date(currentCompany.expiry_date) - new Date()) / 86400000);
+                if (daysLeft <= 7 && daysLeft >= 0) {
+                    unreadNotifs++;
+                    liveNotifHistory.push({
+                        type: 'warn',
+                        text: `تنبيه الاشتراك: متبقي ${daysLeft} أيام على انتهاء العقد (${currentCompany.expiry_date})`,
+                        time: 'إدارة المنصة'
+                    });
+                }
+
                 [...logs].reverse().slice(0, 15).forEach(l => {
                     if (l.returnTime === "ما زال بالخارج") {
                         liveNotifHistory.push({ type: 'exit', text: `خروج من النطاق: ${l.empName} خرج الساعة ${l.exitTime}`, time: l.date });
@@ -1610,7 +1986,7 @@
             return { hr: hr.toFixed(1), ot, bonus, net };
         }
 
-        // ================= الدخول مع فحص الاشتراك وقفل الجهاز =================
+        // ================= الدخول مع فحص العقد والسداد وقفل الجهاز =================
         async function handleLogin() {
             const code = document.getElementById('inCompCode').value.trim().toUpperCase();
             const u = document.getElementById('inUser').value.trim().toLowerCase();
@@ -1650,12 +2026,12 @@
                 return alert(curLang === 'ar' ? "كود المكان / الشركة غير موجود" : "Company Code not found");
             }
 
-            // فحص حالة الاشتراك وتاريخ الانتهاء
+            // حظر الدخول تلقائياً إذا لم يتم تأكيد الدفع أو انتهت مدة العقد
             const today = new Date().toISOString().slice(0, 10);
             if (!currentCompany.is_active || currentCompany.expiry_date < today) {
                 return alert(curLang === 'ar'
-                    ? "عذراً، اشتراك هذه الشركة منتهي أو موقوف مؤقتاً. يرجى التواصل مع إدارة المنصة للتجديد."
-                    : "Subscription expired or suspended. Please contact platform administrator."
+                    ? "هذا الحساب محظور حالياً بسبب انتهاء مدة العقد أو عدم تأكيد السداد. يرجى التواصل مع إدارة HR Solutions لتفعيل الاشتراك."
+                    : "Account blocked due to contract expiration or pending payment. Please contact HR Solutions."
                 );
             }
 
@@ -1664,11 +2040,9 @@
                 return alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور غير صحيحة" : "Invalid username or password");
             }
 
-            // فحص ربط حساب الموظف بجهازه الشخصي (منع التلاعب)
             if (found.role === 'employee') {
                 const myDevice = getBrowserDeviceId();
                 if (!found.deviceId) {
-                    // أول دخول للموظف: ربط الحساب بهذا الجهاز تلقائياً
                     found.deviceId = myDevice;
                     await sbFetch(`hr_employees?id=eq.${found.id}`, {
                         method: "PATCH",
@@ -1699,6 +2073,7 @@
             if (syncInterval) clearInterval(syncInterval);
             clearAllSessions();
             activeUser = null;
+            document.getElementById('subscriptionWarningBanner').style.display = 'none';
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginView').style.display = 'flex';
         }
@@ -1716,18 +2091,27 @@
 
             if (activeUser.role === 'superadmin') {
                 document.getElementById('sideRole').innerText = "Platform Super Admin";
-                document.getElementById('companySubText').innerText = "HR Solutions • إدارة الشركات والاشتراكات";
+                document.getElementById('companySubText').innerText = "HR Solutions • إدارة الشركات والعقود والفواتير";
                 document.getElementById('companyCodeBadge').innerText = "MASTER";
                 fltBar.style.display = 'none';
                 bellBox.style.display = 'none';
 
-                sNav.innerHTML = `<button class="nav-link active"><span><i class="fa-solid fa-building-shield"></i> إدارة الشركات والاشتراكات</span></button>`;
-                mDock.innerHTML = `<button class="m-tab active"><i class="fa-solid fa-building-shield"></i><span>الشركات</span></button>`;
-                switchPane('superAdminPane', 'إدارة الشركات والاشتراكات (Super Admin)');
+                const saTabs = [
+                    { id: 'saCompaniesPane', icon: 'fa-building', txt: 'الشركات المشتركة' },
+                    { id: 'saContractsPane', icon: 'fa-file-invoice-dollar', txt: 'العقود والفواتير' },
+                    { id: 'saReportsPane', icon: 'fa-chart-pie', txt: 'التقارير المالية' }
+                ];
+
+                saTabs.forEach((t, i) => {
+                    sNav.innerHTML += `<button class="nav-link ${i===0?'active':''}" onclick="switchPane('${t.id}','${t.txt}',this)"><span><i class="fa-solid ${t.icon}"></i> ${t.txt}</span></button>`;
+                    mDock.innerHTML += `<button class="m-tab ${i===0?'active':''}" onclick="switchPane('${t.id}','${t.txt}',this)"><i class="fa-solid ${t.icon}"></i><span>${t.txt}</span></button>`;
+                });
+
+                switchPane('saCompaniesPane', saTabs[0].txt);
                 return;
             }
 
-            document.getElementById('companySubText').innerText = `${currentCompany.company_name} • Exp: ${currentCompany.expiry_date}`;
+            document.getElementById('companySubText').innerText = `${currentCompany.company_name} • Contract Ends: ${currentCompany.expiry_date}`;
             document.getElementById('companyCodeBadge').innerText = `Code: ${currentCompany.company_code}`;
 
             if (activeUser.role === 'owner') {
@@ -2033,7 +2417,7 @@
             document.getElementById('gRad').value = currentCompany.radius;
         }
 
-        // ================= منطق الموظف (الوردية + التأخير + الأوفرتايم) =================
+        // ================= منطق الموظف =================
         function renderEmpDashboard() {
             const p = calcPay(activeUser);
             document.getElementById('empNetPay').innerText = `${p.net} EGP`;
@@ -2121,7 +2505,6 @@
         }
 
         async function verifyFence(lat, lng, accuracy) {
-            // كشف التلاعب بالـ Fake GPS إذا كانت الدقة غير منطقية
             if (accuracy && accuracy > 1500) {
                 document.getElementById('empGpsTitle').innerText = curLang === 'ar' ? "إشارة GPS ضعيفة أو وهمية" : "Weak or Mock GPS Signal";
                 document.getElementById('btnCheckIn').disabled = true;
@@ -2189,7 +2572,6 @@
             }
         }
 
-        // تسجيل الحضور مع حساب التأخير التلقائي حسب وردية الموظف
         async function empCheckIn() {
             if (!insideZone) return;
             const now = new Date();
