@@ -1,30 +1,38 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="htmlRoot">
+<html lang="ar" dir="rtl" id="htmlRoot" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CrewFlow OS | Enterprise HR & Workforce Intelligence</title>
+    <title>Crew & Horalo OS | Enterprise HR, Payroll & Geofence</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-canvas: #f4f5f7;
-            --surface: #ffffff;
-            --surface-alt: #f8fafc;
-            --ink-primary: #0f172a;
-            --ink-secondary: #64748b;
-            --border-subtle: #e2e8f0;
-            --forest-dark: #0c1f17;
-            --forest-mid: #163628;
+            --bg-main: #f3f4f6;
+            --bg-card: #ffffff;
+            --bg-sub: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
             --emerald: #10b981;
-            --emerald-light: #d1fae5;
-            --royal-blue: #2563eb;
-            --royal-light: #dbeafe;
+            --emerald-dark: #064e3b;
+            --emerald-soft: rgba(16, 185, 129, 0.12);
+            --royal: #2563eb;
+            --royal-soft: rgba(37, 99, 235, 0.12);
             --amber: #f59e0b;
-            --amber-light: #fef3c7;
             --rose: #ef4444;
-            --rose-light: #fee2e2;
-            --constellation-bg: #070d1f;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        html[data-theme="dark"] {
+            --bg-main: #07110e;
+            --bg-card: #0e1f1a;
+            --bg-sub: #142923;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.09);
+            --emerald-soft: rgba(16, 185, 129, 0.18);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         * {
@@ -34,22 +42,20 @@
             font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-
-        html[lang="en"] * {
-            font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
-        }
+        html[lang="en"] * { font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif; }
 
         body {
-            background-color: var(--bg-canvas);
-            color: var(--ink-primary);
+            background: var(--bg-main);
+            color: var(--text-main);
             min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
             overflow-x: hidden;
         }
 
         /* ================= شاشة الدخول ================= */
         #loginScreen {
             min-height: 100vh;
-            background: radial-gradient(circle at 80% 10%, #163628 0%, #070d1f 65%);
+            background: radial-gradient(circle at 20% 20%, #064e3b 0%, #050b14 70%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -57,534 +63,310 @@
             color: #fff;
             position: relative;
         }
-
-        .login-lang-btn {
+        .login-top-tools {
             position: absolute;
             top: 20px;
-            left: 20px;
+            inset-inline-end: 20px;
+            display: flex;
+            gap: 8px;
+        }
+        .glass-pill-btn {
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
             color: #fff;
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 12px;
-            cursor: pointer;
+            font-size: 12px;
             font-weight: 700;
-            font-size: 13px;
-            backdrop-filter: blur(10px);
+            cursor: pointer;
+            backdrop-filter: blur(12px);
         }
-
-        .login-card {
+        .login-box {
             width: 100%;
-            max-width: 420px;
-            background: rgba(15, 23, 42, 0.78);
+            max-width: 410px;
+            background: rgba(14, 31, 26, 0.82);
             backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.25);
             border-radius: 28px;
             padding: 36px 28px;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-            animation: cardAppear 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
         }
-
-        @keyframes cardAppear {
-            from { opacity: 0; transform: translateY(18px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        .login-logo {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: linear-gradient(135deg, #10b981, #2563eb);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin: 0 auto 14px;
         }
-
-        .logo-badge {
-            width: 56px;
-            height: 56px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, var(--emerald), var(--royal-blue));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin: 0 auto 16px;
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+        .login-inp {
+            width: 100%; padding: 12px 14px; border-radius: 12px;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 14px; margin-bottom: 14px; outline: none;
         }
-
-        .login-card h1 { text-align: center; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-        .login-card p { text-align: center; color: #94a3b8; font-size: 13px; margin-bottom: 24px; }
-
-        .inp-group { margin-bottom: 14px; }
-        .inp-group label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
-        .dark-field {
-            width: 100%;
-            padding: 12px 15px;
-            border-radius: 12px;
-            background: rgba(255,255,255,0.06);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #fff;
-            font-size: 14px;
-            outline: none;
+        .login-inp:focus { border-color: #10b981; }
+        .btn-login-submit {
+            width: 100%; padding: 13px; border-radius: 14px; border: none;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;
         }
-        .dark-field:focus { border-color: var(--emerald); }
-
-        .btn-main-login {
-            width: 100%;
-            padding: 14px;
-            border-radius: 14px;
-            border: none;
-            background: linear-gradient(135deg, var(--emerald), #059669);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            margin-top: 6px;
-            transition: 0.2s;
+        .demo-cards {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+            margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1);
         }
-        .btn-main-login:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); }
-
-        .demo-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 20px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+        .demo-box {
+            padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); text-align: center; cursor: pointer; font-size: 12px;
         }
-        .demo-chip {
-            padding: 10px;
-            border-radius: 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .demo-chip:hover { border-color: var(--emerald); background: rgba(16,185,129,0.1); }
+        .demo-box:hover { border-color: #10b981; }
 
-        /* ================= هيكل النظام الاحترافي ================= */
-        #appShell { display: none; min-height: 100vh; }
+        /* ================= الهيكل الرئيسي ================= */
+        #appWrapper { display: none; min-height: 100vh; }
+        .shell { display: grid; grid-template-columns: 245px 1fr; min-height: 100vh; }
 
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 250px 1fr;
-            min-height: 100vh;
-        }
-
-        /* الشريط الجانبي (Crew Clean White + Dark Accent) */
         .sidebar {
-            background: var(--surface);
-            border-inline-end: 1px solid var(--border-subtle);
-            padding: 20px 14px;
+            background: var(--bg-card);
+            border-inline-end: 1px solid var(--border);
+            padding: 18px 14px;
             display: flex;
             flex-direction: column;
             position: sticky;
             top: 0;
             height: 100vh;
         }
-
-        .brand-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0 8px 18px;
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 16px;
+        .side-brand {
+            display: flex; align-items: center; gap: 10px;
+            padding: 4px 8px 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
         }
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: var(--forest-dark);
+        .side-brand-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--emerald); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-weight: 900;
+        }
+        .nav-btn {
+            width: 100%; padding: 10px 12px; border-radius: 11px; border: none;
+            background: transparent; color: var(--text-muted);
+            font-size: 13px; font-weight: 700;
+            display: flex; align-items: center; justify-content: space-between;
+            cursor: pointer; margin-bottom: 4px; transition: 0.15s;
+        }
+        .nav-btn:hover { background: var(--bg-sub); color: var(--text-main); }
+        .nav-btn.active {
+            background: var(--emerald-soft);
             color: var(--emerald);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .badge-num {
+            background: var(--rose); color: #fff; font-size: 10px;
+            padding: 2px 7px; border-radius: 20px; font-weight: 800;
         }
 
-        .nav-item {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 11px;
-            border: none;
-            background: transparent;
-            color: var(--ink-secondary);
-            font-size: 13.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            margin-bottom: 4px;
-            transition: 0.18s;
+        .content { padding: 18px 24px; max-width: 1480px; width: 100%; margin: 0 auto; }
+
+        .header-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
         }
-        .nav-item:hover { background: var(--surface-alt); color: var(--ink-primary); }
-        .nav-item.active {
-            background: var(--forest-dark);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(12, 31, 23, 0.18);
+        .header-bar h1 { font-size: 21px; font-weight: 900; }
+        .header-bar p { font-size: 12px; color: var(--text-muted); }
+
+        .tool-group { display: flex; align-items: center; gap: 8px; }
+        .icon-btn {
+            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: var(--bg-card); color: var(--text-main);
+            font-size: 12px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
         }
-        .nav-item.active i { color: var(--emerald); }
+        .icon-btn:hover { border-color: var(--emerald); }
 
-        .pill-count {
-            background: var(--rose);
-            color: #fff;
-            font-size: 11px;
-            padding: 2px 7px;
-            border-radius: 20px;
-        }
+        .pane { display: none; animation: slideIn 0.25s ease; }
+        .pane.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* المحتوى الرئيسي */
-        .main-area {
-            padding: 20px 24px;
-            max-width: 1440px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .topbar-title h1 { font-size: 22px; font-weight: 900; }
-        .topbar-title p { font-size: 12.5px; color: var(--ink-secondary); }
-
-        .topbar-actions { display: flex; align-items: center; gap: 8px; }
-
-        .btn {
-            padding: 9px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            background: var(--surface);
-            color: var(--ink-primary);
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: 0.18s;
-        }
-        .btn:hover { background: var(--surface-alt); }
-        .btn-dark { background: var(--forest-dark); color: #fff; border-color: var(--forest-dark); }
-        .btn-dark:hover { background: var(--forest-mid); }
-        .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-        .btn-emerald:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn-blue { background: var(--royal-blue); color: #fff; border-color: var(--royal-blue); }
-        .btn-rose { background: var(--rose); color: #fff; border-color: var(--rose); }
-        .btn-wa { background: #25D366; color: #fff; border-color: #25D366; }
-
-        .tab-pane { display: none; animation: fadeIn 0.25s ease; }
-        .tab-pane.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* ================= بطاقات Bento الغنية بالمعلومات (Crew + Horalo) ================= */
-        .kpi-grid {
+        /* ================= البطاقات والمخططات ================= */
+        .kpi-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
-
-        .kpi-card {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
             border-radius: 18px;
             padding: 18px;
-            position: relative;
+            box-shadow: var(--shadow);
         }
-        .kpi-card.forest-card {
-            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
-            color: #fff;
-            border: none;
+        .card-emerald {
+            background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+            color: #fff; border: none;
         }
-        .kpi-card.blue-card {
-            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-            color: #fff;
-            border: none;
+        .card-royal {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #fff; border: none;
         }
 
-        .kpi-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-secondary); font-weight: 700; }
-        .forest-card .kpi-top, .blue-card .kpi-top { color: rgba(255,255,255,0.78); }
-        .kpi-number { font-size: 26px; font-weight: 900; margin: 8px 0 4px; }
-        .kpi-trend { font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 20px; }
-        .trend-up { background: var(--emerald-light); color: #065f46; }
-        .trend-warn { background: var(--amber-light); color: #92400e; }
+        .kpi-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-weight: 700; }
+        .card-emerald .kpi-head, .card-royal .kpi-head { color: rgba(255,255,255,0.8); }
+        .kpi-big { font-size: 26px; font-weight: 900; margin: 6px 0 4px; }
+        .kpi-sub { font-size: 11px; color: var(--text-muted); }
+        .card-emerald .kpi-sub, .card-royal .kpi-sub { color: rgba(255,255,255,0.85); }
 
-        /* شبكة اللوحة الرئيسية المركبة */
-        .dashboard-bento {
-            display: grid;
-            grid-template-columns: 1.65fr 1fr;
-            gap: 16px;
-            margin-bottom: 18px;
-        }
+        .grid-2-1 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .grid-1-1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
 
-        .card-box {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 20px;
+        .sec-title {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
         }
+        .sec-title h3 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .card-header h3 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-
-        /* مخطط كوكبة الموظفين (People Constellation من فيديو Crew) */
-        .constellation-box {
-            background: var(--constellation-bg);
-            border-radius: 18px;
-            padding: 16px;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-        #constellationCanvas {
-            width: 100%;
-            height: 250px;
-            display: block;
-            border-radius: 12px;
-        }
-        .constellation-legend {
-            display: flex;
-            gap: 14px;
-            font-size: 11.5px;
-            margin-top: 10px;
-            color: #cbd5e1;
-            flex-wrap: wrap;
-        }
-        .dot-l { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-inline-end: 5px; }
-
-        /* رسم الأعمدة البياني (Horalo Tracked Hours Chart) */
-        .bar-chart-wrap {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            height: 190px;
-            padding: 20px 10px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            gap: 10px;
-        }
-        .bar-col {
-            flex: 1;
-            max-width: 48px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-        .bar-stack {
-            width: 100%;
-            border-radius: 8px 8px 0 0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column-reverse;
-            background: #e2e8f0;
-            transition: 0.4s;
-        }
-        .bar-base { background: var(--forest-dark); width: 100%; }
-        .bar-ot { background: var(--emerald); width: 100%; }
-        .bar-label { font-size: 11px; color: var(--ink-secondary); font-weight: 700; text-align: center; }
-
-        /* عداد الإنتاجية الدائري (Horalo Gauge) */
-        .gauge-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 0;
-        }
-        .donut-ring {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .donut-inner {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            background: var(--surface);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* خريطة مقاعد ونطاق المكتب (Horalo Office Desk Map) */
-        .desk-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-            gap: 10px;
-        }
-        .desk-slot {
-            border: 1.5px solid var(--border-subtle);
-            border-radius: 14px;
+        /* 1. كوكبة الموظفين 3D Orbital (Crew Style) */
+        .orbit-wrapper {
+            background: radial-gradient(circle at center, #0f172a 0%, #040711 100%);
+            border-radius: 16px;
             padding: 12px;
-            text-align: center;
-            background: var(--surface-alt);
-            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.2);
         }
-        .desk-slot.occupied { border-color: var(--emerald); background: #f0fdf4; }
-        .desk-slot.breach { border-color: var(--rose); background: #fef2f2; }
-        .desk-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--forest-dark);
+        #orbitCanvas { width: 100%; height: 270px; display: block; cursor: pointer; }
+        .orbit-tooltip {
+            position: absolute;
+            display: none;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid #38bdf8;
             color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 6px;
-            font-weight: 800;
-            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 11.5px;
+            pointer-events: none;
+            z-index: 10;
         }
 
-        /* لوحة المهام (Horalo Tasks Kanban) */
-        .kanban-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+        /* 2. عداد القبض التنازلي + Payroll (Crew Payroll Screen) */
+        .countdown-boxes {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0;
         }
-        .kanban-col {
-            background: var(--surface-alt);
+        .cd-item {
+            background: rgba(255,255,255,0.14);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+        .cd-item strong { display: block; font-size: 20px; font-weight: 900; }
+        .cd-item span { font-size: 10px; opacity: 0.85; }
+
+        /* 3. مخطط الأعمدة المزدوج (Horalo Tracked Hours) */
+        .bars-container {
+            display: flex; align-items: flex-end; justify-content: space-around;
+            height: 195px; padding: 20px 8px 0;
+            border-bottom: 1px solid var(--border); gap: 10px;
+        }
+        .bar-unit { flex: 1; max-width: 52px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .bar-pills { width: 100%; display: flex; flex-direction: column-reverse; border-radius: 8px 8px 0 0; overflow: hidden; }
+        .b-reg { background: #0f766e; width: 100%; transition: 0.4s; }
+        .b-ot { background: #34d399; width: 100%; transition: 0.4s; }
+
+        /* 4. خريطة المكاتب التفاعلية (Horalo Office Studio Map) */
+        .studio-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .room-box {
+            border: 1.5px dashed var(--border);
             border-radius: 16px;
             padding: 14px;
-            border: 1px solid var(--border-subtle);
+            background: var(--bg-sub);
         }
-        .task-item {
-            background: var(--surface);
-            border: 1px solid var(--border-subtle);
+        .desks-row {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px;
+        }
+        .desk-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
             border-radius: 12px;
-            padding: 12px;
-            margin-top: 10px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            padding: 10px;
+            display: flex; align-items: center; gap: 10px;
+            cursor: pointer; transition: 0.2s;
         }
+        .desk-card.active-in { border-color: var(--emerald); }
+        .desk-card.alert-out { border-color: var(--rose); background: rgba(239,68,68,0.06); }
+        .desk-num {
+            width: 32px; height: 32px; border-radius: 9px;
+            background: var(--emerald-soft); color: var(--emerald);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 12px; flex-shrink: 0;
+        }
+
+        /* 5. الخط الزمني للإجازات (Crew Horizontal Time Off Timeline) */
+        .timeline-scroll { overflow-x: auto; }
+        .tl-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+        .tl-table th, .tl-table td { border: 1px solid var(--border); padding: 8px; text-align: center; font-size: 11.5px; }
+        .tl-emp-cell { text-align: start !important; font-weight: 700; min-width: 140px; background: var(--bg-sub); }
+        .tl-bar-leave { background: #fef3c7; color: #b45309; border-radius: 6px; padding: 2px 6px; font-weight: 800; font-size: 10px; }
+        .tl-bar-work { background: var(--emerald-soft); color: var(--emerald); border-radius: 6px; padding: 2px 6px; font-weight: 700; font-size: 10px; }
 
         /* الجداول والنماذج */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .inp, .sel {
+            width: 100%; padding: 10px 12px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg-sub);
+            color: var(--text-main); font-size: 13px; outline: none;
         }
-        .field-inp, .field-sel {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-subtle);
-            background: var(--surface-alt);
-            font-size: 13px;
-            outline: none;
-        }
-        .field-inp:focus, .field-sel:focus { border-color: var(--emerald); background: #fff; }
+        .inp:focus, .sel:focus { border-color: var(--emerald); }
 
-        .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 640px; }
-        th, td { padding: 11px 12px; text-align: start; border-bottom: 1px solid var(--border-subtle); font-size: 13px; }
-        th { background: var(--surface-alt); color: var(--ink-secondary); font-weight: 700; }
+        .btn {
+            padding: 9px 14px; border-radius: 10px; border: none;
+            font-size: 12.5px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+        }
+        .btn-emerald { background: var(--emerald); color: #fff; }
+        .btn-emerald:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-royal { background: var(--royal); color: #fff; }
+        .btn-rose { background: var(--rose); color: #fff; }
+        .btn-wa { background: #25D366; color: #fff; }
+        .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); }
 
-        .status-tag { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
-        .tag-green { background: var(--emerald-light); color: #065f46; }
-        .tag-red { background: var(--rose-light); color: #991b1b; }
-        .tag-amber { background: var(--amber-light); color: #92400e; }
-        .tag-blue { background: var(--royal-light); color: #1e40af; }
+        .tbl-wrap { overflow-x: auto; }
+        table.data-tbl { width: 100%; border-collapse: collapse; min-width: 620px; }
+        table.data-tbl th, table.data-tbl td {
+            padding: 11px 12px; text-align: start; border-bottom: 1px solid var(--border); font-size: 13px;
+        }
+        table.data-tbl th { background: var(--bg-sub); color: var(--text-muted); font-weight: 700; }
 
-        /* تقويم Crew Timeline */
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-        }
-        .cal-head { text-align: center; font-size: 11.5px; font-weight: 800; color: var(--ink-secondary); padding: 6px 0; }
-        .cal-box {
-            min-height: 68px;
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 6px;
-            background: var(--surface-alt);
-            font-size: 12px;
-        }
-        .cal-box.is-today { border: 2px solid var(--emerald); background: #f0fdf4; }
-        .cal-event {
-            font-size: 10px;
-            padding: 2px 5px;
-            border-radius: 5px;
-            background: var(--amber-light);
-            color: #92400e;
-            font-weight: 700;
-            margin-top: 3px;
-            display: block;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+        .tag { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+        .tag-g { background: rgba(16,185,129,0.15); color: #10b981; }
+        .tag-r { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .tag-a { background: rgba(245,158,11,0.15); color: #f59e0b; }
 
         /* المودال */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(5px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
+        .modal-bg {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.65); backdrop-filter: blur(5px);
+            z-index: 1000; align-items: center; justify-content: center; padding: 16px;
         }
-        .modal-card {
-            background: #fff;
-            border-radius: 22px;
-            width: 100%;
-            max-width: 460px;
-            padding: 24px;
-            animation: cardAppear 0.25s ease;
+        .modal-box {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: 22px; width: 100%; max-width: 480px; padding: 24px;
         }
 
-        /* شريط التنقل السفلي للموبايل */
-        .mobile-dock {
-            display: none;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--forest-dark);
-            padding: 8px 4px;
-            z-index: 950;
-            justify-content: space-around;
-            border-top: 1px solid rgba(255,255,255,0.1);
+        /* شريط الموبايل */
+        .mobile-bar {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--bg-card); border-top: 1px solid var(--border);
+            padding: 6px 4px; z-index: 950; justify-content: space-around;
         }
-        .dock-btn {
-            background: none;
-            border: none;
-            color: #94a3b8;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-            font-size: 10.5px;
-            padding: 6px 8px;
-            border-radius: 10px;
-            cursor: pointer;
+        .m-btn {
+            background: none; border: none; color: var(--text-muted);
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            font-size: 10px; padding: 6px; border-radius: 10px; cursor: pointer;
         }
-        .dock-btn i { font-size: 16px; }
-        .dock-btn.active { color: var(--emerald); background: var(--forest-mid); }
+        .m-btn i { font-size: 16px; }
+        .m-btn.active { color: var(--emerald); background: var(--emerald-soft); }
 
         @media (max-width: 920px) {
-            .layout-grid { grid-template-columns: 1fr; }
+            .shell { grid-template-columns: 1fr; }
             .sidebar { display: none; }
-            .mobile-dock { display: flex; }
-            .main-area { padding: 14px 12px 84px; }
-            .dashboard-bento { grid-template-columns: 1fr; }
-            .kanban-grid { grid-template-columns: 1fr; }
+            .mobile-bar { display: flex; }
+            .content { padding: 14px 12px 82px; }
+            .grid-2-1, .grid-1-1, .studio-rooms { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -592,429 +374,380 @@
 
     <!-- ================= 1. شاشة تسجيل الدخول ================= -->
     <div id="loginScreen">
-        <button class="login-lang-btn" onclick="toggleLanguage()">
-            <i class="fa-solid fa-globe"></i> <span id="loginLangLabel">English</span>
-        </button>
+        <div class="login-top-tools">
+            <button class="glass-pill-btn" onclick="toggleLang()"><i class="fa-solid fa-globe"></i> <span id="loginLangTxt">English</span></button>
+        </div>
+        <div class="login-box">
+            <div class="login-logo"><i class="fa-solid fa-orbit"></i></div>
+            <h1 style="text-align:center; font-size:24px; font-weight:900; margin-bottom:4px;">Crew & Horalo OS</h1>
+            <p style="text-align:center; color:#94a3b8; font-size:13px; margin-bottom:22px;" data-i18n="loginSub">نظام الموارد البشرية، الرواتب، والتقارير المتكاملة</p>
 
-        <div class="login-card">
-            <div class="logo-badge"><i class="fa-solid fa-atom"></i></div>
-            <h1>CrewFlow OS</h1>
-            <p data-i18n="loginSub">منصة الموارد البشرية الذكية، الرواتب، والتتبع الجغرافي</p>
+            <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:5px;" data-i18n="userLbl">اسم المستخدم</label>
+            <input type="text" id="loginUser" class="login-inp" placeholder="admin / emp">
 
-            <div class="inp-group">
-                <label data-i18n="usernameLabel">اسم المستخدم</label>
-                <input type="text" id="loginUser" class="dark-field" placeholder="admin / emp">
-            </div>
+            <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:5px;" data-i18n="passLbl">كلمة المرور</label>
+            <input type="password" id="loginPass" class="login-inp" placeholder="123">
 
-            <div class="inp-group">
-                <label data-i18n="passwordLabel">كلمة المرور</label>
-                <input type="password" id="loginPass" class="dark-field" placeholder="123">
-            </div>
+            <button class="btn-login-submit" onclick="doLogin()" data-i18n="signInBtn">تسجيل الدخول</button>
 
-            <button class="btn-main-login" onclick="handleLogin()">
-                <span data-i18n="loginBtn">تسجيل الدخول</span>
-                <i class="fa-solid fa-arrow-left" id="loginArrow"></i>
-            </button>
-
-            <div class="demo-grid">
-                <div class="demo-chip" onclick="fillDemo('admin')">
-                    <strong style="color: var(--emerald); display: block;" data-i18n="ownerDemo">الأونر (Admin)</strong>
+            <div class="demo-cards">
+                <div class="demo-box" onclick="fillCreds('admin')">
+                    <strong style="color:#10b981; display:block;" data-i18n="ownerAcc">حساب الأونر (Admin)</strong>
                     <span>admin / 123</span>
                 </div>
-                <div class="demo-chip" onclick="fillDemo('emp')">
-                    <strong style="color: #38bdf8; display: block;" data-i18n="empDemo">موظف (Employee)</strong>
+                <div class="demo-box" onclick="fillCreds('emp')">
+                    <strong style="color:#38bdf8; display:block;" data-i18n="empAcc">حساب موظف (Employee)</strong>
                     <span>emp / 123</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ================= 2. واجهة النظام الرئيسية ================= -->
-    <div id="appShell">
-        <div class="layout-grid">
+    <!-- ================= 2. واجهة النظام ================= -->
+    <div id="appWrapper">
+        <div class="shell">
             <!-- القائمة الجانبية -->
             <aside class="sidebar">
-                <div class="brand-row">
-                    <div class="brand-icon">CF</div>
+                <div class="side-brand">
+                    <div class="side-brand-icon">CH</div>
                     <div>
-                        <div style="font-weight: 800; font-size: 14px;" id="sideUserName">User</div>
-                        <small style="color: var(--emerald); font-weight: 700;" id="sideUserRole">Role</small>
+                        <div style="font-weight:800; font-size:14px;" id="sideUser">User</div>
+                        <small style="color:var(--emerald); font-weight:700;" id="sideRole">Role</small>
                     </div>
                 </div>
-                <div id="sidebarNav"></div>
-                <button class="nav-item" onclick="logout()" style="margin-top: auto; color: var(--rose);">
+                <div id="sideNavList"></div>
+                <button class="nav-btn" onclick="doLogout()" style="margin-top:auto; color:var(--rose);">
                     <span><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">تسجيل خروج</span></span>
                 </button>
             </aside>
 
             <!-- المحتوى -->
-            <main class="main-area">
-                <div class="topbar">
-                    <div class="topbar-title">
-                        <h1 id="pageHeading">Dashboard</h1>
-                        <p id="companySubBar">CrewFlow • Shift 9h (8h Work + 1h Break)</p>
+            <main class="content">
+                <div class="header-bar">
+                    <div>
+                        <h1 id="topTitle">Overview</h1>
+                        <p id="topSub">Shift Policy: 9 Hours (8h Work + 1h Break)</p>
                     </div>
-                    <div class="topbar-actions">
-                        <button class="btn" onclick="toggleLanguage()">
-                            <i class="fa-solid fa-language"></i> <span id="appLangLabel">English</span>
-                        </button>
-                        <button class="btn btn-rose" onclick="logout()">
-                            <i class="fa-solid fa-power-off"></i>
-                        </button>
+                    <div class="tool-group">
+                        <button class="icon-btn" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> <span id="themeTxt">Dark</span></button>
+                        <button class="icon-btn" onclick="toggleLang()"><i class="fa-solid fa-language"></i> <span id="langTxt">English</span></button>
+                        <button class="icon-btn" style="color:var(--rose);" onclick="doLogout()"><i class="fa-solid fa-power-off"></i></button>
                     </div>
                 </div>
 
-                <!-- ==================== واجهة الموظف (Employee Portal) ==================== -->
-                <!-- 1. الحضور والعداد الحي والرصيد -->
-                <div id="empDashboardPane" class="tab-pane">
-                    <div class="kpi-grid">
-                        <div class="kpi-card forest-card">
-                            <div class="kpi-top"><span data-i18n="liveShiftTimer">عداد الوردية الحي</span> <i class="fa-solid fa-stopwatch"></i></div>
-                            <div class="kpi-number" id="empLiveClock">00:00:00</div>
-                            <span class="kpi-trend trend-up" id="empShiftStatusTag" data-i18n="notCheckedIn">لم يبدأ الدوام</span>
+                <!-- ==================== شاشات الموظف (Employee Only) ==================== -->
+                <div id="empHomePane" class="pane">
+                    <div class="kpi-row">
+                        <div class="card card-emerald">
+                            <div class="kpi-head"><span data-i18n="activeShift">عداد الوردية الحالي</span> <i class="fa-solid fa-stopwatch"></i></div>
+                            <div class="kpi-big" id="empTimer">00:00:00</div>
+                            <div class="kpi-sub" id="empShiftSub">9h Shift (8h + 1h Break)</div>
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-top"><span data-i18n="netSalaryEst">المتبقي من المرتب</span> <i class="fa-solid fa-wallet" style="color:var(--emerald)"></i></div>
-                            <div class="kpi-number" id="empNetPayVal">0</div>
-                            <span class="kpi-trend trend-up" id="empPayFormulaNote">--</span>
+                        <div class="card">
+                            <div class="kpi-head"><span data-i18n="netRem">المتبقي من المرتب</span> <i class="fa-solid fa-wallet" style="color:var(--emerald)"></i></div>
+                            <div class="kpi-big" id="empNetVal">0</div>
+                            <div class="kpi-sub" id="empNetFormula">--</div>
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-top"><span data-i18n="leaveBalance">رصيد الإجازات</span> <i class="fa-solid fa-umbrella-beach" style="color:var(--royal-blue)"></i></div>
-                            <div class="kpi-number" id="empLeavesVal">0</div>
-                            <span class="kpi-trend trend-warn" id="empLeavesSubNote">--</span>
+                        <div class="card">
+                            <div class="kpi-head"><span data-i18n="leaveBal">رصيد الإجازات</span> <i class="fa-solid fa-umbrella-beach" style="color:var(--royal)"></i></div>
+                            <div class="kpi-big" id="empLeaveVal">0</div>
+                            <div class="kpi-sub" id="empLeaveSub">--</div>
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-top"><span data-i18n="overtimeEarned">الأوفرتايم المكتسب</span> <i class="fa-solid fa-bolt" style="color:var(--amber)"></i></div>
-                            <div class="kpi-number" id="empOtVal">0</div>
-                            <span class="kpi-trend trend-up" id="empOtSubNote">--</span>
-                        </div>
-                    </div>
-
-                    <div class="dashboard-bento">
-                        <!-- بطاقة تسجيل الحضور بالنطاق الجغرافي -->
-                        <div class="card-box" style="text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 30px;">
-                            <div id="geoShieldIcon" style="width: 72px; height: 72px; border-radius: 50%; background: var(--emerald-light); color: var(--emerald); display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 14px;">
-                                <i class="fa-solid fa-location-crosshairs"></i>
-                            </div>
-                            <h2 id="geoTitleText" style="font-size: 18px; margin-bottom: 6px;">جاري فحص موقعك...</h2>
-                            <p id="geoSubText" style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 20px;">يُسمح بالحضور داخل نطاق الشركة فقط</p>
-
-                            <div style="max-width: 320px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 10px;">
-                                <button id="btnCheckIn" class="btn btn-emerald" style="justify-content: center; padding: 13px; font-size: 14px;" onclick="doCheckIn()" disabled>
-                                    <i class="fa-solid fa-fingerprint"></i> <span data-i18n="checkInBtn">تسجيل حضور (Check-In)</span>
-                                </button>
-                                <button id="btnCheckOut" class="btn btn-rose" style="justify-content: center; padding: 13px; font-size: 14px; display: none;" onclick="doCheckOut()">
-                                    <i class="fa-solid fa-door-open"></i> <span data-i18n="checkOutBtn">تسجيل انصراف (Check-Out)</span>
-                                </button>
-                                <button class="btn" style="justify-content: center;" onclick="checkGPSNow()">
-                                    <i class="fa-solid fa-rotate"></i> <span data-i18n="refreshGps">تحديث الموقع الجغرافي</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- مهام الموظف -->
-                        <div class="card-box">
-                            <div class="card-header">
-                                <h3><i class="fa-solid fa-list-check" style="color: var(--emerald);"></i> <span data-i18n="myTasks">مهامي اليومية</span></h3>
-                            </div>
-                            <div id="empTasksList"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. طلبات الموظف (Kayan HR Request Tracker) -->
-                <div id="empRequestsPane" class="tab-pane">
-                    <div class="card-box" style="margin-bottom: 18px;">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-paper-plane" style="color: var(--emerald);"></i> <span data-i18n="newRequestTitle">تقديم طلب جديد</span></h3>
-                        </div>
-                        <div class="form-grid">
-                            <select id="reqTypeSel" class="field-sel">
-                                <option value="إجازة اعتيادية">إجازة اعتيادية (Leave)</option>
-                                <option value="سلفة مالية">سلفة مالية (Salary Advance)</option>
-                                <option value="أوفرتايم إضافي">أوفرتايم إضافي (Overtime)</option>
-                                <option value="إذن انصراف / ظرف طارئ">إذن انصراف / ظرف (Excuse)</option>
-                            </select>
-                            <input type="date" id="reqDateInp" class="field-inp">
-                            <input type="number" id="reqQtyInp" class="field-inp" placeholder="الكمية (أيام / مبلغ / ساعات)">
-                        </div>
-                        <div style="margin-bottom: 12px;">
-                            <input type="text" id="reqReasonInp" class="field-inp" placeholder="تفاصيل وسبب الطلب...">
-                        </div>
-                        <button class="btn btn-emerald" onclick="createRequest()">
-                            <i class="fa-solid fa-check"></i> <span data-i18n="submitReqBtn">إرسال الطلب</span>
-                        </button>
-                    </div>
-
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-route" style="color: var(--royal-blue);"></i> <span data-i18n="reqTimelineTitle">متابعة حالة طلباتي</span></h3>
-                        </div>
-                        <div id="empReqListContainer"></div>
-                    </div>
-                </div>
-
-                <!-- 3. تقويم الموظف -->
-                <div id="empCalendarPane" class="tab-pane">
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-calendar-days" style="color: var(--emerald);"></i> <span data-i18n="calTitle">تقويم الحضور والإجازات</span></h3>
-                        </div>
-                        <div class="cal-grid" id="empCalGrid"></div>
-                    </div>
-                </div>
-
-                <!-- ==================== واجهة الأونر / الأدمن (Owner Command Center) ==================== -->
-                <!-- 1. لوحة المتابعة الشاملة (Crew + Horalo Visuals) -->
-                <div id="adminDashboardPane" class="tab-pane">
-                    <div class="kpi-grid">
-                        <div class="kpi-card forest-card">
-                            <div class="kpi-top"><span data-i18n="totalActiveTeam">الموظفين المتواجدين بالمقر</span> <i class="fa-solid fa-users"></i></div>
-                            <div class="kpi-number" id="admKpiPresent">0 / 0</div>
-                            <span class="kpi-trend trend-up" data-i18n="liveGpsActive">تتبع GPS نشط</span>
-                        </div>
-                        <div class="kpi-card blue-card">
-                            <div class="kpi-top"><span data-i18n="monthlyPayroll">إجمالي الرواتب المستحقة</span> <i class="fa-solid fa-coins"></i></div>
-                            <div class="kpi-number" id="admKpiPayroll">0</div>
-                            <span class="kpi-trend trend-up" data-i18n="autoCalculated">محسوب آلياً</span>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-top"><span data-i18n="pendingApprovals">طلبات بانتظار الموافقة</span> <i class="fa-solid fa-bell" style="color:var(--amber)"></i></div>
-                            <div class="kpi-number" style="color: var(--amber);" id="admKpiPending">0</div>
-                            <span class="kpi-trend trend-warn" data-i18n="needsAction">تتطلب قرارك</span>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-top"><span data-i18n="zoneAlerts">تنبيهات الخروج الصامت</span> <i class="fa-solid fa-triangle-exclamation" style="color:var(--rose)"></i></div>
-                            <div class="kpi-number" style="color: var(--rose);" id="admKpiBreaches">0</div>
-                            <span class="kpi-trend trend-warn" data-i18n="silentMonitor">مراقبة خلفية</span>
+                        <div class="card">
+                            <div class="kpi-head"><span data-i18n="otEarned">الأوفرتايم المكتسب</span> <i class="fa-solid fa-bolt" style="color:var(--amber)"></i></div>
+                            <div class="kpi-big" id="empOtVal">0</div>
+                            <div class="kpi-sub" id="empOtSub">--</div>
                         </div>
                     </div>
 
-                    <!-- الصف الأول: كوكبة الموظفين (Crew) + عداد الانضباط (Horalo) -->
-                    <div class="dashboard-bento">
-                        <div class="card-box">
-                            <div class="card-header">
-                                <h3><i class="fa-solid fa-circle-nodes" style="color: var(--royal-blue);"></i> <span data-i18n="constellationTitle">خريطة كوكبة الفريق الحية (People Constellation)</span></h3>
-                                <button class="btn" onclick="simulateBreach()"><i class="fa-solid fa-vial"></i> <span data-i18n="simBreach">محاكاة خروج/عودة</span></button>
-                            </div>
-                            <div class="constellation-box">
-                                <canvas id="constellationCanvas"></canvas>
-                                <div class="constellation-legend">
-                                    <span><i class="dot-l" style="background:#10b981"></i><span data-i18n="legInside">داخل نطاق العمل</span></span>
-                                    <span><i class="dot-l" style="background:#ef4444"></i><span data-i18n="legOutside">خارج النطاق أثناء الدوام</span></span>
-                                    <span><i class="dot-l" style="background:#f59e0b"></i><span data-i18n="legLeave">في إجازة</span></span>
-                                    <span><i class="dot-l" style="background:#64748b"></i><span data-i18n="legOffline">خارج الدوام</span></span>
-                                </div>
-                            </div>
+                    <div class="card" style="text-align:center; padding:32px 20px;">
+                        <div id="empGpsBadge" style="width:74px; height:74px; border-radius:50%; background:var(--emerald-soft); color:var(--emerald); display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 14px;">
+                            <i class="fa-solid fa-location-crosshairs"></i>
                         </div>
-
-                        <div class="card-box">
-                            <div class="card-header">
-                                <h3><i class="fa-solid fa-gauge-high" style="color: var(--emerald);"></i> <span data-i18n="disciplineGauge">مؤشر الانضباط والإنتاجية</span></h3>
-                            </div>
-                            <div class="gauge-wrap">
-                                <div class="donut-ring" id="disciplineDonut" style="background: conic-gradient(var(--emerald) 0% 88%, #e2e8f0 88% 100%);">
-                                    <div class="donut-inner">
-                                        <strong style="font-size: 22px; font-weight: 900;" id="disciplinePct">88%</strong>
-                                        <small style="font-size: 10px; color: var(--ink-secondary);" data-i18n="onSiteScore">التزام بالمقر</small>
-                                    </div>
-                                </div>
-                                <div style="width: 100%; margin-top: 16px; font-size: 12.5px;">
-                                    <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border-subtle);">
-                                        <span data-i18n="shiftRuleLabel">نظام الشيفت المعتمد:</span>
-                                        <strong>9h (8h + 1h Break)</strong>
-                                    </div>
-                                    <div style="display:flex; justify-content:space-between; padding:6px 0;">
-                                        <span data-i18n="geofenceRadLabel">نطاق الأمان الجغرافي:</span>
-                                        <strong id="admRadiusBadge">150m</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- الصف الثاني: مخطط ساعات العمل والأوفرتايم (Horalo) + سجل الخروج الصامت -->
-                    <div class="dashboard-bento">
-                        <div class="card-box">
-                            <div class="card-header">
-                                <h3><i class="fa-solid fa-chart-column" style="color: var(--forest-dark);"></i> <span data-i18n="hoursChartTitle">تحليل ساعات العمل والأوفرتايم (Tracked Hours)</span></h3>
-                                <div style="font-size: 11px; display: flex; gap: 10px;">
-                                    <span><i class="dot-l" style="background:var(--forest-dark)"></i><span data-i18n="baseHrs">أساسي</span></span>
-                                    <span><i class="dot-l" style="background:var(--emerald)"></i><span data-i18n="otHrs">أوفرتايم</span></span>
-                                </div>
-                            </div>
-                            <div class="bar-chart-wrap" id="hoursBarChart"></div>
-                        </div>
-
-                        <div class="card-box">
-                            <div class="card-header">
-                                <h3><i class="fa-solid fa-bell" style="color: var(--rose);"></i> <span data-i18n="silentLogsTitle">سجل الخروج والعودة الصامت</span></h3>
-                            </div>
-                            <div id="admSilentLogsBox" style="max-height: 210px; overflow-y: auto;"></div>
-                        </div>
-                    </div>
-
-                    <!-- الصف الثالث: خريطة المقاعد والمكاتب (Horalo Office Management) -->
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-building-user" style="color: var(--emerald);"></i> <span data-i18n="officeMapTitle">حالة تواجد الموظفين بالمقر (Live Desk & Zone Map)</span></h3>
-                        </div>
-                        <div class="desk-grid" id="officeDeskGrid"></div>
-                    </div>
-                </div>
-
-                <!-- 2. الطلبات والتقويم (Crew Time Off & Requests) -->
-                <div id="adminRequestsPane" class="tab-pane">
-                    <div class="card-box" style="margin-bottom: 18px;">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-inbox" style="color: var(--amber);"></i> <span data-i18n="allRequestsTitle">إدارة طلبات الموظفين (إجازات / سلف / أوفرتايم)</span></h3>
-                        </div>
-                        <div class="table-responsive">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th data-i18n="thEmp">الموظف</th>
-                                        <th data-i18n="thType">نوع الطلب</th>
-                                        <th data-i18n="thDate">التاريخ</th>
-                                        <th data-i18n="thReqVal">المطلوب</th>
-                                        <th data-i18n="thReason">السبب</th>
-                                        <th data-i18n="thStatus">الحالة</th>
-                                        <th data-i18n="thAction">القرار</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admReqTableBody"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-calendar-week" style="color: var(--emerald);"></i> <span data-i18n="teamCalTitle">تقويم إجازات الفريق الشهري</span></h3>
-                        </div>
-                        <div class="cal-grid" id="admCalGrid"></div>
-                    </div>
-                </div>
-
-                <!-- 3. الرواتب وإرسال Payslip (Crew Payroll) -->
-                <div id="adminPayrollPane" class="tab-pane">
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-file-invoice-dollar" style="color: var(--emerald);"></i> <span data-i18n="payrollSheetTitle">مسير الرواتب الآلي وإرسال Payslip</span></h3>
-                            <button class="btn btn-rose" onclick="openPenaltyModal()">
-                                <i class="fa-solid fa-minus-circle"></i> <span data-i18n="addPenaltyBtn">تسجيل خصم / جزاء</span>
+                        <h2 id="empGpsHead" style="font-size:18px; margin-bottom:6px;">جاري التحقق من النطاق...</h2>
+                        <p id="empGpsDesc" style="font-size:13px; color:var(--text-muted); margin-bottom:20px;">يجب التواجد داخل مقر الشركة لتسجيل الحضور</p>
+                        <div style="max-width:320px; margin:0 auto; display:flex; flex-direction:column; gap:10px;">
+                            <button id="btnIn" class="btn btn-emerald" style="justify-content:center; padding:13px; font-size:14px;" onclick="checkInEmp()" disabled>
+                                <i class="fa-solid fa-fingerprint"></i> <span data-i18n="btnCheckIn">تسجيل حضور (Check-In)</span>
+                            </button>
+                            <button id="btnOut" class="btn btn-rose" style="justify-content:center; padding:13px; font-size:14px; display:none;" onclick="checkOutEmp()">
+                                <i class="fa-solid fa-door-open"></i> <span data-i18n="btnCheckOut">تسجيل انصراف (Check-Out)</span>
+                            </button>
+                            <button class="btn btn-outline" style="justify-content:center;" onclick="pingGPS()">
+                                <i class="fa-solid fa-rotate"></i> <span data-i18n="btnRefreshGps">تحديث إحداثيات موقعي</span>
                             </button>
                         </div>
-                        <div class="table-responsive">
-                            <table>
+                    </div>
+                </div>
+
+                <div id="empReqPane" class="pane">
+                    <div class="card" style="margin-bottom:16px;">
+                        <div class="sec-title"><h3><i class="fa-solid fa-paper-plane" style="color:var(--emerald)"></i> <span data-i18n="newReq">تقديم طلب جديد</span></h3></div>
+                        <div class="form-grid">
+                            <select id="rType" class="sel">
+                                <option value="إجازة اعتيادية">إجازة اعتيادية (Leave)</option>
+                                <option value="سلفة مالية">سلفة مالية (Advance)</option>
+                                <option value="أوفرتايم إضافي">أوفرتايم إضافي (Overtime)</option>
+                                <option value="إذن / ظرف طارئ">إذن / ظرف طارئ (Excuse)</option>
+                            </select>
+                            <input type="date" id="rDate" class="inp">
+                            <input type="number" id="rQty" class="inp" placeholder="الكمية (أيام / مبلغ / ساعات)">
+                        </div>
+                        <input type="text" id="rNote" class="inp" placeholder="تفاصيل وسبب الطلب..." style="margin-bottom:12px;">
+                        <button class="btn btn-emerald" onclick="submitReq()"><i class="fa-solid fa-check"></i> <span data-i18n="sendReq">إرسال الطلب</span></button>
+                    </div>
+                    <div class="card">
+                        <div class="sec-title"><h3><i class="fa-solid fa-route" style="color:var(--royal)"></i> <span data-i18n="myReqStatus">حالة طلباتي ومسار الموافقة</span></h3></div>
+                        <div id="empReqTimeline"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== شاشات الأونر (Owner Command Center) ==================== -->
+                <!-- 1. لوحة القيادة (Crew Constellation + Horalo Hours + Office Studio) -->
+                <div id="admOverviewPane" class="pane">
+                    <div class="kpi-row">
+                        <div class="card card-emerald">
+                            <div class="kpi-head"><span data-i18n="onSiteNow">المتواجدين بالمقر الآن</span> <i class="fa-solid fa-users"></i></div>
+                            <div class="kpi-big" id="kpiOnSite">0 / 0</div>
+                            <div class="kpi-sub" data-i18n="gpsLive">تتبع GPS صامت نشط</div>
+                        </div>
+                        <div class="card card-royal">
+                            <div class="kpi-head"><span data-i18n="netPayroll">صافي الرواتب المستحقة</span> <i class="fa-solid fa-coins"></i></div>
+                            <div class="kpi-big" id="kpiPayroll">0</div>
+                            <div class="kpi-sub" data-i18n="autoCalc">شامل الأوفرتايم والخصومات</div>
+                        </div>
+                        <div class="card">
+                            <div class="kpi-head"><span data-i18n="pendingReqs">طلبات معلقة</span> <i class="fa-solid fa-bell" style="color:var(--amber)"></i></div>
+                            <div class="kpi-big" style="color:var(--amber)" id="kpiPending">0</div>
+                            <div class="kpi-sub" data-i18n="awaitingApproval">بانتظار قرارك</div>
+                        </div>
+                        <div class="card">
+                            <div class="kpi-head"><span data-i18n="silentAlerts">تنبيهات الخروج الصامت</span> <i class="fa-solid fa-triangle-exclamation" style="color:var(--rose)"></i></div>
+                            <div class="kpi-big" style="color:var(--rose)" id="kpiBreach">0</div>
+                            <div class="kpi-sub" data-i18n="autoLogged">مسجلة تلقائياً</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2-1">
+                        <!-- كوكبة الموظفين 3D Orbital (Crew) -->
+                        <div class="card">
+                            <div class="sec-title">
+                                <h3><i class="fa-solid fa-atom" style="color:var(--royal)"></i> <span data-i18n="constellationHead">كوكبة الموظفين الحية (3D People Constellation)</span></h3>
+                                <button class="btn btn-outline" onclick="simulateSilentBreach()"><i class="fa-solid fa-vial"></i> <span data-i18n="simBtn">محاكاة خروج/عودة</span></button>
+                            </div>
+                            <div class="orbit-wrapper">
+                                <canvas id="orbitCanvas"></canvas>
+                                <div class="orbit-tooltip" id="orbitTooltip"></div>
+                            </div>
+                        </div>
+
+                        <!-- رسم ساعات العمل والأوفرتايم (Horalo Tracked Hours) -->
+                        <div class="card">
+                            <div class="sec-title">
+                                <h3><i class="fa-solid fa-chart-column" style="color:var(--emerald)"></i> <span data-i18n="hoursChart">ساعات العمل والأوفرتايم</span></h3>
+                            </div>
+                            <div class="bars-container" id="trackedHoursBars"></div>
+                            <div style="display:flex; justify-content:center; gap:16px; margin-top:12px; font-size:11px; color:var(--text-muted);">
+                                <span><i class="fa-solid fa-square" style="color:#0f766e"></i> <span data-i18n="regHrs">أساسي (8h/day)</span></span>
+                                <span><i class="fa-solid fa-square" style="color:#34d399"></i> <span data-i18n="otHrs">أوفرتايم (OT)</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خريطة المكاتب والأقسام (Horalo Office Management) -->
+                    <div class="card">
+                        <div class="sec-title">
+                            <h3><i class="fa-solid fa-building-user" style="color:var(--emerald)"></i> <span data-i18n="officeStudios">خريطة المكاتب ونطاق التواجد (North & South Studios)</span></h3>
+                        </div>
+                        <div class="studio-rooms" id="studioRoomsGrid"></div>
+                    </div>
+                </div>
+
+                <!-- 2. شاشة الرواتب والـ Payslip (Crew Payroll Screen) -->
+                <div id="admPayrollPane" class="pane">
+                    <div class="grid-2-1">
+                        <!-- كارت العد التنازلي للرواتب (Crew Royal Card) -->
+                        <div class="card card-royal">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:13px; font-weight:700;" data-i18n="nextPayrun">العد التنازلي لصرف الرواتب (Next Payrun)</span>
+                                <span class="tag" style="background:rgba(255,255,255,0.2); color:#fff;">Auto-Payroll</span>
+                            </div>
+                            <div class="countdown-boxes">
+                                <div class="cd-item"><strong id="cdDays">14</strong><span data-i18n="days">يوم</span></div>
+                                <div class="cd-item"><strong id="cdHours">08</strong><span data-i18n="hours">ساعة</span></div>
+                                <div class="cd-item"><strong id="cdMins">42</strong><span data-i18n="mins">دقيقة</span></div>
+                                <div class="cd-item"><strong id="cdSecs">19</strong><span data-i18n="secs">ثانية</span></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                                <div>
+                                    <small style="opacity:0.8;" data-i18n="totalNetOut">إجمالي صافي الرواتب:</small>
+                                    <div style="font-size:24px; font-weight:900;" id="payrunTotalBig">0 EGP</div>
+                                </div>
+                                <button class="btn btn-rose" onclick="openPenaltyModal()"><i class="fa-solid fa-minus-circle"></i> <span data-i18n="addDeduct">تسجيل خصم</span></button>
+                            </div>
+                        </div>
+
+                        <!-- توزيع تكلفة الرواتب (Cost Breakdown) -->
+                        <div class="card">
+                            <div class="sec-title"><h3><i class="fa-solid fa-chart-pie" style="color:var(--royal)"></i> <span data-i18n="costBreak">تحليل بنود الرواتب</span></h3></div>
+                            <div id="costBreakdownList" style="font-size:13px; line-height:2.2;"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="sec-title">
+                            <h3><i class="fa-solid fa-file-invoice-dollar" style="color:var(--emerald)"></i> <span data-i18n="payrollList">كشف الرواتب التفصيلي وإرسال Payslip</span></h3>
+                        </div>
+                        <div class="tbl-wrap">
+                            <table class="data-tbl">
                                 <thead>
                                     <tr>
                                         <th data-i18n="thEmp">الموظف</th>
                                         <th data-i18n="thBase">الأساسي</th>
-                                        <th data-i18n="thHrRate">أجر الساعة</th>
+                                        <th data-i18n="thHr">أجر الساعة</th>
                                         <th data-i18n="thOt">الأوفرتايم</th>
                                         <th data-i18n="thAdv">السلف</th>
-                                        <th data-i18n="thPen">الخصومات</th>
-                                        <th data-i18n="thNet">صافي المرتب</th>
-                                        <th data-i18n="thSlip">Payslip</th>
+                                        <th data-i18n="thDed">الخصومات</th>
+                                        <th data-i18n="thNet">الصافي</th>
+                                        <th>Payslip</th>
                                     </tr>
                                 </thead>
-                                <tbody id="admPayrollBody"></tbody>
+                                <tbody id="payrollTableBody"></tbody>
                             </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. المهام (Horalo Tasks Kanban) -->
-                <div id="adminTasksPane" class="tab-pane">
-                    <div class="card-box" style="margin-bottom: 18px;">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-plus-circle" style="color: var(--emerald);"></i> <span data-i18n="assignTaskTitle">إسناد مهمة جديدة لموظف</span></h3>
-                        </div>
-                        <div class="form-grid">
-                            <input type="text" id="taskTitleInp" class="field-inp" placeholder="عنوان المهمة">
-                            <select id="taskEmpSel" class="field-sel"></select>
-                            <select id="taskPrioritySel" class="field-sel">
-                                <option value="High">أولوية عالية (High)</option>
-                                <option value="Medium">أولوية متوسطة (Medium)</option>
-                            </select>
-                            <button class="btn btn-emerald" onclick="addNewTask()"><i class="fa-solid fa-check"></i> <span data-i18n="addTaskBtn">إضافة المهمة</span></button>
+                <!-- 3. شاشة الإجازات والطلبات والخط الزمني (Crew Time Off) -->
+                <div id="admTimeOffPane" class="pane">
+                    <div class="card" style="margin-bottom:16px;">
+                        <div class="sec-title"><h3><i class="fa-solid fa-inbox" style="color:var(--amber)"></i> <span data-i18n="reqQueue">طلبات الموظفين (إجازات / سلف / أوفرتايم)</span></h3></div>
+                        <div class="tbl-wrap">
+                            <table class="data-tbl">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="thEmp">الموظف</th>
+                                        <th data-i18n="thType">النوع</th>
+                                        <th data-i18n="thDate">التاريخ</th>
+                                        <th data-i18n="thQty">المطلوب</th>
+                                        <th data-i18n="thReason">السبب</th>
+                                        <th data-i18n="thStatus">الحالة</th>
+                                        <th data-i18n="thAct">قرار</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admReqBody"></tbody>
+                            </table>
                         </div>
                     </div>
 
-                    <div class="kanban-grid">
-                        <div class="kanban-col">
-                            <strong style="font-size: 13px;"><i class="fa-solid fa-circle" style="color:var(--amber);font-size:9px;"></i> <span data-i18n="colTodo">قيد الانتظار (To Do)</span></strong>
-                            <div id="kanbanTodo"></div>
-                        </div>
-                        <div class="kanban-col">
-                            <strong style="font-size: 13px;"><i class="fa-solid fa-circle" style="color:var(--royal-blue);font-size:9px;"></i> <span data-i18n="colProgress">جاري العمل (In Progress)</span></strong>
-                            <div id="kanbanProgress"></div>
-                        </div>
-                        <div class="kanban-col">
-                            <strong style="font-size: 13px;"><i class="fa-solid fa-circle" style="color:var(--emerald);font-size:9px;"></i> <span data-i18n="colDone">مكتملة (Done)</span></strong>
-                            <div id="kanbanDone"></div>
+                    <!-- الخط الزمني الأفقي للفريق (Crew Horizontal Timeline) -->
+                    <div class="card">
+                        <div class="sec-title"><h3><i class="fa-solid fa-calendar-week" style="color:var(--emerald)"></i> <span data-i18n="teamTimeline">الخط الزمني لحضور وإجازات الفريق (Timeline)</span></h3></div>
+                        <div class="timeline-scroll">
+                            <table class="tl-table" id="horizontalTimelineTbl"></table>
                         </div>
                     </div>
                 </div>
 
-                <!-- 5. الموظفين والإعدادات -->
-                <div id="adminSettingsPane" class="tab-pane">
-                    <div class="card-box" style="margin-bottom: 18px;">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-user-plus" style="color: var(--emerald);"></i> <span data-i18n="addEmpTitle">إضافة موظف جديد وتحديد صلاحياته ومعدلاته</span></h3>
+                <!-- 4. قسم التقارير التحليلية المتكامل (Comprehensive Reports) -->
+                <div id="admReportsPane" class="pane">
+                    <div class="grid-1-1">
+                        <!-- تقرير سجل الخروج والعودة الصامت من النطاق -->
+                        <div class="card">
+                            <div class="sec-title">
+                                <h3><i class="fa-solid fa-person-walking-arrow-right" style="color:var(--rose)"></i> <span data-i18n="repGeoTitle">تقرير الخروج والعودة الصامت (Geofence Audit)</span></h3>
+                                <button class="btn btn-outline" onclick="exportCSV('geofence')"><i class="fa-solid fa-download"></i> CSV</button>
+                            </div>
+                            <div class="tbl-wrap">
+                                <table class="data-tbl">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="thEmp">الموظف</th>
+                                            <th data-i18n="thExit">وقت الخروج</th>
+                                            <th data-i18n="thRet">وقت العودة</th>
+                                            <th data-i18n="thStatus">الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="repGeoBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- تقرير أرصدة الإجازات والسلف والخصومات -->
+                        <div class="card">
+                            <div class="sec-title">
+                                <h3><i class="fa-solid fa-file-contract" style="color:var(--royal)"></i> <span data-i18n="repBalancesTitle">تقرير أرصدة الإجازات والاستقطاعات</span></h3>
+                                <button class="btn btn-outline" onclick="exportCSV('balances')"><i class="fa-solid fa-download"></i> CSV</button>
+                            </div>
+                            <div class="tbl-wrap">
+                                <table class="data-tbl">
+                                    <thead>
+                                        <tr>
+                                            <th data-i18n="thEmp">الموظف</th>
+                                            <th data-i18n="thLeaveRem">المتبقي إجازات</th>
+                                            <th data-i18n="thOtHrs">ساعات OT</th>
+                                            <th data-i18n="thTotalDed">إجمالي الاستقطاعات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="repBalBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. إدارة الموظفين والنطاق الجغرافي -->
+                <div id="admSettingsPane" class="pane">
+                    <div class="card" style="margin-bottom:16px;">
+                        <div class="sec-title"><h3><i class="fa-solid fa-user-plus" style="color:var(--emerald)"></i> <span data-i18n="addStaffHead">إضافة موظف جديد وتحديد معدلاته</span></h3></div>
+                        <div class="form-grid">
+                            <input type="text" id="nName" class="inp" placeholder="اسم الموظف">
+                            <input type="text" id="nUser" class="inp" placeholder="اسم المستخدم">
+                            <input type="text" id="nPass" class="inp" placeholder="كلمة المرور">
+                            <input type="number" id="nSal" class="inp" placeholder="الراتب الأساسي">
                         </div>
                         <div class="form-grid">
-                            <input type="text" id="newName" class="field-inp" placeholder="الاسم بالكامل">
-                            <input type="text" id="newUser" class="field-inp" placeholder="اسم المستخدم">
-                            <input type="text" id="newPass" class="field-inp" placeholder="كلمة المرور">
-                            <input type="number" id="newSal" class="field-inp" placeholder="الراتب الأساسي">
-                        </div>
-                        <div class="form-grid">
-                            <input type="number" id="newLeaves" class="field-inp" placeholder="رصيد الإجازات (مثال: 21)">
-                            <select id="newOtMult" class="field-sel">
+                            <input type="number" id="nLeaves" class="inp" placeholder="رصيد الإجازات (21)">
+                            <select id="nOt" class="sel">
                                 <option value="1">أوفرتايم: 1x (عادي)</option>
                                 <option value="1.5" selected>أوفرتايم: 1.5x (ساعة ونصف)</option>
                                 <option value="2">أوفرتايم: 2x (ضعف الأجر)</option>
                             </select>
-                            <input type="text" id="newPhone" class="field-inp" placeholder="رقم الواتساب (2010...)">
-                            <input type="email" id="newEmail" class="field-inp" placeholder="البريد الإلكتروني">
+                            <input type="text" id="nPhone" class="inp" placeholder="رقم الواتساب (2010...)">
+                            <input type="email" id="nEmail" class="inp" placeholder="البريد الإلكتروني">
                         </div>
-                        <button class="btn btn-dark" onclick="addEmployee()"><i class="fa-solid fa-check"></i> <span data-i18n="saveEmpBtn">حفظ الموظف</span></button>
+                        <button class="btn btn-emerald" onclick="createStaff()"><i class="fa-solid fa-check"></i> <span data-i18n="saveStaff">حفظ الموظف</span></button>
                     </div>
 
-                    <div class="card-box" style="margin-bottom: 18px;">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-users-gear"></i> <span data-i18n="manageStaffTitle">قائمة الموظفين وتعديل معامل الأوفرتايم</span></h3>
-                        </div>
-                        <div class="table-responsive">
-                            <table>
+                    <div class="card" style="margin-bottom:16px;">
+                        <div class="sec-title"><h3><i class="fa-solid fa-users-gear"></i> <span data-i18n="staffListHead">إدارة الموظفين ومعامل الأوفرتايم</span></h3></div>
+                        <div class="tbl-wrap">
+                            <table class="data-tbl">
                                 <thead>
                                     <tr>
                                         <th data-i18n="thEmp">الموظف</th>
-                                        <th data-i18n="thBase">الأساسي</th>
-                                        <th data-i18n="thLeaves">الإجازات</th>
-                                        <th data-i18n="thOtRate">معامل الأوفرتايم</th>
-                                        <th data-i18n="thAction">حذف</th>
+                                        <th data-i18n="thBase">الراتب</th>
+                                        <th data-i18n="thLeaveRem">الإجازات</th>
+                                        <th data-i18n="thOtMult">معامل الأوفرتايم</th>
+                                        <th data-i18n="thAct">حذف</th>
                                     </tr>
                                 </thead>
-                                <tbody id="admStaffTable"></tbody>
+                                <tbody id="staffManageBody"></tbody>
                             </table>
                         </div>
                     </div>
 
-                    <div class="card-box">
-                        <div class="card-header">
-                            <h3><i class="fa-solid fa-map-location-dot" style="color: var(--rose);"></i> <span data-i18n="geoSettingsTitle">إعدادات النطاق الجغرافي للشركة (Geofence)</span></h3>
-                        </div>
+                    <div class="card">
+                        <div class="sec-title"><h3><i class="fa-solid fa-map-pin" style="color:var(--rose)"></i> <span data-i18n="geoHead">إعدادات موقع الشركة ونطاق السماح</span></h3></div>
                         <div class="form-grid">
-                            <input type="text" id="cfgName" class="field-inp" placeholder="اسم الشركة">
-                            <input type="number" step="any" id="cfgLat" class="field-inp" placeholder="Latitude">
-                            <input type="number" step="any" id="cfgLng" class="field-inp" placeholder="Longitude">
-                            <input type="number" id="cfgRad" class="field-inp" placeholder="نصف القطر بالمتر">
+                            <input type="text" id="gName" class="inp" placeholder="اسم الشركة">
+                            <input type="number" step="any" id="gLat" class="inp" placeholder="Latitude">
+                            <input type="number" step="any" id="gLng" class="inp" placeholder="Longitude">
+                            <input type="number" id="gRad" class="inp" placeholder="نصف القطر بالمتر">
                         </div>
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button class="btn" onclick="captureMyLocation()"><i class="fa-solid fa-crosshairs"></i> <span data-i18n="grabGpsBtn">التقط موقعي الحالي كمقر للشركة</span></button>
-                            <button class="btn btn-emerald" onclick="saveGeoConfig()"><span data-i18n="saveGeoBtn">حفظ الإعدادات</span></button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="btn btn-outline" onclick="grabGPS()"><i class="fa-solid fa-crosshairs"></i> <span data-i18n="grabLoc">التقط موقعي الحالي كمقر</span></button>
+                            <button class="btn btn-emerald" onclick="saveGeo()"><span data-i18n="saveLoc">حفظ الإعدادات</span></button>
                         </div>
                     </div>
                 </div>
@@ -1022,434 +755,313 @@
         </div>
     </div>
 
-    <!-- شريط الموبايل السفلي -->
-    <nav class="mobile-dock" id="mobileDock"></nav>
+    <!-- شريط الموبايل -->
+    <nav class="mobile-bar" id="mobileNav"></nav>
 
-    <!-- مودال الموافقة وتحديد القيمة المعتمدة -->
-    <div class="modal-overlay" id="approveModal">
-        <div class="modal-card">
-            <h3 style="margin-bottom: 6px; font-weight: 800;" data-i18n="approveModalTitle">اعتماد طلب الموظف</h3>
-            <p id="appModalDesc" style="font-size: 13px; color: var(--ink-secondary); margin-bottom: 14px;"></p>
-            <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;" data-i18n="approvedQtyLabel">القيمة / المدة المعتمدة فعلياً:</label>
-            <input type="number" id="appModalQty" class="field-inp" style="margin-bottom: 14px;">
-            <div style="display: flex; gap: 8px;">
-                <button class="btn btn-emerald" style="flex: 1; justify-content: center;" onclick="confirmApproval()" data-i18n="confirmBtn">تأكيد الموافقة</button>
-                <button class="btn" onclick="closeModals()" data-i18n="cancelBtn">إلغاء</button>
+    <!-- مودال اعتماد الطلب بقيمة مخصصة -->
+    <div class="modal-bg" id="appModal">
+        <div class="modal-box">
+            <h3 style="margin-bottom:6px; font-weight:800;" data-i18n="approveTitle">اعتماد طلب الموظف</h3>
+            <p id="appDesc" style="font-size:13px; color:var(--text-muted); margin-bottom:12px;"></p>
+            <input type="number" id="appQty" class="inp" style="margin-bottom:14px;">
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-emerald" style="flex:1; justify-content:center;" onclick="confirmApprove()" data-i18n="confirm">تأكيد</button>
+                <button class="btn btn-outline" onclick="closeModals()" data-i18n="cancel">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- مودال تسجيل خصم -->
-    <div class="modal-overlay" id="penaltyModal">
-        <div class="modal-card">
-            <h3 style="margin-bottom: 12px; font-weight: 800; color: var(--rose);" data-i18n="penModalTitle">تسجيل خصم مالي على موظف</h3>
-            <select id="penEmpSel" class="field-sel" style="margin-bottom: 10px;"></select>
-            <input type="number" id="penAmtInp" class="field-inp" placeholder="قيمة الخصم" style="margin-bottom: 10px;">
-            <input type="text" id="penReasonInp" class="field-inp" placeholder="سبب الخصم" style="margin-bottom: 14px;">
-            <div style="display: flex; gap: 8px;">
-                <button class="btn btn-rose" style="flex: 1; justify-content: center;" onclick="submitPenalty()" data-i18n="applyPenBtn">تطبيق الخصم</button>
-                <button class="btn" onclick="closeModals()" data-i18n="cancelBtn">إلغاء</button>
+    <!-- مودال الخصم -->
+    <div class="modal-bg" id="penModal">
+        <div class="modal-box">
+            <h3 style="margin-bottom:12px; font-weight:800; color:var(--rose);" data-i18n="penTitle">تسجيل خصم على موظف</h3>
+            <select id="penEmp" class="sel" style="margin-bottom:10px;"></select>
+            <input type="number" id="penAmt" class="inp" placeholder="قيمة الخصم" style="margin-bottom:10px;">
+            <input type="text" id="penWhy" class="inp" placeholder="سبب الخصم" style="margin-bottom:14px;">
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-rose" style="flex:1; justify-content:center;" onclick="applyPen()" data-i18n="apply">تطبيق</button>
+                <button class="btn btn-outline" onclick="closeModals()" data-i18n="cancel">إلغاء</button>
             </div>
         </div>
     </div>
 
-    <!-- مودال Payslip واتساب وإيميل -->
-    <div class="modal-overlay" id="payslipModal">
-        <div class="modal-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="font-weight: 900;">Payslip</h3>
-                <span class="status-tag tag-green">Ready</span>
+    <!-- مودال Payslip -->
+    <div class="modal-bg" id="slipModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="font-weight:900;">Employee Payslip</h3>
+                <span class="tag tag-g">Verified</span>
             </div>
-            <div id="payslipBody" style="background: var(--surface-alt); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle); font-size: 13px; line-height: 1.9;"></div>
-            <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
-                <a id="waLink" href="#" target="_blank" class="btn btn-wa" style="flex: 1; justify-content: center; text-decoration: none;">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                </a>
-                <a id="mailLink" href="#" class="btn btn-blue" style="flex: 1; justify-content: center; text-decoration: none;">
-                    <i class="fa-solid fa-envelope"></i> Email
-                </a>
-                <button class="btn" onclick="closeModals()">X</button>
+            <div id="slipText" style="background:var(--bg-sub); padding:14px; border-radius:12px; border:1px solid var(--border); font-size:13px; line-height:1.9;"></div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+                <a id="slipWa" href="#" target="_blank" class="btn btn-wa" style="flex:1; justify-content:center; text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a id="slipMail" href="#" class="btn btn-royal" style="flex:1; justify-content:center; text-decoration:none;"><i class="fa-solid fa-envelope"></i> Email</a>
+                <button class="btn btn-outline" onclick="closeModals()">X</button>
             </div>
         </div>
     </div>
 
     <script>
-        // ================= قاموس الترجمة (العربية / English) =================
-        const I18N = {
+        // ================= الترجمة =================
+        const LANG = {
             ar: {
-                loginSub: "منصة الموارد البشرية الذكية، الرواتب، والتتبع الجغرافي",
-                usernameLabel: "اسم المستخدم",
-                passwordLabel: "كلمة المرور",
-                loginBtn: "تسجيل الدخول",
-                ownerDemo: "الأونر (Admin)",
-                empDemo: "موظف (Employee)",
-                logout: "تسجيل خروج",
-                navOverview: "لوحة القيادة",
-                navRequests: "الطلبات والتقويم",
-                navPayroll: "الرواتب و Payslip",
-                navTasks: "إدارة المهام",
-                navSettings: "الموظفين والنطاق",
-                navEmpHome: "الحضور والرصيد",
-                navEmpReq: "طلباتي",
-                navEmpCal: "التقويم",
-                liveShiftTimer: "عداد الوردية الحي",
-                notCheckedIn: "لم يبدأ الدوام",
-                netSalaryEst: "المتبقي من المرتب",
-                leaveBalance: "رصيد الإجازات",
-                overtimeEarned: "الأوفرتايم المكتسب",
-                checkInBtn: "تسجيل حضور (Check-In)",
-                checkOutBtn: "تسجيل انصراف (Check-Out)",
-                refreshGps: "تحديث الموقع الجغرافي",
-                myTasks: "مهامي اليومية",
-                newRequestTitle: "تقديم طلب جديد",
-                submitReqBtn: "إرسال الطلب",
-                reqTimelineTitle: "متابعة حالة طلباتي",
-                calTitle: "تقويم الحضور والإجازات",
-                totalActiveTeam: "المتواجدين بالمقر الآن",
-                liveGpsActive: "تتبع GPS نشط",
-                monthlyPayroll: "إجمالي الرواتب المستحقة",
-                autoCalculated: "محسوب آلياً",
-                pendingApprovals: "طلبات بانتظار الموافقة",
-                needsAction: "تتطلب قرارك",
-                zoneAlerts: "تنبيهات الخروج الصامت",
-                silentMonitor: "مراقبة خلفية",
-                constellationTitle: "كوكبة الفريق الحية (People Constellation)",
-                simBreach: "محاكاة خروج/عودة",
-                legInside: "داخل النطاق",
-                legOutside: "خارج النطاق",
-                legLeave: "في إجازة",
-                legOffline: "خارج الدوام",
-                disciplineGauge: "مؤشر الانضباط بالمقر",
-                onSiteScore: "نسبة التواجد",
-                shiftRuleLabel: "نظام الشيفت:",
-                geofenceRadLabel: "نطاق الأمان:",
-                hoursChartTitle: "ساعات العمل والأوفرتايم (Tracked Hours)",
-                baseHrs: "أساسي",
-                otHrs: "أوفرتايم",
-                silentLogsTitle: "سجل الخروج والعودة الصامت",
-                officeMapTitle: "خريطة تواجد الموظفين بالمقر (Live Desk Map)",
-                allRequestsTitle: "طلبات الموظفين (إجازات / سلف / أوفرتايم)",
-                teamCalTitle: "تقويم إجازات الفريق",
-                payrollSheetTitle: "مسير الرواتب الآلي وإرسال Payslip",
-                addPenaltyBtn: "تسجيل خصم / جزاء",
-                assignTaskTitle: "إسناد مهمة لموظف",
-                addTaskBtn: "إضافة المهمة",
-                colTodo: "قيد الانتظار",
-                colProgress: "جاري العمل",
-                colDone: "مكتملة",
-                addEmpTitle: "إضافة موظف وتحديد صلاحياته ومعدلاته",
-                saveEmpBtn: "حفظ الموظف",
-                manageStaffTitle: "إدارة الموظفين ومعامل الأوفرتايم",
-                geoSettingsTitle: "إعدادات النطاق الجغرافي للشركة",
-                grabGpsBtn: "التقط موقعي الحالي كمقر",
-                saveGeoBtn: "حفظ الإعدادات",
-                thEmp: "الموظف", thType: "النوع", thDate: "التاريخ", thReqVal: "المطلوب",
-                thReason: "السبب", thStatus: "الحالة", thAction: "الإجراء",
-                thBase: "الأساسي", thHrRate: "أجر الساعة", thOt: "الأوفرتايم",
-                thAdv: "السلف", thPen: "الخصومات", thNet: "الصافي", thSlip: "Payslip",
-                thLeaves: "الإجازات", thOtRate: "معامل الأوفرتايم",
-                approveModalTitle: "اعتماد طلب الموظف",
-                approvedQtyLabel: "القيمة / المدة المعتمدة فعلياً:",
-                confirmBtn: "تأكيد الموافقة", cancelBtn: "إلغاء",
-                penModalTitle: "تسجيل خصم مالي", applyPenBtn: "تطبيق الخصم"
+                loginSub: "نظام الموارد البشرية، الرواتب، والتقارير المتكاملة",
+                userLbl: "اسم المستخدم", passLbl: "كلمة المرور", signInBtn: "تسجيل الدخول",
+                ownerAcc: "حساب الأونر (Admin)", empAcc: "حساب موظف (Employee)", logout: "تسجيل خروج",
+                navOverview: "لوحة القيادة", navPayroll: "الرواتب و Payslip", navTimeOff: "الإجازات والطلبات",
+                navReports: "التقارير التحليلية", navSettings: "الموظفين والنطاق",
+                navEmpHome: "الحضور والرصيد", navEmpReq: "طلباتي",
+                activeShift: "عداد الوردية الحالي", netRem: "المتبقي من المرتب", leaveBal: "رصيد الإجازات", otEarned: "الأوفرتايم المكتسب",
+                btnCheckIn: "تسجيل حضور (Check-In)", btnCheckOut: "تسجيل انصراف (Check-Out)", btnRefreshGps: "تحديث إحداثيات موقعي",
+                newReq: "تقديم طلب جديد", sendReq: "إرسال الطلب", myReqStatus: "حالة طلباتي ومسار الموافقة",
+                onSiteNow: "المتواجدين بالمقر الآن", gpsLive: "تتبع GPS صامت نشط",
+                netPayroll: "صافي الرواتب المستحقة", autoCalc: "شامل الأوفرتايم والخصومات",
+                pendingReqs: "طلبات معلقة", awaitingApproval: "بانتظار قرارك",
+                silentAlerts: "تنبيهات الخروج الصامت", autoLogged: "مسجلة تلقائياً",
+                constellationHead: "كوكبة الموظفين الحية (3D People Constellation)", simBtn: "محاكاة خروج/عودة",
+                hoursChart: "ساعات العمل والأوفرتايم", regHrs: "أساسي (8h/day)", otHrs: "أوفرتايم (OT)",
+                officeStudios: "خريطة المكاتب ونطاق التواجد (North & South Studios)",
+                nextPayrun: "العد التنازلي لصرف الرواتب (Next Payrun)", days: "يوم", hours: "ساعة", mins: "دقيقة", secs: "ثانية",
+                totalNetOut: "إجمالي صافي الرواتب:", addDeduct: "تسجيل خصم", costBreak: "تحليل بنود الرواتب",
+                payrollList: "كشف الرواتب التفصيلي وإرسال Payslip", reqQueue: "طلبات الموظفين (إجازات / سلف / أوفرتايم)",
+                teamTimeline: "الخط الزمني لحضور وإجازات الفريق (Timeline)",
+                repGeoTitle: "تقرير الخروج والعودة الصامت (Geofence Audit)", repBalancesTitle: "تقرير أرصدة الإجازات والاستقطاعات",
+                addStaffHead: "إضافة موظف جديد وتحديد معدلاته", saveStaff: "حفظ الموظف",
+                staffListHead: "إدارة الموظفين ومعامل الأوفرتايم", geoHead: "إعدادات موقع الشركة ونطاق السماح",
+                grabLoc: "التقط موقعي الحالي كمقر", saveLoc: "حفظ الإعدادات",
+                thEmp: "الموظف", thBase: "الأساسي", thHr: "أجر الساعة", thOt: "الأوفرتايم", thAdv: "السلف", thDed: "الخصومات", thNet: "الصافي",
+                thType: "النوع", thDate: "التاريخ", thQty: "المطلوب", thReason: "السبب", thStatus: "الحالة", thAct: "إجراء",
+                thExit: "وقت الخروج", thRet: "وقت العودة", thLeaveRem: "المتبقي إجازات", thOtHrs: "ساعات OT", thTotalDed: "إجمالي الاستقطاعات", thOtMult: "معامل الأوفرتايم",
+                approveTitle: "اعتماد طلب الموظف", confirm: "تأكيد", cancel: "إلغاء", penTitle: "تسجيل خصم على موظف", apply: "تطبيق"
             },
             en: {
-                loginSub: "Smart HR, Automated Payroll & Geofence Intelligence",
-                usernameLabel: "Username",
-                passwordLabel: "Password",
-                loginBtn: "Sign In",
-                ownerDemo: "Owner (Admin)",
-                empDemo: "Employee",
-                logout: "Sign Out",
-                navOverview: "Overview",
-                navRequests: "Time Off & Requests",
-                navPayroll: "Payroll & Payslip",
-                navTasks: "Tasks Board",
-                navSettings: "Team & Geofence",
-                navEmpHome: "Attendance & Pay",
-                navEmpReq: "My Requests",
-                navEmpCal: "Calendar",
-                liveShiftTimer: "Live Shift Timer",
-                notCheckedIn: "Off Shift",
-                netSalaryEst: "Estimated Net Pay",
-                leaveBalance: "Leave Balance",
-                overtimeEarned: "Overtime Earned",
-                checkInBtn: "Check-In to Shift",
-                checkOutBtn: "Check-Out",
-                refreshGps: "Refresh GPS Location",
-                myTasks: "My Assigned Tasks",
-                newRequestTitle: "Submit New Request",
-                submitReqBtn: "Submit Request",
-                reqTimelineTitle: "My Request Status Tracker",
-                calTitle: "Attendance & Leave Calendar",
-                totalActiveTeam: "On-Site Active Team",
-                liveGpsActive: "Live GPS Active",
-                monthlyPayroll: "Total Net Payroll",
-                autoCalculated: "Auto-Calculated",
-                pendingApprovals: "Pending Approvals",
-                needsAction: "Action Needed",
-                zoneAlerts: "Silent Exit Alerts",
-                silentMonitor: "Background Monitor",
-                constellationTitle: "People Constellation (Live Status)",
-                simBreach: "Simulate Exit/Return",
-                legInside: "Inside Zone",
-                legOutside: "Out of Zone",
-                legLeave: "On Leave",
-                legOffline: "Off Shift",
-                disciplineGauge: "On-Site Discipline Score",
-                onSiteScore: "Compliance",
-                shiftRuleLabel: "Shift Policy:",
-                geofenceRadLabel: "Geofence Radius:",
-                hoursChartTitle: "Tracked Hours & Overtime",
-                baseHrs: "Base Hours",
-                otHrs: "Overtime",
-                silentLogsTitle: "Silent Exit & Return Log",
-                officeMapTitle: "Live Office Desk & Zone Map",
-                allRequestsTitle: "Employee Requests (Leave / Advance / OT)",
-                teamCalTitle: "Team Time-Off Calendar",
-                payrollSheetTitle: "Automated Payroll & Payslip Dispatch",
-                addPenaltyBtn: "Add Deduction",
-                assignTaskTitle: "Assign Task to Employee",
-                addTaskBtn: "Create Task",
-                colTodo: "To Do",
-                colProgress: "In Progress",
-                colDone: "Done",
-                addEmpTitle: "Add Employee & Set Rates",
-                saveEmpBtn: "Save Employee",
-                manageStaffTitle: "Manage Team & Overtime Multipliers",
-                geoSettingsTitle: "Company Geofence Settings",
-                grabGpsBtn: "Use My Current Location",
-                saveGeoBtn: "Save Geofence",
-                thEmp: "Employee", thType: "Type", thDate: "Date", thReqVal: "Requested",
-                thReason: "Reason", thStatus: "Status", thAction: "Action",
-                thBase: "Base Pay", thHrRate: "Hourly", thOt: "Overtime",
-                thAdv: "Advances", thPen: "Deductions", thNet: "Net Pay", thSlip: "Payslip",
-                thLeaves: "Leaves", thOtRate: "OT Rate",
-                approveModalTitle: "Approve Employee Request",
-                approvedQtyLabel: "Approved Amount / Duration:",
-                confirmBtn: "Confirm Approval", cancelBtn: "Cancel",
-                penModalTitle: "Apply Financial Deduction", applyPenBtn: "Apply"
+                loginSub: "Enterprise HR, Automated Payroll & Geofence Analytics",
+                userLbl: "Username", passLbl: "Password", signInBtn: "Sign In",
+                ownerAcc: "Owner (Admin)", empAcc: "Employee", logout: "Sign Out",
+                navOverview: "People Overview", navPayroll: "Payroll & Payslip", navTimeOff: "Time Off & Requests",
+                navReports: "Analytics Reports", navSettings: "Team & Geofence",
+                navEmpHome: "Attendance & Pay", navEmpReq: "My Requests",
+                activeShift: "Live Shift Timer", netRem: "Net Salary Remaining", leaveBal: "Leave Balance", otEarned: "Overtime Earned",
+                btnCheckIn: "Check-In to Shift", btnCheckOut: "Check-Out", btnRefreshGps: "Refresh GPS Location",
+                newReq: "Submit New Request", sendReq: "Submit Request", myReqStatus: "My Requests & Approval Trail",
+                onSiteNow: "On-Site Active Team", gpsLive: "Silent GPS Tracking Active",
+                netPayroll: "Total Net Payroll", autoCalc: "Includes OT & Deductions",
+                pendingReqs: "Pending Requests", awaitingApproval: "Awaiting Your Action",
+                silentAlerts: "Silent Exit Alerts", autoLogged: "Auto-Logged in Background",
+                constellationHead: "3D People Constellation (Live Status)", simBtn: "Simulate Exit/Return",
+                hoursChart: "Tracked Hours & Overtime", regHrs: "Regular (8h/day)", otHrs: "Overtime (OT)",
+                officeStudios: "Office Desk & Zone Map (North & South Studios)",
+                nextPayrun: "Next Payrun Countdown", days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
+                totalNetOut: "Total Net Payable:", addDeduct: "Add Deduction", costBreak: "Payroll Cost Breakdown",
+                payrollList: "Detailed Payroll & Payslip Dispatch", reqQueue: "Employee Requests (Leave / Advance / OT)",
+                teamTimeline: "Team Attendance & Time-Off Timeline",
+                repGeoTitle: "Silent Exit & Return Audit Report", repBalancesTitle: "Leave Balances & Deductions Report",
+                addStaffHead: "Add Employee & Configure Rates", saveStaff: "Save Employee",
+                staffListHead: "Manage Team & Overtime Multipliers", geoHead: "Company Geofence Settings",
+                grabLoc: "Use My Current Location", saveLoc: "Save Geofence",
+                thEmp: "Employee", thBase: "Base", thHr: "Hourly", thOt: "Overtime", thAdv: "Advances", thDed: "Deductions", thNet: "Net Pay",
+                thType: "Type", thDate: "Date", thQty: "Requested", thReason: "Reason", thStatus: "Status", thAct: "Action",
+                thExit: "Exit Time", thRet: "Return Time", thLeaveRem: "Leaves Left", thOtHrs: "OT Hours", thTotalDed: "Total Deductions", thOtMult: "OT Multiplier",
+                approveTitle: "Approve Employee Request", confirm: "Confirm", cancel: "Cancel", penTitle: "Apply Financial Deduction", apply: "Apply"
             }
         };
 
-        let lang = localStorage.getItem('crewflow_lang') || 'ar';
+        let curLang = localStorage.getItem('ch_lang') || 'ar';
+        let curTheme = localStorage.getItem('ch_theme') || 'light';
 
-        function applyLanguage() {
-            const html = document.getElementById('htmlRoot');
-            html.lang = lang;
-            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-            document.getElementById('loginLangLabel').innerText = lang === 'ar' ? 'English' : 'العربية';
-            document.getElementById('appLangLabel').innerText = lang === 'ar' ? 'English' : 'العربية';
+        function applyLangAndTheme() {
+            const root = document.getElementById('htmlRoot');
+            root.lang = curLang;
+            root.dir = curLang === 'ar' ? 'rtl' : 'ltr';
+            root.setAttribute('data-theme', curTheme);
+
+            document.getElementById('loginLangTxt').innerText = curLang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('langTxt').innerText = curLang === 'ar' ? 'English' : 'العربية';
+            document.getElementById('themeTxt').innerText = curTheme === 'light' ? 'Dark' : 'Light';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (I18N[lang][key]) el.innerText = I18N[lang][key];
+                const k = el.getAttribute('data-i18n');
+                if (LANG[curLang][k]) el.innerText = LANG[curLang][k];
             });
 
-            if (currentUser) buildMenu();
+            if (activeUser) buildNav();
         }
 
-        function toggleLanguage() {
-            lang = lang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('crewflow_lang', lang);
-            applyLanguage();
+        function toggleLang() {
+            curLang = curLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('ch_lang', curLang);
+            applyLangAndTheme();
         }
 
-        // ================= البيانات الافتراضية الغنية =================
-        const SEED_DB = {
-            company: { name: "CrewFlow Corp", lat: 30.0444, lng: 31.2357, radius: 150 },
+        function toggleTheme() {
+            curTheme = curTheme === 'light' ? 'dark' : 'light';
+            localStorage.setItem('ch_theme', curTheme);
+            applyLangAndTheme();
+        }
+
+        // ================= البيانات =================
+        const DEFAULT_STATE = {
+            company: { name: "Crew & Horalo Corp", lat: 30.0444, lng: 31.2357, radius: 150 },
             users: [
                 { id: 1, username: "admin", password: "123", name: "تامر المنصوري (Owner)", role: "owner" },
-                { id: 2, username: "emp", password: "123", name: "أحمد طارق", role: "employee", baseSalary: 9600, totalLeaves: 21, usedLeaves: 2, otMultiplier: 1.5, otHours: 6, baseHoursLogged: 144, advances: 1000, penalties: 150, phone: "201000000000", email: "ahmed@crewflow.io", isCheckedIn: true, checkInTimestamp: Date.now() - 7200000, inZone: true },
-                { id: 3, username: "sara", password: "123", name: "سارة خالد", role: "employee", baseSalary: 12000, totalLeaves: 21, usedLeaves: 1, otMultiplier: 2, otHours: 4, baseHoursLogged: 152, advances: 0, penalties: 0, phone: "201100000000", email: "sara@crewflow.io", isCheckedIn: true, checkInTimestamp: Date.now() - 5400000, inZone: false },
-                { id: 4, username: "omar", password: "123", name: "عمر حسن", role: "employee", baseSalary: 8400, totalLeaves: 21, usedLeaves: 4, otMultiplier: 1.5, otHours: 8, baseHoursLogged: 160, advances: 500, penalties: 0, phone: "201200000000", email: "omar@crewflow.io", isCheckedIn: false, checkInTimestamp: null, inZone: true }
+                { id: 2, username: "emp", password: "123", name: "أحمد طارق", studio: "North Studio", desk: "N1", role: "employee", baseSalary: 9600, totalLeaves: 21, usedLeaves: 2, otMultiplier: 1.5, otHours: 6, regHours: 144, advances: 1000, penalties: 150, phone: "201000000000", email: "ahmed@corp.com", isCheckedIn: true, checkInTs: Date.now() - 7200000, inZone: true },
+                { id: 3, username: "sara", password: "123", name: "سارة خالد", studio: "North Studio", desk: "N2", role: "employee", baseSalary: 12000, totalLeaves: 21, usedLeaves: 1, otMultiplier: 2, otHours: 4, regHours: 152, advances: 0, penalties: 0, phone: "201100000000", email: "sara@corp.com", isCheckedIn: true, checkInTs: Date.now() - 5400000, inZone: false },
+                { id: 4, username: "omar", password: "123", name: "عمر حسن", studio: "South Studio", desk: "S1", role: "employee", baseSalary: 8400, totalLeaves: 21, usedLeaves: 4, otMultiplier: 1.5, otHours: 8, regHours: 160, advances: 500, penalties: 0, phone: "201200000000", email: "omar@corp.com", isCheckedIn: true, checkInTs: Date.now() - 3600000, inZone: true },
+                { id: 5, username: "mona", password: "123", name: "منى عادل", studio: "South Studio", desk: "S2", role: "employee", baseSalary: 9000, totalLeaves: 21, usedLeaves: 3, otMultiplier: 1.5, otHours: 2, regHours: 136, advances: 0, penalties: 100, phone: "201500000000", email: "mona@corp.com", isCheckedIn: false, checkInTs: null, inZone: true }
             ],
             requests: [
-                { id: 101, empId: 2, empName: "أحمد طارق", type: "سلفة مالية", date: "2026-12-10", requestedQty: 1500, approvedQty: 1000, reason: "ظرف عائلي", status: "APPROVED" },
-                { id: 102, empId: 3, empName: "سارة خالد", type: "إجازة اعتيادية", date: "2026-12-15", requestedQty: 2, approvedQty: null, reason: "سفر قصير", status: "PENDING" }
+                { id: 101, empId: 2, empName: "أحمد طارق", type: "سلفة مالية", date: "2026-12-10", reqQty: 1500, appQty: 1000, reason: "ظرف شخصي", status: "APPROVED" },
+                { id: 102, empId: 3, empName: "سارة خالد", type: "إجازة اعتيادية", date: "2026-12-12", reqQty: 2, appQty: null, reason: "سفر", status: "PENDING" }
             ],
             silentLogs: [
                 { id: 1, empId: 3, empName: "سارة خالد", exitTime: "04:45 PM", returnTime: "ما زال بالخارج" }
-            ],
-            tasks: [
-                { id: 1, title: "مراجعة تقارير المبيعات الشهرية", empId: 2, empName: "أحمد طارق", priority: "High", status: "IN_PROGRESS" },
-                { id: 2, title: "تحديث قاعدة بيانات العملاء", empId: 3, empName: "سارة خالد", priority: "Medium", status: "TODO" },
-                { id: 3, title: "إغلاق عهدة المصروفات", empId: 4, empName: "عمر حسن", priority: "High", status: "DONE" }
             ]
         };
 
-        let db = JSON.parse(localStorage.getItem('crewflow_v4_db')) || SEED_DB;
-        let currentUser = null;
-        let shiftInterval = null;
-        let geoWatchId = null;
-        let isInsideRadius = false;
-        let activeApproveReqId = null;
+        let db = JSON.parse(localStorage.getItem('ch_os_v5')) || DEFAULT_STATE;
+        let activeUser = null;
+        let orbitAnimId = null;
+        let orbitNodes = [];
+        let shiftTimerId = null;
+        let gpsWatchId = null;
+        let isInsideFence = false;
+        let modalReqId = null;
 
-        function saveDB() {
-            localStorage.setItem('crewflow_v4_db', JSON.stringify(db));
-        }
+        function save() { localStorage.setItem('ch_os_v5', JSON.stringify(db)); }
 
-        function computeFinancials(emp) {
-            const hourly = emp.baseSalary / 30 / 8; // 9h shift - 1h break = 8h net
-            const otPay = Math.round(emp.otHours * hourly * emp.otMultiplier);
-            const net = Math.round(emp.baseSalary + otPay - emp.advances - emp.penalties);
-            return { hourly: hourly.toFixed(1), otPay, net };
+        function calcPay(e) {
+            const hr = e.baseSalary / 30 / 8; // 9h shift - 1h break = 8h net
+            const ot = Math.round(e.otHours * hr * e.otMultiplier);
+            const net = Math.round(e.baseSalary + ot - e.advances - e.penalties);
+            return { hr: hr.toFixed(1), ot, net };
         }
 
         // ================= الدخول والخروج =================
-        function fillDemo(u) {
+        function fillCreds(u) {
             document.getElementById('loginUser').value = u;
             document.getElementById('loginPass').value = '123';
         }
 
-        function handleLogin() {
+        function doLogin() {
             const u = document.getElementById('loginUser').value.trim().toLowerCase();
             const p = document.getElementById('loginPass').value.trim();
             const found = db.users.find(x => x.username.toLowerCase() === u && x.password === p);
-            if (!found) return alert(lang === 'ar' ? "بيانات الدخول غير صحيحة" : "Invalid credentials");
+            if (!found) return alert("Invalid username or password");
 
-            currentUser = found;
+            activeUser = found;
             document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('appShell').style.display = 'block';
-            buildMenu();
+            document.getElementById('appWrapper').style.display = 'block';
+            buildNav();
         }
 
-        function logout() {
-            if (shiftInterval) clearInterval(shiftInterval);
-            if (geoWatchId) navigator.geolocation.clearWatch(geoWatchId);
-            currentUser = null;
-            document.getElementById('appShell').style.display = 'none';
+        function doLogout() {
+            if (orbitAnimId) cancelAnimationFrame(orbitAnimId);
+            if (shiftTimerId) clearInterval(shiftTimerId);
+            if (gpsWatchId) navigator.geolocation.clearWatch(gpsWatchId);
+            activeUser = null;
+            document.getElementById('appWrapper').style.display = 'none';
             document.getElementById('loginScreen').style.display = 'flex';
         }
 
-        function buildMenu() {
-            document.getElementById('sideUserName').innerText = currentUser.name;
-            document.getElementById('companySubBar').innerText = `${db.company.name} • Shift 9h (8h Work + 1h Break)`;
+        function buildNav() {
+            document.getElementById('sideUser').innerText = activeUser.name;
+            document.getElementById('topSub').innerText = `${db.company.name} • Shift 9h (8h Work + 1h Break)`;
 
-            const sNav = document.getElementById('sidebarNav');
-            const mDock = document.getElementById('mobileDock');
-            sNav.innerHTML = '';
-            mDock.innerHTML = '';
+            const side = document.getElementById('sideNavList');
+            const mob = document.getElementById('mobileNav');
+            side.innerHTML = '';
+            mob.innerHTML = '';
 
-            if (currentUser.role === 'owner') {
-                document.getElementById('sideUserRole').innerText = lang === 'ar' ? "المالك / الإدارة" : "Owner / Admin";
-                const pendingCnt = db.requests.filter(r => r.status === 'PENDING').length;
+            if (activeUser.role === 'owner') {
+                document.getElementById('sideRole').innerText = curLang === 'ar' ? "المالك / الإدارة" : "Owner / Admin";
+                const pend = db.requests.filter(r => r.status === 'PENDING').length;
 
-                const items = [
-                    { id: 'adminDashboardPane', icon: 'fa-chart-pie', label: I18N[lang].navOverview },
-                    { id: 'adminRequestsPane', icon: 'fa-calendar-check', label: I18N[lang].navRequests, badge: pendingCnt },
-                    { id: 'adminPayrollPane', icon: 'fa-file-invoice-dollar', label: I18N[lang].navPayroll },
-                    { id: 'adminTasksPane', icon: 'fa-list-check', label: I18N[lang].navTasks },
-                    { id: 'adminSettingsPane', icon: 'fa-sliders', label: I18N[lang].navSettings }
+                const navs = [
+                    { id: 'admOverviewPane', icon: 'fa-chart-pie', txt: LANG[curLang].navOverview },
+                    { id: 'admPayrollPane', icon: 'fa-file-invoice-dollar', txt: LANG[curLang].navPayroll },
+                    { id: 'admTimeOffPane', icon: 'fa-calendar-check', txt: LANG[curLang].navTimeOff, b: pend },
+                    { id: 'admReportsPane', icon: 'fa-chart-line', txt: LANG[curLang].navReports },
+                    { id: 'admSettingsPane', icon: 'fa-sliders', txt: LANG[curLang].navSettings }
                 ];
 
-                items.forEach((it, idx) => {
-                    const b = it.badge ? `<span class="pill-count">${it.badge}</span>` : '';
-                    sNav.innerHTML += `<button class="nav-item ${idx===0?'active':''}" onclick="switchPane('${it.id}','${it.label}',this)"><span><i class="fa-solid ${it.icon}"></i> ${it.label}</span>${b}</button>`;
-                    mDock.innerHTML += `<button class="dock-btn ${idx===0?'active':''}" onclick="switchPane('${it.id}','${it.label}',this)"><i class="fa-solid ${it.icon}"></i><span>${it.label}</span></button>`;
+                navs.forEach((n, idx) => {
+                    const badge = n.b ? `<span class="badge-num">${n.b}</span>` : '';
+                    side.innerHTML += `<button class="nav-btn ${idx===0?'active':''}" onclick="switchTab('${n.id}','${n.txt}',this)"><span><i class="fa-solid ${n.icon}"></i> ${n.txt}</span>${badge}</button>`;
+                    mob.innerHTML += `<button class="m-btn ${idx===0?'active':''}" onclick="switchTab('${n.id}','${n.txt}',this)"><i class="fa-solid ${n.icon}"></i><span>${n.txt}</span></button>`;
                 });
 
-                switchPane('adminDashboardPane', items[0].label);
-                renderAdminAll();
+                switchTab('admOverviewPane', navs[0].txt);
+                renderOwnerAll();
             } else {
-                document.getElementById('sideUserRole').innerText = lang === 'ar' ? "بوابة الموظف" : "Employee Portal";
-                const items = [
-                    { id: 'empDashboardPane', icon: 'fa-fingerprint', label: I18N[lang].navEmpHome },
-                    { id: 'empRequestsPane', icon: 'fa-paper-plane', label: I18N[lang].navEmpReq },
-                    { id: 'empCalendarPane', icon: 'fa-calendar-days', label: I18N[lang].navEmpCal }
+                document.getElementById('sideRole').innerText = curLang === 'ar' ? "بوابة الموظف" : "Employee Portal";
+                const navs = [
+                    { id: 'empHomePane', icon: 'fa-fingerprint', txt: LANG[curLang].navEmpHome },
+                    { id: 'empReqPane', icon: 'fa-paper-plane', txt: LANG[curLang].navEmpReq }
                 ];
 
-                items.forEach((it, idx) => {
-                    sNav.innerHTML += `<button class="nav-item ${idx===0?'active':''}" onclick="switchPane('${it.id}','${it.label}',this)"><span><i class="fa-solid ${it.icon}"></i> ${it.label}</span></button>`;
-                    mDock.innerHTML += `<button class="dock-btn ${idx===0?'active':''}" onclick="switchPane('${it.id}','${it.label}',this)"><i class="fa-solid ${it.icon}"></i><span>${it.label}</span></button>`;
+                navs.forEach((n, idx) => {
+                    side.innerHTML += `<button class="nav-btn ${idx===0?'active':''}" onclick="switchTab('${n.id}','${n.txt}',this)"><span><i class="fa-solid ${n.icon}"></i> ${n.txt}</span></button>`;
+                    mob.innerHTML += `<button class="m-btn ${idx===0?'active':''}" onclick="switchTab('${n.id}','${n.txt}',this)"><i class="fa-solid ${n.icon}"></i><span>${n.txt}</span></button>`;
                 });
 
-                switchPane('empDashboardPane', items[0].label);
-                renderEmployeeAll();
-                initEmployeeTracking();
+                switchTab('empHomePane', navs[0].txt);
+                renderEmpAll();
+                startSilentGPS();
             }
         }
 
-        function switchPane(id, title, el) {
-            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        function switchTab(id, title, el) {
+            document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            document.getElementById('pageHeading').innerText = title;
+            document.getElementById('topTitle').innerText = title;
             if (el) {
-                document.querySelectorAll('.nav-item, .dock-btn').forEach(x => x.classList.remove('active'));
+                document.querySelectorAll('.nav-btn, .m-btn').forEach(x => x.classList.remove('active'));
                 el.classList.add('active');
             }
-            if (id === 'adminDashboardPane') drawConstellation();
         }
 
         // ================= منطق الموظف =================
-        function renderEmployeeAll() {
-            const emp = db.users.find(u => u.id === currentUser.id);
-            currentUser = emp;
-            const fin = computeFinancials(emp);
+        function renderEmpAll() {
+            const emp = db.users.find(u => u.id === activeUser.id);
+            activeUser = emp;
+            const p = calcPay(emp);
 
-            document.getElementById('empNetPayVal').innerText = `${fin.net} EGP`;
-            document.getElementById('empPayFormulaNote').innerText = `${emp.baseSalary} + ${fin.otPay} OT - ${emp.advances + emp.penalties}`;
-            document.getElementById('empLeavesVal').innerText = `${emp.totalLeaves - emp.usedLeaves} d`;
-            document.getElementById('empLeavesSubNote').innerText = `${emp.usedLeaves} / ${emp.totalLeaves}`;
-            document.getElementById('empOtVal').innerText = `${fin.otPay} EGP`;
-            document.getElementById('empOtSubNote').innerText = `${emp.otHours}h (${emp.otMultiplier}x)`;
+            document.getElementById('empNetVal').innerText = `${p.net} EGP`;
+            document.getElementById('empNetFormula').innerText = `${emp.baseSalary} + ${p.ot} OT - ${emp.advances + emp.penalties}`;
+            document.getElementById('empLeaveVal').innerText = `${emp.totalLeaves - emp.usedLeaves} d`;
+            document.getElementById('empLeaveSub').innerText = `${emp.usedLeaves} / ${emp.totalLeaves}`;
+            document.getElementById('empOtVal').innerText = `${p.ot} EGP`;
+            document.getElementById('empOtSub').innerText = `${emp.otHours}h (${emp.otMultiplier}x)`;
 
-            // مهام الموظف
-            const tBox = document.getElementById('empTasksList');
-            tBox.innerHTML = '';
-            db.tasks.filter(t => t.empId === emp.id).forEach(t => {
-                tBox.innerHTML += `
-                    <div class="task-item" style="display:flex; justify-content:space-between; align-items:center;">
-                        <div>
-                            <strong>${t.title}</strong>
-                            <div><span class="status-tag ${t.priority==='High'?'tag-red':'tag-blue'}">${t.priority}</span></div>
-                        </div>
-                        <button class="btn btn-emerald" onclick="cycleTaskStatus(${t.id})">${t.status}</button>
-                    </div>`;
-            });
-
-            updateShiftTimerUI();
-            renderEmpRequests();
-            renderCalendar('empCalGrid', emp.id);
+            updateEmpTimer();
+            renderEmpReqs();
         }
 
-        function cycleTaskStatus(taskId) {
-            const t = db.tasks.find(x => x.id === taskId);
-            if (!t) return;
-            t.status = t.status === 'TODO' ? 'IN_PROGRESS' : (t.status === 'IN_PROGRESS' ? 'DONE' : 'TODO');
-            saveDB();
-            renderEmployeeAll();
-        }
+        function updateEmpTimer() {
+            if (shiftTimerId) clearInterval(shiftTimerId);
+            const bIn = document.getElementById('btnIn');
+            const bOut = document.getElementById('btnOut');
 
-        function updateShiftTimerUI() {
-            if (shiftInterval) clearInterval(shiftInterval);
-            const btnIn = document.getElementById('btnCheckIn');
-            const btnOut = document.getElementById('btnCheckOut');
-            const tag = document.getElementById('empShiftStatusTag');
-
-            if (currentUser.isCheckedIn && currentUser.checkInTimestamp) {
-                btnIn.style.display = 'none';
-                btnOut.style.display = 'inline-flex';
-                tag.innerText = lang === 'ar' ? 'الوردية نشطة الآن' : 'Active Shift';
-
-                const tick = () => {
-                    const diff = Math.floor((Date.now() - currentUser.checkInTimestamp) / 1000);
-                    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-                    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-                    const s = String(diff % 60).padStart(2, '0');
-                    document.getElementById('empLiveClock').innerText = `${h}:${m}:${s}`;
+            if (activeUser.isCheckedIn && activeUser.checkInTs) {
+                bIn.style.display = 'none';
+                bOut.style.display = 'inline-flex';
+                const run = () => {
+                    const sec = Math.floor((Date.now() - activeUser.checkInTs) / 1000);
+                    const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+                    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+                    const s = String(sec % 60).padStart(2, '0');
+                    document.getElementById('empTimer').innerText = `${h}:${m}:${s}`;
                 };
-                tick();
-                shiftInterval = setInterval(tick, 1000);
+                run();
+                shiftTimerId = setInterval(run, 1000);
             } else {
-                btnIn.style.display = 'inline-flex';
-                btnOut.style.display = 'none';
-                document.getElementById('empLiveClock').innerText = "00:00:00";
-                tag.innerText = I18N[lang].notCheckedIn;
+                bIn.style.display = 'inline-flex';
+                bOut.style.display = 'none';
+                document.getElementById('empTimer').innerText = "00:00:00";
             }
         }
 
-        function calcDist(lat1, lon1, lat2, lon2) {
+        function haversine(lat1, lon1, lat2, lon2) {
             const R = 6371e3;
             const p1 = lat1 * Math.PI/180, p2 = lat2 * Math.PI/180;
             const dp = (lat2-lat1) * Math.PI/180, dl = (lon2-lon1) * Math.PI/180;
@@ -1457,548 +1069,572 @@
             return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
         }
 
-        function initEmployeeTracking() {
-            checkGPSNow();
+        function startSilentGPS() {
+            pingGPS();
             if (navigator.geolocation) {
-                geoWatchId = navigator.geolocation.watchPosition(
-                    pos => evaluateLocation(pos.coords.latitude, pos.coords.longitude),
+                gpsWatchId = navigator.geolocation.watchPosition(
+                    pos => checkFence(pos.coords.latitude, pos.coords.longitude),
                     () => {},
                     { enableHighAccuracy: true, maximumAge: 10000 }
                 );
             }
         }
 
-        function checkGPSNow() {
+        function pingGPS() {
             if (!navigator.geolocation) return;
             navigator.geolocation.getCurrentPosition(
-                pos => evaluateLocation(pos.coords.latitude, pos.coords.longitude),
+                pos => checkFence(pos.coords.latitude, pos.coords.longitude),
                 () => {
-                    document.getElementById('geoTitleText').innerText = lang === 'ar' ? "يرجى تفعيل صلاحية GPS" : "Please Enable GPS Permission";
+                    document.getElementById('empGpsHead').innerText = curLang === 'ar' ? "يرجى تفعيل GPS" : "Enable GPS";
                 },
                 { enableHighAccuracy: true }
             );
         }
 
-        function evaluateLocation(lat, lng) {
-            const d = calcDist(lat, lng, db.company.lat, db.company.lng);
-            const inside = d <= db.company.radius;
-            isInsideRadius = inside;
+        function checkFence(lat, lng) {
+            const dist = haversine(lat, lng, db.company.lat, db.company.lng);
+            const inside = dist <= db.company.radius;
+            isInsideFence = inside;
 
-            const icon = document.getElementById('geoShieldIcon');
-            const title = document.getElementById('geoTitleText');
-            const sub = document.getElementById('geoSubText');
-            const btnIn = document.getElementById('btnCheckIn');
+            const bIn = document.getElementById('btnIn');
+            const head = document.getElementById('empGpsHead');
+            const desc = document.getElementById('empGpsDesc');
+            const badge = document.getElementById('empGpsBadge');
 
             if (inside) {
-                icon.style.background = "var(--emerald-light)";
-                icon.style.color = "var(--emerald)";
-                title.innerText = lang === 'ar' ? "أنت داخل نطاق الشركة" : "Inside Company Geofence";
-                sub.innerText = `${d}m / ${db.company.radius}m`;
-                if (!currentUser.isCheckedIn) btnIn.disabled = false;
+                badge.style.background = "rgba(16,185,129,0.15)";
+                badge.style.color = "#10b981";
+                head.innerText = curLang === 'ar' ? "داخل نطاق الشركة" : "Inside Company Geofence";
+                desc.innerText = `${dist}m / ${db.company.radius}m`;
+                if (!activeUser.isCheckedIn) bIn.disabled = false;
             } else {
-                icon.style.background = "var(--rose-light)";
-                icon.style.color = "var(--rose)";
-                title.innerText = lang === 'ar' ? "أنت خارج نطاق الشركة" : "Outside Company Geofence";
-                sub.innerText = `${d}m (${lang === 'ar' ? 'المسموح' : 'Allowed'}: ${db.company.radius}m)`;
-                btnIn.disabled = true;
+                badge.style.background = "rgba(239,68,68,0.15)";
+                badge.style.color = "#ef4444";
+                head.innerText = curLang === 'ar' ? "خارج نطاق الشركة" : "Outside Company Geofence";
+                desc.innerText = `${dist}m (Max: ${db.company.radius}m)`;
+                bIn.disabled = true;
             }
 
-            // التتبع الصامت بدون أي تنبيه للموظف
-            const emp = db.users.find(u => u.id === currentUser.id);
+            // التتبع الصامت التلقائي في الخلفية
+            const emp = db.users.find(u => u.id === activeUser.id);
             if (emp && emp.isCheckedIn) {
-                const tStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 if (!inside && emp.inZone) {
                     emp.inZone = false;
-                    db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, exitTime: tStr, returnTime: "ما زال بالخارج" });
-                    saveDB();
+                    db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, exitTime: t, returnTime: "ما زال بالخارج" });
+                    save();
                 } else if (inside && !emp.inZone) {
                     emp.inZone = true;
                     const open = [...db.silentLogs].reverse().find(l => l.empId === emp.id && l.returnTime === "ما زال بالخارج");
-                    if (open) open.returnTime = tStr;
-                    saveDB();
+                    if (open) open.returnTime = t;
+                    save();
                 }
             }
         }
 
-        function doCheckIn() {
-            if (!isInsideRadius) return;
-            const emp = db.users.find(u => u.id === currentUser.id);
+        function checkInEmp() {
+            if (!isInsideFence) return;
+            const emp = db.users.find(u => u.id === activeUser.id);
             emp.isCheckedIn = true;
-            emp.checkInTimestamp = Date.now();
+            emp.checkInTs = Date.now();
             emp.inZone = true;
-            currentUser = emp;
-            saveDB();
-            updateShiftTimerUI();
+            activeUser = emp;
+            save();
+            updateEmpTimer();
         }
 
-        function doCheckOut() {
-            const emp = db.users.find(u => u.id === currentUser.id);
-            if (emp.checkInTimestamp) {
-                const hrs = (Date.now() - emp.checkInTimestamp) / 3600000;
-                emp.baseHoursLogged += Math.min(8, Math.round(hrs));
-                if (hrs > 9) {
-                    emp.otHours = parseFloat((emp.otHours + (hrs - 9)).toFixed(2));
-                }
+        function checkOutEmp() {
+            const emp = db.users.find(u => u.id === activeUser.id);
+            if (emp.checkInTs) {
+                const hrs = (Date.now() - emp.checkInTs) / 3600000;
+                emp.regHours += Math.min(8, Math.round(hrs));
+                if (hrs > 9) emp.otHours = parseFloat((emp.otHours + (hrs - 9)).toFixed(2));
             }
             emp.isCheckedIn = false;
-            emp.checkInTimestamp = null;
-            currentUser = emp;
-            saveDB();
-            renderEmployeeAll();
-            checkGPSNow();
+            emp.checkInTs = null;
+            activeUser = emp;
+            save();
+            renderEmpAll();
+            pingGPS();
         }
 
-        function createRequest() {
-            const type = document.getElementById('reqTypeSel').value;
-            const date = document.getElementById('reqDateInp').value;
-            const qty = parseFloat(document.getElementById('reqQtyInp').value);
-            const reason = document.getElementById('reqReasonInp').value.trim();
-            if (!date || isNaN(qty) || qty <= 0) return alert(lang === 'ar' ? "أدخل التاريخ والكمية" : "Enter date and quantity");
+        function submitReq() {
+            const type = document.getElementById('rType').value;
+            const date = document.getElementById('rDate').value;
+            const qty = parseFloat(document.getElementById('rQty').value);
+            const reason = document.getElementById('rNote').value.trim();
+            if (!date || isNaN(qty) || qty <= 0) return alert("يرجى إدخال التاريخ والكمية");
 
             db.requests.push({
-                id: Date.now(),
-                empId: currentUser.id,
-                empName: currentUser.name,
-                type, date, requestedQty: qty, approvedQty: null, reason, status: "PENDING"
+                id: Date.now(), empId: activeUser.id, empName: activeUser.name,
+                type, date, reqQty: qty, appQty: null, reason, status: "PENDING"
             });
-            document.getElementById('reqQtyInp').value = '';
-            document.getElementById('reqReasonInp').value = '';
-            saveDB();
-            renderEmpRequests();
+            document.getElementById('rQty').value = '';
+            document.getElementById('rNote').value = '';
+            save();
+            renderEmpReqs();
         }
 
-        function renderEmpRequests() {
-            const box = document.getElementById('empReqListContainer');
+        function renderEmpReqs() {
+            const box = document.getElementById('empReqTimeline');
             box.innerHTML = '';
-            db.requests.filter(r => r.empId === currentUser.id).reverse().forEach(r => {
-                const badge = r.status === 'PENDING' ? '<span class="status-tag tag-amber">Pending / قيد المراجعة</span>'
-                    : (r.status === 'APPROVED' ? `<span class="status-tag tag-green">Approved: ${r.approvedQty} (من ${r.requestedQty})</span>` : '<span class="status-tag tag-red">Rejected / مرفوض</span>');
-
+            db.requests.filter(r => r.empId === activeUser.id).reverse().forEach(r => {
+                const st = r.status === 'PENDING' ? '<span class="tag tag-a">Pending / قيد المراجعة</span>'
+                    : (r.status === 'APPROVED' ? `<span class="tag tag-g">Approved: ${r.appQty} (من ${r.reqQty})</span>` : '<span class="tag tag-r">Rejected / مرفوض</span>');
                 box.innerHTML += `
-                    <div style="padding:12px 14px; border:1px solid var(--border-subtle); border-radius:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                        <div>
-                            <strong>${r.type} (${r.requestedQty})</strong> • <small style="color:var(--ink-secondary)">${r.date}</small>
-                            <div style="font-size:12px; color:var(--ink-secondary);">${r.reason || ''}</div>
-                        </div>
-                        ${badge}
+                    <div style="padding:12px; border:1px solid var(--border); border-radius:12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                        <div><strong>${r.type} (${r.reqQty})</strong> • <small style="color:var(--text-muted)">${r.date}</small><div style="font-size:12px;color:var(--text-muted)">${r.reason||''}</div></div>
+                        ${st}
                     </div>`;
             });
         }
 
-        // ================= منطق الأونر (Admin Dashboard) =================
-        function renderAdminAll() {
+        // ================= منطق الأونر (Crew + Horalo + Reports) =================
+        function renderOwnerAll() {
             const emps = db.users.filter(u => u.role === 'employee');
-            const present = emps.filter(e => e.isCheckedIn && e.inZone).length;
-            const breaches = emps.filter(e => e.isCheckedIn && !e.inZone).length;
-            const pending = db.requests.filter(r => r.status === 'PENDING').length;
+            const onSite = emps.filter(e => e.isCheckedIn && e.inZone).length;
+            const breach = emps.filter(e => e.isCheckedIn && !e.inZone).length;
+            const pend = db.requests.filter(r => r.status === 'PENDING').length;
 
-            let totalPay = 0;
-            emps.forEach(e => totalPay += computeFinancials(e).net);
-
-            document.getElementById('admKpiPresent').innerText = `${present} / ${emps.length}`;
-            document.getElementById('admKpiPayroll').innerText = `${totalPay} EGP`;
-            document.getElementById('admKpiPending').innerText = pending;
-            document.getElementById('admKpiBreaches').innerText = breaches;
-            document.getElementById('admRadiusBadge').innerText = `${db.company.radius}m`;
-
-            // مؤشر الانضباط
-            const score = emps.length ? Math.round(((emps.length - breaches) / emps.length) * 100) : 100;
-            document.getElementById('disciplinePct').innerText = `${score}%`;
-            document.getElementById('disciplineDonut').style.background = `conic-gradient(var(--emerald) 0% ${score}%, #e2e8f0 ${score}% 100%)`;
-
-            // رسم مخطط الأعمدة (Horalo Tracked Hours)
-            const chart = document.getElementById('hoursBarChart');
-            chart.innerHTML = '';
+            let sumNet = 0, sumBase = 0, sumOt = 0, sumDed = 0;
             emps.forEach(e => {
-                const baseH = Math.min(130, (e.baseHoursLogged / 176) * 130);
-                const otH = Math.min(45, e.otHours * 4);
-                chart.innerHTML += `
-                    <div class="bar-col">
-                        <small style="font-size:10px;font-weight:800;">${e.baseHoursLogged + e.otHours}h</small>
-                        <div class="bar-stack">
-                            <div class="bar-base" style="height:${baseH}px"></div>
-                            <div class="bar-ot" style="height:${otH}px"></div>
+                const p = calcPay(e);
+                sumNet += p.net; sumBase += e.baseSalary; sumOt += p.ot; sumDed += (e.advances + e.penalties);
+            });
+
+            document.getElementById('kpiOnSite').innerText = `${onSite} / ${emps.length}`;
+            document.getElementById('kpiPayroll').innerText = `${sumNet.toLocaleString()} EGP`;
+            document.getElementById('kpiPending').innerText = pend;
+            document.getElementById('kpiBreach').innerText = breach;
+            document.getElementById('payrunTotalBig').innerText = `${sumNet.toLocaleString()} EGP`;
+
+            // Cost Breakdown
+            document.getElementById('costBreakdownList').innerHTML = `
+                <div style="display:flex;justify-content:space-between;"><span>Base Salaries:</span><strong>${sumBase.toLocaleString()} EGP</strong></div>
+                <div style="display:flex;justify-content:space-between;color:var(--emerald);"><span>Overtime Additions:</span><strong>+${sumOt.toLocaleString()} EGP</strong></div>
+                <div style="display:flex;justify-content:space-between;color:var(--rose);"><span>Advances & Deductions:</span><strong>-${sumDed.toLocaleString()} EGP</strong></div>
+                <hr style="border-color:var(--border);margin:6px 0;">
+                <div style="display:flex;justify-content:space-between;font-size:15px;"><span>Total Net Payable:</span><strong style="color:var(--royal)">${sumNet.toLocaleString()} EGP</strong></div>
+            `;
+
+            // Tracked Hours Bar Chart (Horalo)
+            const bars = document.getElementById('trackedHoursBars');
+            bars.innerHTML = '';
+            emps.forEach(e => {
+                const hReg = Math.min(130, (e.regHours / 176) * 130);
+                const hOt = Math.min(45, e.otHours * 4);
+                bars.innerHTML += `
+                    <div class="bar-unit">
+                        <small style="font-size:10px;font-weight:800;">${e.regHours + e.otHours}h</small>
+                        <div class="bar-pills">
+                            <div class="b-reg" style="height:${hReg}px"></div>
+                            <div class="b-ot" style="height:${hOt}px"></div>
                         </div>
-                        <span class="bar-label">${e.name.split(' ')[0]}</span>
+                        <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${e.name.split(' ')[0]}</span>
                     </div>`;
             });
 
-            // سجل الخروج الصامت
-            const logsBox = document.getElementById('admSilentLogsBox');
-            logsBox.innerHTML = '';
-            [...db.silentLogs].reverse().forEach(l => {
-                const out = l.returnTime === "ما زال بالخارج";
-                logsBox.innerHTML += `
-                    <div style="padding:10px 12px; border-radius:12px; background:${out?'var(--rose-light)':'var(--emerald-light)'}; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
-                        <div>
-                            <strong>${l.empName}</strong><br>
-                            <span>Out: <b>${l.exitTime}</b> • In: <b>${l.returnTime}</b></span>
+            // Office Studio Map (Horalo North & South Studios)
+            const studios = ['North Studio', 'South Studio'];
+            const sGrid = document.getElementById('studioRoomsGrid');
+            sGrid.innerHTML = '';
+            studios.forEach(stName => {
+                const roomEmps = emps.filter(e => (e.studio || 'North Studio') === stName);
+                let desksHtml = '';
+                roomEmps.forEach((e, idx) => {
+                    const cls = e.isCheckedIn ? (e.inZone ? 'active-in' : 'alert-out') : '';
+                    const badge = e.isCheckedIn ? (e.inZone ? '<span class="tag tag-g">In Zone</span>' : '<span class="tag tag-r">Out!</span>') : '<span class="tag">Off</span>';
+                    desksHtml += `
+                        <div class="desk-card ${cls}">
+                            <div class="desk-num">${e.desk || ('D'+(idx+1))}</div>
+                            <div style="flex:1; overflow:hidden;">
+                                <strong style="font-size:12px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${e.name}</strong>
+                                ${badge}
+                            </div>
+                        </div>`;
+                });
+                sGrid.innerHTML += `
+                    <div class="room-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:13px;">${stName}</strong>
+                            <small style="color:var(--text-muted);">${roomEmps.length} Desks</small>
                         </div>
-                        <span class="status-tag ${out?'tag-red':'tag-green'}">${out?'Out of Zone':'Returned'}</span>
+                        <div class="desks-row">${desksHtml}</div>
                     </div>`;
             });
 
-            // خريطة المقاعد والمكاتب (Horalo Desk Map)
-            const deskGrid = document.getElementById('officeDeskGrid');
-            deskGrid.innerHTML = '';
-            emps.forEach((e, i) => {
-                let cls = '';
-                let st = 'Off Shift';
-                if (e.isCheckedIn && e.inZone) { cls = 'occupied'; st = 'On-Site'; }
-                else if (e.isCheckedIn && !e.inZone) { cls = 'breach'; st = 'Left Zone!'; }
-
-                deskGrid.innerHTML += `
-                    <div class="desk-slot ${cls}">
-                        <div class="desk-avatar">${e.name.charAt(0)}</div>
-                        <strong style="font-size:12.5px;display:block;">${e.name.split(' ')[0]}</strong>
-                        <small style="font-size:11px;color:var(--ink-secondary);">Desk #0${i+1} • ${st}</small>
-                    </div>`;
-            });
-
-            // جدول الطلبات
-            const rBody = document.getElementById('admReqTableBody');
-            rBody.innerHTML = '';
-            [...db.requests].reverse().forEach(r => {
-                const badge = r.status === 'PENDING' ? '<span class="status-tag tag-amber">Pending</span>'
-                    : (r.status === 'APPROVED' ? `<span class="status-tag tag-green">Approved (${r.approvedQty})</span>` : '<span class="status-tag tag-red">Rejected</span>');
-                const acts = r.status === 'PENDING' ? `
-                    <button class="btn btn-emerald" onclick="openApproveModal(${r.id})">✓</button>
-                    <button class="btn btn-rose" onclick="rejectReq(${r.id})">✕</button>
-                ` : '-';
-
-                rBody.innerHTML += `
-                    <tr>
-                        <td><strong>${r.empName}</strong></td>
-                        <td>${r.type}</td>
-                        <td>${r.date}</td>
-                        <td>${r.requestedQty}</td>
-                        <td>${r.reason || '-'}</td>
-                        <td>${badge}</td>
-                        <td>${acts}</td>
-                    </tr>`;
-            });
-
-            // جدول الرواتب
-            const pBody = document.getElementById('admPayrollBody');
+            // Payroll Table
+            const pBody = document.getElementById('payrollTableBody');
             pBody.innerHTML = '';
             emps.forEach(e => {
-                const f = computeFinancials(e);
+                const p = calcPay(e);
                 pBody.innerHTML += `
                     <tr>
                         <td><strong>${e.name}</strong></td>
                         <td>${e.baseSalary}</td>
-                        <td>${f.hourly}</td>
-                        <td style="color:var(--royal-blue);font-weight:700;">+${f.otPay} (${e.otHours}h×${e.otMultiplier}x)</td>
+                        <td>${p.hr}</td>
+                        <td style="color:var(--emerald);font-weight:700;">+${p.ot} (${e.otHours}h×${e.otMultiplier}x)</td>
                         <td style="color:var(--amber);">-${e.advances}</td>
                         <td style="color:var(--rose);">-${e.penalties}</td>
-                        <td><strong style="color:var(--emerald);font-size:14px;">${f.net} EGP</strong></td>
-                        <td><button class="btn btn-wa" onclick="openPayslip(${e.id})"><i class="fa-brands fa-whatsapp"></i> Payslip</button></td>
+                        <td><strong style="color:var(--royal);">${p.net} EGP</strong></td>
+                        <td><button class="btn btn-wa" onclick="openSlip(${e.id})"><i class="fa-brands fa-whatsapp"></i> Payslip</button></td>
                     </tr>`;
             });
 
-            // المهام Kanban
-            renderKanban();
+            // Requests Table
+            const rBody = document.getElementById('admReqBody');
+            rBody.innerHTML = '';
+            [...db.requests].reverse().forEach(r => {
+                const tag = r.status === 'PENDING' ? '<span class="tag tag-a">Pending</span>'
+                    : (r.status === 'APPROVED' ? `<span class="tag tag-g">Approved (${r.appQty})</span>` : '<span class="tag tag-r">Rejected</span>');
+                const act = r.status === 'PENDING' ? `
+                    <button class="btn btn-emerald" onclick="openAppModal(${r.id})">✓</button>
+                    <button class="btn btn-rose" onclick="rejectRequest(${r.id})">✕</button>
+                ` : '-';
+                rBody.innerHTML += `<tr><td><strong>${r.empName}</strong></td><td>${r.type}</td><td>${r.date}</td><td>${r.reqQty}</td><td>${r.reason||'-'}</td><td>${tag}</td><td>${act}</td></tr>`;
+            });
 
-            // جدول الموظفين بالإعدادات
-            const sTable = document.getElementById('admStaffTable');
-            const tSel = document.getElementById('taskEmpSel');
-            sTable.innerHTML = '';
-            tSel.innerHTML = '';
+            // Horizontal Timeline (Crew Time Off)
+            renderHorizontalTimeline(emps);
+
+            // Reports Tables
+            const repGeo = document.getElementById('repGeoBody');
+            repGeo.innerHTML = '';
+            [...db.silentLogs].reverse().forEach(l => {
+                const out = l.returnTime === "ما زال بالخارج";
+                repGeo.innerHTML += `<tr><td><strong>${l.empName}</strong></td><td style="color:var(--rose);font-weight:700;">${l.exitTime}</td><td style="color:var(--emerald);font-weight:700;">${l.returnTime}</td><td><span class="tag ${out?'tag-r':'tag-g'}">${out?'Out of Zone':'Returned'}</span></td></tr>`;
+            });
+
+            const repBal = document.getElementById('repBalBody');
+            repBal.innerHTML = '';
             emps.forEach(e => {
-                tSel.innerHTML += `<option value="${e.id}">${e.name}</option>`;
-                sTable.innerHTML += `
+                repBal.innerHTML += `<tr><td><strong>${e.name}</strong></td><td>${e.totalLeaves - e.usedLeaves} / ${e.totalLeaves} d</td><td>${e.otHours} hrs</td><td style="color:var(--rose);font-weight:700;">${e.advances + e.penalties} EGP</td></tr>`;
+            });
+
+            // Staff Manage Table
+            const sBody = document.getElementById('staffManageBody');
+            sBody.innerHTML = '';
+            emps.forEach(e => {
+                sBody.innerHTML += `
                     <tr>
                         <td><strong>${e.name}</strong> (${e.username})</td>
                         <td>${e.baseSalary}</td>
                         <td>${e.totalLeaves - e.usedLeaves} / ${e.totalLeaves}</td>
                         <td>
-                            <select class="field-sel" style="width:110px;padding:5px;" onchange="changeOtMult(${e.id}, this.value)">
+                            <select class="sel" style="width:100px;padding:4px;" onchange="setOtRate(${e.id}, this.value)">
                                 <option value="1" ${e.otMultiplier==1?'selected':''}>1x</option>
                                 <option value="1.5" ${e.otMultiplier==1.5?'selected':''}>1.5x</option>
                                 <option value="2" ${e.otMultiplier==2?'selected':''}>2x</option>
                             </select>
                         </td>
-                        <td><button class="btn btn-rose" onclick="delEmp(${e.id})"><i class="fa-solid fa-trash"></i></button></td>
+                        <td><button class="btn btn-rose" onclick="removeStaff(${e.id})"><i class="fa-solid fa-trash"></i></button></td>
                     </tr>`;
             });
 
-            document.getElementById('cfgName').value = db.company.name;
-            document.getElementById('cfgLat').value = db.company.lat;
-            document.getElementById('cfgLng').value = db.company.lng;
-            document.getElementById('cfgRad').value = db.company.radius;
+            document.getElementById('gName').value = db.company.name;
+            document.getElementById('gLat').value = db.company.lat;
+            document.getElementById('gLng').value = db.company.lng;
+            document.getElementById('gRad').value = db.company.radius;
 
-            renderCalendar('admCalGrid', null);
-            drawConstellation();
+            start3DOrbit(emps);
         }
 
-        // رسم كوكبة الموظفين التفاعلية (People Constellation Canvas)
-        function drawConstellation() {
-            const canvas = document.getElementById('constellationCanvas');
+        // ================= كوكبة الموظفين 3D Orbital التفاعلية (Crew Style) =================
+        function start3DOrbit(emps) {
+            if (orbitAnimId) cancelAnimationFrame(orbitAnimId);
+            const canvas = document.getElementById('orbitCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            canvas.width = canvas.offsetWidth;
-            canvas.height = 250;
+            let angleOffset = 0;
 
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const cx = canvas.width / 2;
-            const cy = canvas.height / 2;
+            canvas.onmousemove = (ev) => {
+                const rect = canvas.getBoundingClientRect();
+                const mx = ev.clientX - rect.left;
+                const my = ev.clientY - rect.top;
+                const tip = document.getElementById('orbitTooltip');
+                let hit = null;
 
-            // دوائر المدارات
-            [55, 95].forEach(r => {
+                orbitNodes.forEach(n => {
+                    if (Math.hypot(mx - n.x, my - n.y) < 18) hit = n;
+                });
+
+                if (hit) {
+                    tip.style.display = 'block';
+                    tip.style.left = `${mx + 12}px`;
+                    tip.style.top = `${my - 10}px`;
+                    tip.innerHTML = `<strong>${hit.emp.name}</strong><br>${hit.emp.studio} • ${hit.emp.inZone ? 'In Zone' : 'Out of Zone!'}`;
+                } else {
+                    tip.style.display = 'none';
+                }
+            };
+
+            function renderFrame() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = 270;
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // حلقات المدار 3D
+                [65, 115].forEach((rx, idx) => {
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy, rx * 1.4, rx * 0.65, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = idx === 0 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(56, 189, 248, 0.2)';
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                });
+
+                // مركز الشركة HQ
+                const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 26);
+                grad.addColorStop(0, '#38bdf8');
+                grad.addColorStop(1, '#1d4ed8');
                 ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-                ctx.setLineDash([4, 4]);
-                ctx.stroke();
-                ctx.setLineDash([]);
-            });
-
-            // مركز الشركة
-            ctx.beginPath();
-            ctx.arc(cx, cy, 20, 0, Math.PI * 2);
-            ctx.fillStyle = '#2563eb';
-            ctx.fill();
-            ctx.fillStyle = '#fff';
-            ctx.font = 'bold 11px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('HQ', cx, cy + 4);
-
-            const emps = db.users.filter(u => u.role === 'employee');
-            emps.forEach((emp, i) => {
-                const angle = (i / emps.length) * Math.PI * 2 - Math.PI / 4;
-                const dist = emp.isCheckedIn && emp.inZone ? 55 : 98;
-                const nx = cx + Math.cos(angle) * dist;
-                const ny = cy + Math.sin(angle) * dist;
-
-                let color = '#64748b'; // Offline
-                if (emp.isCheckedIn && emp.inZone) color = '#10b981'; // Inside
-                else if (emp.isCheckedIn && !emp.inZone) color = '#ef4444'; // Outside
-
-                // خط الاتصال
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(nx, ny);
-                ctx.strokeStyle = color + '55';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                // عقدة الموظف
-                ctx.beginPath();
-                ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-                ctx.fillStyle = color;
+                ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
                 ctx.fill();
-
                 ctx.fillStyle = '#fff';
                 ctx.font = 'bold 11px sans-serif';
-                ctx.fillText(emp.name.split(' ')[0], nx, ny + 26);
-            });
-        }
+                ctx.textAlign = 'center';
+                ctx.fillText('HQ', cx, cy + 4);
 
-        // المهام Kanban
-        function addNewTask() {
-            const title = document.getElementById('taskTitleInp').value.trim();
-            const empId = parseInt(document.getElementById('taskEmpSel').value);
-            const priority = document.getElementById('taskPrioritySel').value;
-            const emp = db.users.find(u => u.id === empId);
-            if (!title || !emp) return;
+                orbitNodes = [];
+                emps.forEach((emp, i) => {
+                    const theta = angleOffset + (i / emps.length) * Math.PI * 2;
+                    const radiusFactor = (emp.isCheckedIn && emp.inZone) ? 65 : 115;
+                    const nx = cx + Math.cos(theta) * (radiusFactor * 1.4);
+                    const ny = cy + Math.sin(theta) * (radiusFactor * 0.65);
 
-            db.tasks.push({ id: Date.now(), title, empId, empName: emp.name, priority, status: 'TODO' });
-            document.getElementById('taskTitleInp').value = '';
-            saveDB();
-            renderKanban();
-        }
+                    let col = '#64748b';
+                    if (emp.isCheckedIn && emp.inZone) col = '#10b981';
+                    else if (emp.isCheckedIn && !emp.inZone) col = '#ef4444';
 
-        function renderKanban() {
-            ['TODO', 'IN_PROGRESS', 'DONE'].forEach(st => {
-                const containerId = st === 'TODO' ? 'kanbanTodo' : (st === 'IN_PROGRESS' ? 'kanbanProgress' : 'kanbanDone');
-                const el = document.getElementById(containerId);
-                el.innerHTML = '';
-                db.tasks.filter(t => t.status === st).forEach(t => {
-                    el.innerHTML += `
-                        <div class="task-item">
-                            <div style="font-weight:700;font-size:13px;">${t.title}</div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                                <small style="color:var(--ink-secondary);">${t.empName}</small>
-                                <span class="status-tag ${t.priority==='High'?'tag-red':'tag-blue'}">${t.priority}</span>
-                            </div>
-                        </div>`;
+                    // خط الاتصال
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(nx, ny);
+                    ctx.strokeStyle = col + '66';
+                    ctx.lineWidth = 1.4;
+                    ctx.stroke();
+
+                    // هالة الموظف
+                    ctx.beginPath();
+                    ctx.arc(nx, ny, 16, 0, Math.PI * 2);
+                    ctx.fillStyle = col;
+                    ctx.fill();
+
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.fillText(emp.name.charAt(0), nx, ny + 4);
+
+                    ctx.fillStyle = '#e2e8f0';
+                    ctx.font = '10px sans-serif';
+                    ctx.fillText(emp.name.split(' ')[0], nx, ny + 28);
+
+                    orbitNodes.push({ x: nx, y: ny, emp });
                 });
+
+                angleOffset += 0.004;
+                orbitAnimId = requestAnimationFrame(renderFrame);
+            }
+            renderFrame();
+        }
+
+        // ================= الخط الزمني الأفقي (Crew Time Off Timeline) =================
+        function renderHorizontalTimeline(emps) {
+            const tbl = document.getElementById('horizontalTimelineTbl');
+            if (!tbl) return;
+            const now = new Date();
+            const y = now.getFullYear(), m = now.getMonth();
+            const daysCount = 14; // عرض 14 يوم تفاعلي
+
+            let headHtml = `<tr><th class="tl-emp-cell">Employee</th>`;
+            for (let d = 1; d <= daysCount; d++) {
+                headHtml += `<th>${d}/${m+1}</th>`;
+            }
+            headHtml += `</tr>`;
+
+            let rowsHtml = '';
+            emps.forEach(e => {
+                rowsHtml += `<tr><td class="tl-emp-cell">${e.name}</td>`;
+                for (let d = 1; d <= daysCount; d++) {
+                    const dStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                    const hasLeave = db.requests.some(r => r.empId === e.id && r.status === 'APPROVED' && r.type.includes('إجازة') && r.date === dStr);
+                    if (hasLeave) rowsHtml += `<td><span class="tl-bar-leave">Leave</span></td>`;
+                    else if (d <= now.getDate()) rowsHtml += `<td><span class="tl-bar-work">8h</span></td>`;
+                    else rowsHtml += `<td>-</td>`;
+                }
+                rowsHtml += `</tr>`;
             });
+            tbl.innerHTML = headHtml + rowsHtml;
         }
 
-        // الموافقات والخصومات والـ Payslip
-        function openApproveModal(reqId) {
-            const r = db.requests.find(x => x.id === reqId);
+        // ================= تصدير التقارير CSV =================
+        function exportCSV(type) {
+            let csv = "\uFEFF";
+            if (type === 'geofence') {
+                csv += "Employee,Exit Time,Return Time\n";
+                db.silentLogs.forEach(l => csv += `"${l.empName}","${l.exitTime}","${l.returnTime}"\n`);
+            } else {
+                csv += "Employee,Base Salary,Overtime Hours,Remaining Leaves,Deductions\n";
+                db.users.filter(u => u.role === 'employee').forEach(e => {
+                    csv += `"${e.name}",${e.baseSalary},${e.otHours},${e.totalLeaves - e.usedLeaves},${e.advances + e.penalties}\n`;
+                });
+            }
+            const a = document.createElement('a');
+            a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            a.download = `Report_${type}_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+        }
+
+        // ================= الموافقات، الخصومات، Payslip، والإدارة =================
+        function openAppModal(id) {
+            const r = db.requests.find(x => x.id === id);
             if (!r) return;
-            activeApproveReqId = reqId;
-            document.getElementById('appModalDesc').innerText = `${r.empName} • ${r.type} (${r.date})`;
-            document.getElementById('appModalQty').value = r.requestedQty;
-            document.getElementById('approveModal').style.display = 'flex';
+            modalReqId = id;
+            document.getElementById('appDesc').innerText = `${r.empName} • ${r.type} (${r.date})`;
+            document.getElementById('appQty').value = r.reqQty;
+            document.getElementById('appModal').style.display = 'flex';
         }
 
-        function confirmApproval() {
-            const r = db.requests.find(x => x.id === activeApproveReqId);
-            const val = parseFloat(document.getElementById('appModalQty').value);
+        function confirmApprove() {
+            const r = db.requests.find(x => x.id === modalReqId);
+            const val = parseFloat(document.getElementById('appQty').value);
             if (!r || isNaN(val) || val <= 0) return;
-
             r.status = 'APPROVED';
-            r.approvedQty = val;
+            r.appQty = val;
 
-            const emp = db.users.find(u => u.id === r.empId);
-            if (emp) {
-                if (r.type.includes('سلفة')) emp.advances += val;
-                else if (r.type.includes('إجازة')) emp.usedLeaves += val;
-                else if (r.type.includes('أوفرتايم')) emp.otHours += val;
+            const e = db.users.find(u => u.id === r.empId);
+            if (e) {
+                if (r.type.includes('سلفة')) e.advances += val;
+                else if (r.type.includes('إجازة')) e.usedLeaves += val;
+                else if (r.type.includes('أوفرتايم')) e.otHours += val;
             }
             closeModals();
-            saveDB();
-            buildMenu();
+            save();
+            buildNav();
         }
 
-        function rejectReq(id) {
+        function rejectRequest(id) {
             const r = db.requests.find(x => x.id === id);
-            if (r) { r.status = 'REJECTED'; saveDB(); buildMenu(); }
+            if (r) { r.status = 'REJECTED'; save(); buildNav(); }
         }
 
         function openPenaltyModal() {
-            const sel = document.getElementById('penEmpSel');
+            const sel = document.getElementById('penEmp');
             sel.innerHTML = '';
             db.users.filter(u => u.role === 'employee').forEach(e => sel.innerHTML += `<option value="${e.id}">${e.name}</option>`);
-            document.getElementById('penaltyModal').style.display = 'flex';
+            document.getElementById('penModal').style.display = 'flex';
         }
 
-        function submitPenalty() {
-            const empId = parseInt(document.getElementById('penEmpSel').value);
-            const amt = parseFloat(document.getElementById('penAmtInp').value);
+        function applyPen() {
+            const id = parseInt(document.getElementById('penEmp').value);
+            const amt = parseFloat(document.getElementById('penAmt').value);
             if (isNaN(amt) || amt <= 0) return;
-            const emp = db.users.find(u => u.id === empId);
-            if (emp) emp.penalties += amt;
-            document.getElementById('penAmtInp').value = '';
+            const e = db.users.find(u => u.id === id);
+            if (e) e.penalties += amt;
+            document.getElementById('penAmt').value = '';
             closeModals();
-            saveDB();
-            renderAdminAll();
+            save();
+            renderOwnerAll();
         }
 
-        function openPayslip(empId) {
-            const emp = db.users.find(u => u.id === empId);
-            if (!emp) return;
-            const f = computeFinancials(emp);
-
-            document.getElementById('payslipBody').innerHTML = `
+        function openSlip(id) {
+            const e = db.users.find(u => u.id === id);
+            if (!e) return;
+            const p = calcPay(e);
+            document.getElementById('slipText').innerHTML = `
                 <strong>Company:</strong> ${db.company.name}<br>
-                <strong>Employee:</strong> ${emp.name}<br>
-                <strong>Base Salary:</strong> ${emp.baseSalary} EGP (${f.hourly}/hr)<br>
-                <strong>Overtime (${emp.otHours}h × ${emp.otMultiplier}x):</strong> +${f.otPay} EGP<br>
-                <strong>Advances:</strong> -${emp.advances} EGP<br>
-                <strong>Deductions:</strong> -${emp.penalties} EGP<br>
-                <hr style="margin:6px 0;border-color:var(--border-subtle);">
-                <strong style="font-size:15px;color:var(--emerald);">Net Payable: ${f.net} EGP</strong>
+                <strong>Employee:</strong> ${e.name}<br>
+                <strong>Base Salary:</strong> ${e.baseSalary} EGP (${p.hr}/hr)<br>
+                <strong>Overtime (${e.otHours}h × ${e.otMultiplier}x):</strong> +${p.ot} EGP<br>
+                <strong>Advances:</strong> -${e.advances} EGP<br>
+                <strong>Deductions:</strong> -${e.penalties} EGP<br>
+                <hr style="margin:6px 0;border-color:var(--border);">
+                <strong style="font-size:15px;color:var(--emerald);">Net Salary: ${p.net} EGP</strong>
             `;
-
-            const msg = `Payslip - ${db.company.name}%0AEmployee: ${emp.name}%0ABase: ${emp.baseSalary}%0AOvertime: +${f.otPay}%0AAdvances: -${emp.advances}%0ADeductions: -${emp.penalties}%0ANet Salary: ${f.net} EGP`;
-            document.getElementById('waLink').href = `https://wa.me/${emp.phone}?text=${msg}`;
-            document.getElementById('mailLink').href = `mailto:${emp.email}?subject=Payslip - ${emp.name}&body=${msg}`;
-            document.getElementById('payslipModal').style.display = 'flex';
+            const msg = `Payslip - ${db.company.name}%0AEmployee: ${e.name}%0ABase: ${e.baseSalary}%0AOvertime: +${p.ot}%0AAdvances: -${e.advances}%0ADeductions: -${e.penalties}%0ANet Salary: ${p.net} EGP`;
+            document.getElementById('slipWa').href = `https://wa.me/${e.phone}?text=${msg}`;
+            document.getElementById('slipMail').href = `mailto:${e.email}?subject=Payslip - ${e.name}&body=${msg}`;
+            document.getElementById('slipModal').style.display = 'flex';
         }
 
-        function closeModals() {
-            document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none');
-        }
+        function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none'); }
 
-        // إدارة الموظفين والإعدادات
-        function addEmployee() {
-            const name = document.getElementById('newName').value.trim();
-            const username = document.getElementById('newUser').value.trim();
-            const password = document.getElementById('newPass').value.trim();
-            const baseSalary = parseFloat(document.getElementById('newSal').value) || 8000;
-            const totalLeaves = parseInt(document.getElementById('newLeaves').value) || 21;
-            const otMultiplier = parseFloat(document.getElementById('newOtMult').value) || 1.5;
-            const phone = document.getElementById('newPhone').value.trim() || "201000000000";
-            const email = document.getElementById('newEmail').value.trim() || "emp@company.com";
-
-            if (!name || !username || !password) return alert("يرجى إكمال البيانات الأساسية");
+        function createStaff() {
+            const name = document.getElementById('nName').value.trim();
+            const username = document.getElementById('nUser').value.trim();
+            const password = document.getElementById('nPass').value.trim();
+            const baseSalary = parseFloat(document.getElementById('nSal').value) || 8000;
+            const totalLeaves = parseInt(document.getElementById('nLeaves').value) || 21;
+            const otMultiplier = parseFloat(document.getElementById('nOt').value) || 1.5;
+            const phone = document.getElementById('nPhone').value.trim() || "201000000000";
+            const email = document.getElementById('nEmail').value.trim() || "emp@corp.com";
+            if (!name || !username || !password) return alert("أكمل بيانات الموظف");
 
             db.users.push({
-                id: Date.now(), name, username, password, role: 'employee',
-                baseSalary, totalLeaves, usedLeaves: 0, otMultiplier, otHours: 0, baseHoursLogged: 0,
-                advances: 0, penalties: 0, phone, email, isCheckedIn: false, checkInTimestamp: null, inZone: true
+                id: Date.now(), name, username, password, studio: "North Studio", desk: "N" + db.users.length,
+                role: "employee", baseSalary, totalLeaves, usedLeaves: 0, otMultiplier, otHours: 0, regHours: 0,
+                advances: 0, penalties: 0, phone, email, isCheckedIn: false, checkInTs: null, inZone: true
             });
-            saveDB();
-            renderAdminAll();
+            save();
+            renderOwnerAll();
         }
 
-        function changeOtMult(id, val) {
+        function setOtRate(id, val) {
             const e = db.users.find(u => u.id === id);
-            if (e) { e.otMultiplier = parseFloat(val); saveDB(); renderAdminAll(); }
+            if (e) { e.otMultiplier = parseFloat(val); save(); renderOwnerAll(); }
         }
 
-        function delEmp(id) {
-            if (confirm("Delete employee?")) {
+        function removeStaff(id) {
+            if (confirm("Delete staff?")) {
                 db.users = db.users.filter(u => u.id !== id);
-                saveDB();
-                renderAdminAll();
+                save();
+                renderOwnerAll();
             }
         }
 
-        function captureMyLocation() {
+        function grabGPS() {
             if (!navigator.geolocation) return;
             navigator.geolocation.getCurrentPosition(pos => {
-                document.getElementById('cfgLat').value = pos.coords.latitude.toFixed(6);
-                document.getElementById('cfgLng').value = pos.coords.longitude.toFixed(6);
+                document.getElementById('gLat').value = pos.coords.latitude.toFixed(6);
+                document.getElementById('gLng').value = pos.coords.longitude.toFixed(6);
                 alert("Location Captured!");
             });
         }
 
-        function saveGeoConfig() {
-            db.company.name = document.getElementById('cfgName').value || "CrewFlow Corp";
-            db.company.lat = parseFloat(document.getElementById('cfgLat').value);
-            db.company.lng = parseFloat(document.getElementById('cfgLng').value);
-            db.company.radius = parseInt(document.getElementById('cfgRad').value) || 150;
-            saveDB();
-            renderAdminAll();
+        function saveGeo() {
+            db.company.name = document.getElementById('gName').value || "Crew & Horalo Corp";
+            db.company.lat = parseFloat(document.getElementById('gLat').value);
+            db.company.lng = parseFloat(document.getElementById('gLng').value);
+            db.company.radius = parseInt(document.getElementById('gRad').value) || 150;
+            save();
+            renderOwnerAll();
         }
 
-        function simulateBreach() {
+        function simulateSilentBreach() {
             const emp = db.users.find(u => u.id === 3) || db.users.find(u => u.role === 'employee');
             if (!emp) return;
             emp.isCheckedIn = true;
             emp.inZone = !emp.inZone;
             const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            if (!emp.inZone) {
-                db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, exitTime: t, returnTime: "ما زال بالخارج" });
-            } else {
+            if (!emp.inZone) db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, exitTime: t, returnTime: "ما زال بالخارج" });
+            else {
                 const open = [...db.silentLogs].reverse().find(l => l.empId === emp.id && l.returnTime === "ما زال بالخارج");
                 if (open) open.returnTime = t;
             }
-            saveDB();
-            renderAdminAll();
+            save();
+            renderOwnerAll();
         }
 
-        function renderCalendar(gridId, empIdFilter) {
-            const grid = document.getElementById(gridId);
-            if (!grid) return;
-            const headers = lang === 'ar'
-                ? ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت']
-                : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-            grid.innerHTML = headers.map(h => `<div class="cal-head">${h}</div>`).join('');
+        // عداد ثواني حي للـ Payrun
+        setInterval(() => {
+            const sEl = document.getElementById('cdSecs');
+            if (!sEl) return;
+            let s = parseInt(sEl.innerText);
+            sEl.innerText = String(s > 0 ? s - 1 : 59).padStart(2, '0');
+        }, 1000);
 
-            const now = new Date();
-            const y = now.getFullYear(), m = now.getMonth();
-            const totalDays = new Date(y, m + 1, 0).getDate();
-            const startDay = new Date(y, m, 1).getDay();
-
-            for (let i = 0; i < startDay; i++) grid.innerHTML += `<div class="cal-box" style="opacity:0.35"></div>`;
-
-            for (let d = 1; d <= totalDays; d++) {
-                const dStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const leaves = db.requests.filter(r => r.status === 'APPROVED' && r.type.includes('إجازة') && r.date === dStr && (!empIdFilter || r.empId === empIdFilter));
-                const evHtml = leaves.map(l => `<span class="cal-event">${l.empName.split(' ')[0]}</span>`).join('');
-                grid.innerHTML += `<div class="cal-box ${d === now.getDate() ? 'is-today' : ''}"><strong>${d}</strong>${evHtml}</div>`;
-            }
-        }
-
-        applyLanguage();
+        applyLangAndTheme();
     </script>
 </body>
 </html>
