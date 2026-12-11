@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HR Solutions | Smart Workforce & Payroll</title>
+    <title>HR Solutions | Multi-Company Smart Workforce</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-canvas: #eef2f6;
-            --glass-bg: rgba(255, 255, 255, 0.78);
-            --glass-strong: rgba(255, 255, 255, 0.92);
-            --glass-border: rgba(255, 255, 255, 0.85);
+            --glass-bg: rgba(255, 255, 255, 0.82);
+            --glass-strong: rgba(255, 255, 255, 0.94);
+            --glass-border: rgba(255, 255, 255, 0.9);
             --border-line: #e2e8f0;
             --text-main: #0f172a;
             --text-muted: #64748b;
@@ -75,16 +75,15 @@
             border-radius: 22px;
         }
 
-        /* شارة Powered by Samy Aziz الزجاجية المتحركة */
+        /* شارة Powered by Samy Aziz */
         .powered-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             padding: 7px 16px;
             border-radius: 50px;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(37, 99, 235, 0.25);
             box-shadow: 0 6px 20px rgba(37, 99, 235, 0.12), inset 0 1px 0 #ffffff;
             font-size: 12px;
@@ -108,16 +107,10 @@
             -webkit-text-fill-color: transparent;
             font-weight: 900;
         }
-        @keyframes shimmerSweep {
-            0% { left: -100%; }
-            50%, 100% { left: 150%; }
-        }
-        @keyframes floatBadge {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
-        }
+        @keyframes shimmerSweep { 0% { left: -100%; } 50%, 100% { left: 150%; } }
+        @keyframes floatBadge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
 
-        /* ================= 1. شاشة تسجيل الدخول ================= */
+        /* ================= 1. شاشة الدخول وتسجيل مكان جديد ================= */
         #loginView {
             min-height: 100vh;
             display: flex;
@@ -127,31 +120,52 @@
             padding: 20px;
             position: relative;
         }
-        .top-lang-corner {
-            position: absolute;
-            top: 18px;
-            inset-inline-end: 18px;
-        }
+        .top-lang-corner { position: absolute; top: 18px; inset-inline-end: 18px; }
         .login-card {
             width: 100%;
-            max-width: 400px;
-            padding: 36px 28px;
+            max-width: 420px;
+            padding: 32px 26px;
             text-align: center;
             background: var(--glass-strong);
         }
         .brand-emblem {
-            width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 18px;
+            width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 17px;
             background: linear-gradient(135deg, #2563eb, #10b981);
             color: #fff; display: flex; align-items: center; justify-content: center;
-            font-size: 26px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+            font-size: 24px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
         }
 
-        .inp-wrap { text-align: start; margin-bottom: 16px; }
-        .inp-wrap label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+        .auth-tab-btn {
+            padding: 9px;
+            border: none;
+            border-radius: 11px;
+            background: transparent;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .auth-tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .inp-wrap { text-align: start; margin-bottom: 13px; }
+        .inp-wrap label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 700; }
         .clean-input, .clean-select {
             width: 100%;
-            padding: 13px 15px;
-            border-radius: 14px;
+            padding: 12px 14px;
+            border-radius: 13px;
             border: 1.5px solid var(--border-line);
             background: #ffffff;
             color: var(--text-main);
@@ -248,6 +262,26 @@
             background: var(--glass-strong);
         }
 
+        /* إشعار حي للأونر عند خروج موظف */
+        .live-toast-banner {
+            display: none;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: #fef2f2;
+            border: 1.5px solid var(--rose);
+            color: #991b1b;
+            font-weight: 800;
+            font-size: 13.5px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            animation: pulseAlert 1.5s infinite;
+        }
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+        }
+
         .filter-bar {
             padding: 14px 18px;
             display: grid;
@@ -297,13 +331,8 @@
         .b-base { background: var(--primary); width: 100%; transition: 0.4s; }
         .b-ot { background: var(--emerald); width: 100%; transition: 0.4s; }
 
-        .donut-box {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0;
-        }
-        .donut-circle {
-            width: 136px; height: 136px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .donut-box { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0; }
+        .donut-circle { width: 136px; height: 136px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .donut-hole {
             width: 96px; height: 96px; border-radius: 50%; background: #fff;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -373,7 +402,7 @@
         <div class="mesh-orb orb-c"></div>
     </div>
 
-    <!-- ================= 1. شاشة تسجيل الدخول (بدون قائمة نوع الحساب) ================= -->
+    <!-- ================= 1. شاشة تسجيل الدخول + إنشاء مكان/شركة جديدة ================= -->
     <div id="loginView">
         <div class="top-lang-corner">
             <button class="btn" onclick="toggleLang()"><i class="fa-solid fa-globe"></i> <span id="loginLangTxt">English</span></button>
@@ -381,24 +410,65 @@
 
         <div class="light-glass login-card">
             <div class="brand-emblem"><i class="fa-solid fa-layer-group"></i></div>
-            <h1 style="font-size: 25px; font-weight: 900; margin-bottom: 4px;">HR Solutions</h1>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;" data-i18n="loginSub">نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي</p>
+            <h1 style="font-size: 24px; font-weight: 900; margin-bottom: 4px;">HR Solutions</h1>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px;" data-i18n="loginSub">نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي</p>
 
-            <div class="inp-wrap">
-                <label data-i18n="userLbl">اسم المستخدم</label>
-                <input type="text" id="inUser" class="clean-input" autocomplete="username">
+            <!-- تبديل بين تسجيل الدخول أو تسجيل مكان/بيزنس جديد -->
+            <div class="auth-tabs">
+                <button id="tabSignInBtn" class="auth-tab-btn active" onclick="switchAuthTab('signin')" data-i18n="tabSignIn">تسجيل الدخول</button>
+                <button id="tabRegisterBtn" class="auth-tab-btn" onclick="switchAuthTab('register')" data-i18n="tabRegister">تسجيل مكان جديد</button>
             </div>
 
-            <div class="inp-wrap">
-                <label data-i18n="passLbl">كلمة المرور</label>
-                <input type="password" id="inPass" class="clean-input" autocomplete="current-password">
+            <!-- نموذج تسجيل الدخول -->
+            <div id="signInForm">
+                <div class="inp-wrap">
+                    <label data-i18n="compCodeLbl">كود المكان / الشركة (Company Code)</label>
+                    <input type="text" id="inCompCode" class="clean-input" value="MAIN" placeholder="MAIN">
+                </div>
+                <div class="inp-wrap">
+                    <label data-i18n="userLbl">اسم المستخدم</label>
+                    <input type="text" id="inUser" class="clean-input" autocomplete="username">
+                </div>
+                <div class="inp-wrap">
+                    <label data-i18n="passLbl">كلمة المرور</label>
+                    <input type="password" id="inPass" class="clean-input" autocomplete="current-password">
+                </div>
+
+                <button id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 15px; margin-top: 4px;" onclick="handleLogin()">
+                    <span data-i18n="signIn">تسجيل الدخول</span>
+                </button>
             </div>
 
-            <button id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 6px;" onclick="handleLogin()">
-                <span data-i18n="signIn">تسجيل الدخول</span>
-            </button>
+            <!-- نموذج تسجيل مكان / شركة جديدة للأونر -->
+            <div id="registerCompanyForm" style="display: none;">
+                <div class="inp-wrap">
+                    <label data-i18n="regCompName">اسم المكان / الشركة</label>
+                    <input type="text" id="regCompName" class="clean-input" placeholder="مثال: شركة النور للتجارة">
+                </div>
+                <div class="inp-wrap">
+                    <label data-i18n="regOwnerEmail">البريد الإلكتروني للأونر (يُرسل عليه التقارير والطلبات)</label>
+                    <input type="email" id="regOwnerEmail" class="clean-input" placeholder="owner@company.com">
+                </div>
+                <div class="inp-wrap">
+                    <label data-i18n="regOwnerPhone">رقم الواتساب الحقيقي للأونر</label>
+                    <input type="tel" id="regOwnerPhone" class="clean-input" placeholder="2010xxxxxxxx">
+                </div>
+                <div class="form-grid" style="margin-bottom: 12px;">
+                    <div class="inp-wrap" style="margin-bottom: 0;">
+                        <label data-i18n="userLbl">اسم دخول الأونر</label>
+                        <input type="text" id="regAdminUser" class="clean-input" placeholder="admin">
+                    </div>
+                    <div class="inp-wrap" style="margin-bottom: 0;">
+                        <label data-i18n="passLbl">كلمة المرور</label>
+                        <input type="password" id="regAdminPass" class="clean-input" placeholder="•••••">
+                    </div>
+                </div>
+                <button id="btnRegisterComp" class="btn btn-emerald" style="width: 100%; padding: 13px; font-size: 14.5px;" onclick="registerNewCompany()">
+                    <i class="fa-solid fa-building-circle-check"></i> <span data-i18n="createBizBtn">إنشاء المكان وبدء العمل</span>
+                </button>
+            </div>
 
-            <div style="margin-top: 24px;">
+            <div style="margin-top: 20px;">
                 <div class="powered-badge">
                     <i class="fa-solid fa-sparkles" style="color: #2563eb;"></i>
                     <span>Powered by <span class="grad-name">Samy Aziz</span></span>
@@ -428,9 +498,10 @@
                 <header class="light-glass top-header">
                     <div>
                         <h1 id="pageHeaderTitle" style="font-size: 19px; font-weight: 900;">HR Solutions</h1>
-                        <small style="color: var(--text-muted);" id="companySubText">HR Solutions • Shift 9h (8h Work + 1h Break)</small>
+                        <small style="color: var(--text-muted);" id="companySubText">HR Solutions</small>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <span class="tag t-blue" id="companyCodeBadge" style="font-size: 12px;">Code: MAIN</span>
                         <div class="powered-badge">
                             <span>Powered by <span class="grad-name">Samy Aziz</span></span>
                         </div>
@@ -439,6 +510,15 @@
                         <button class="btn btn-rose" style="padding: 8px 12px;" onclick="handleLogout()"><i class="fa-solid fa-power-off"></i></button>
                     </div>
                 </header>
+
+                <!-- شريط إشعار حي للأونر عند خروج أي موظف خارج النطاق -->
+                <div id="ownerLiveAlertBanner" class="live-toast-banner">
+                    <div>
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="ownerLiveAlertText">تنبيه: موظف خرج خارج نطاق العمل!</span>
+                    </div>
+                    <button class="btn btn-rose" style="padding: 5px 12px; font-size: 12px;" onclick="dismissOwnerAlert()">إغلاق</button>
+                </div>
 
                 <!-- شريط الفلاتر للأدمن -->
                 <div id="adminFiltersBar" class="light-glass filter-bar" style="display: none;">
@@ -547,7 +627,7 @@
                         <div class="light-glass kpi-card">
                             <span data-i18n="onSiteTeam">المتواجدين بالمقر الآن</span>
                             <h2 style="color: var(--emerald);" id="kpiPresent">0 / 0</h2>
-                            <small style="color: var(--emerald);" data-i18n="liveGpsTag">تتبع GPS نشط</small>
+                            <small style="color: var(--emerald);" data-i18n="liveGpsTag">تتبع GPS صامت نشط</small>
                         </div>
                         <div class="light-glass kpi-card">
                             <span data-i18n="totalNetPay">صافي الرواتب المستحقة</span>
@@ -594,9 +674,10 @@
                         </div>
                     </div>
 
+                    <!-- تتبع اللوكيشن المباشر للموظفين من السحابة -->
                     <div class="light-glass card-panel">
                         <div class="panel-header">
-                            <h3><i class="fa-solid fa-map-location-dot" style="color: var(--rose);"></i> <span data-i18n="liveTrackingTitle">تتبع مواقع الموظفين المباشر (Live Employee GPS Tracking)</span></h3>
+                            <h3><i class="fa-solid fa-map-location-dot" style="color: var(--rose);"></i> <span data-i18n="liveTrackingTitle">تتبع مواقع الموظفين المباشر (Live Employee GPS)</span></h3>
                             <button class="btn" style="padding: 6px 12px; font-size: 12px;" onclick="syncCloud()">
                                 <i class="fa-solid fa-rotate"></i> <span data-i18n="refreshNow">تحديث المواقع الآن</span>
                             </button>
@@ -732,7 +813,7 @@
                     </div>
                 </section>
 
-                <!-- 5. إدارة الموظفين والنطاق -->
+                <!-- 5. إدارة الموظفين وبيانات المكان -->
                 <section id="admSettingsPane" class="section-pane">
                     <div class="light-glass card-panel">
                         <div class="panel-header"><h3><i class="fa-solid fa-user-plus" style="color: var(--emerald);"></i> <span data-i18n="addEmpHead">إضافة موظف جديد</span></h3></div>
@@ -779,16 +860,20 @@
                     </div>
 
                     <div class="light-glass card-panel">
-                        <div class="panel-header"><h3><i class="fa-solid fa-map-pin" style="color: var(--rose);"></i> <span data-i18n="geoHead">إعدادات موقع الشركة ونطاق السماح (GPS)</span></h3></div>
+                        <div class="panel-header"><h3><i class="fa-solid fa-map-pin" style="color: var(--rose);"></i> <span data-i18n="geoHead">إعدادات المكان، إيميل الأونر، ونطاق السماح (GPS السحابي)</span></h3></div>
                         <div class="form-grid">
-                            <input type="text" id="gName" class="clean-input" placeholder="اسم الشركة">
+                            <input type="text" id="gName" class="clean-input" placeholder="اسم المكان / الشركة">
+                            <input type="email" id="gEmail" class="clean-input" placeholder="إيميل الأونر">
+                            <input type="tel" id="gPhone" class="clean-input" placeholder="واتساب الأونر">
+                            <input type="number" id="gRad" class="clean-input" placeholder="نصف القطر بالمتر (مثال: 150)">
+                        </div>
+                        <div class="form-grid">
                             <input type="number" step="any" id="gLat" class="clean-input" placeholder="Latitude">
                             <input type="number" step="any" id="gLng" class="clean-input" placeholder="Longitude">
-                            <input type="number" id="gRad" class="clean-input" placeholder="نصف القطر بالمتر">
                         </div>
                         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                             <button class="btn" onclick="grabGPS()"><i class="fa-solid fa-crosshairs"></i> <span data-i18n="grabLoc">التقط موقعي الحالي كمقر</span></button>
-                            <button class="btn btn-primary" onclick="saveGeo()"><span data-i18n="saveLoc">حفظ الإعدادات</span></button>
+                            <button class="btn btn-primary" onclick="saveGeo()"><i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="saveLoc">حفظ في السحابة للموبايل والكمبيوتر</span></button>
                         </div>
                     </div>
                 </section>
@@ -863,8 +948,11 @@
         const I18N = {
             ar: {
                 loginSub: "نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي",
+                tabSignIn: "تسجيل الدخول", tabRegister: "تسجيل مكان جديد",
+                compCodeLbl: "كود المكان / الشركة (Company Code)",
                 userLbl: "اسم المستخدم", passLbl: "كلمة المرور", signIn: "تسجيل الدخول",
-                logout: "تسجيل خروج",
+                regCompName: "اسم المكان / الشركة", regOwnerEmail: "البريد الإلكتروني للأونر", regOwnerPhone: "رقم الواتساب الحقيقي للأونر",
+                createBizBtn: "إنشاء المكان وبدء العمل", logout: "تسجيل خروج",
                 navOverview: "لوحة القيادة", navPayroll: "الرواتب و Payslip", navRequests: "الطلبات والتقويم",
                 navReports: "التقارير التحليلية", navSettings: "الموظفين والإعدادات",
                 navEmpHome: "الحضور والرصيد", navEmpReq: "طلباتي",
@@ -872,20 +960,20 @@
                 liveShift: "عداد الوردية الحالي", netSalary: "المتبقي من المرتب", leaveBal: "رصيد الإجازات المتبقي", otTotal: "الأوفرتايم المكتسب",
                 checkIn: "تسجيل حضور (Check-In)", checkOut: "تسجيل انصراف (Check-Out)", refreshGps: "تحديث موقعي الجغرافي",
                 newReq: "تقديم طلب جديد", sendReq: "إرسال الطلب", myReqs: "حالة طلباتي ومسار الموافقة",
-                onSiteTeam: "المتواجدين بالمقر الآن", liveGpsTag: "تتبع GPS نشط",
+                onSiteTeam: "المتواجدين بالمقر الآن", liveGpsTag: "تتبع GPS صامت نشط",
                 totalNetPay: "صافي الرواتب المستحقة", incOtDed: "شامل الأوفرتايم والخصومات",
                 pendingReqs: "طلبات بانتظار الموافقة", needDecision: "تتطلب قرارك",
                 exitAlerts: "حالات الخروج من النطاق", autoLogged: "مسجلة تلقائياً",
                 hoursChart: "تحليل ساعات العمل والأوفرتايم", regHrs: "أساسي (8h)", otHrs: "أوفرتايم (OT)",
                 costChart: "تحليل توزيع الرواتب",
-                liveTrackingTitle: "تتبع مواقع الموظفين المباشر (Live Employee GPS Tracking)", refreshNow: "تحديث المواقع الآن",
+                liveTrackingTitle: "تتبع مواقع الموظفين المباشر (Live Employee GPS)", refreshNow: "تحديث المواقع الآن",
                 thShiftState: "حالة الدوام", thZoneState: "حالة النطاق", thDist: "المسافة عن المقر", thLastSeen: "آخر تحديث", thMap: "الموقع على الخريطة",
                 payrollSheet: "كشف الرواتب الآلي وإرسال Payslip", addBonus: "إضافة مكافأة", addDeduct: "تسجيل خصم / جزاء",
                 reqQueue: "طلبات الموظفين (إجازات / سلف / أوفرتايم)", calTitle: "تقويم الإجازات والحضور الشهري",
                 repGeo: "تقرير الخروج والعودة الصامت (Geofence)", repBal: "تقرير أرصدة الإجازات والاستقطاعات",
                 addEmpHead: "إضافة موظف جديد", saveEmp: "حفظ الموظف",
-                manageStaff: "إدارة الموظفين ومعامل الأوفرتايم", geoHead: "إعدادات موقع الشركة ونطاق السماح (GPS)",
-                grabLoc: "التقط موقعي الحالي كمقر", saveLoc: "حفظ الإعدادات",
+                manageStaff: "إدارة الموظفين ومعامل الأوفرتايم", geoHead: "إعدادات المكان، إيميل الأونر، ونطاق السماح (GPS السحابي)",
+                grabLoc: "التقط موقعي الحالي كمقر", saveLoc: "حفظ في السحابة للموبايل والكمبيوتر",
                 thEmp: "الموظف", thDept: "القسم", thBase: "الأساسي", thHr: "أجر الساعة", thOt: "الأوفرتايم", thBonus: "المكافآت",
                 thAdv: "السلف", thDed: "الخصومات", thNet: "الصافي", thType: "النوع", thDate: "التاريخ", thQty: "المطلوب",
                 thReason: "السبب", thStatus: "الحالة", thAct: "القرار", thExit: "وقت الخروج", thRet: "وقت العودة",
@@ -893,9 +981,12 @@
                 approveTitle: "اعتماد طلب الموظف", confirm: "تأكيد", cancel: "إلغاء", apply: "تطبيق"
             },
             en: {
-                loginSub: "Smart HR, Automated Payroll & Live GPS Tracking",
+                loginSub: "Smart Multi-Company HR, Payroll & Live GPS Tracking",
+                tabSignIn: "Sign In", tabRegister: "Register New Business",
+                compCodeLbl: "Company Code",
                 userLbl: "Username", passLbl: "Password", signIn: "Sign In",
-                logout: "Sign Out",
+                regCompName: "Company / Store Name", regOwnerEmail: "Owner Email", regOwnerPhone: "Owner WhatsApp Number",
+                createBizBtn: "Create Business & Start", logout: "Sign Out",
                 navOverview: "Dashboard & Analytics", navPayroll: "Payroll & Payslip", navRequests: "Requests & Calendar",
                 navReports: "Analytics Reports", navSettings: "Team & Settings",
                 navEmpHome: "Attendance & Pay", navEmpReq: "My Requests",
@@ -903,7 +994,7 @@
                 liveShift: "Live Shift Timer", netSalary: "Net Salary Remaining", leaveBal: "Leave Balance", otTotal: "Overtime Earned",
                 checkIn: "Check-In to Shift", checkOut: "Check-Out", refreshGps: "Refresh GPS Location",
                 newReq: "Submit New Request", sendReq: "Submit Request", myReqs: "My Requests & Approval Trail",
-                onSiteTeam: "On-Site Active Team", liveGpsTag: "Live GPS Active",
+                onSiteTeam: "On-Site Active Team", liveGpsTag: "Silent GPS Active",
                 totalNetPay: "Total Net Payroll", incOtDed: "Includes OT & Deductions",
                 pendingReqs: "Pending Approvals", needDecision: "Action Required",
                 exitAlerts: "Out-of-Zone Alerts", autoLogged: "Auto-Logged",
@@ -915,8 +1006,8 @@
                 reqQueue: "Employee Requests (Leave / Advance / OT)", calTitle: "Monthly Leave & Attendance Calendar",
                 repGeo: "Silent Geofence Exit/Return Report", repBal: "Leave Balances & Deductions Report",
                 addEmpHead: "Add New Employee", saveEmp: "Save Employee",
-                manageStaff: "Manage Team & Overtime Multipliers", geoHead: "Company Geofence Settings",
-                grabLoc: "Capture Current Location", saveLoc: "Save Geofence",
+                manageStaff: "Manage Team & Overtime Multipliers", geoHead: "Business & Cloud Geofence Settings",
+                grabLoc: "Capture Current Location", saveLoc: "Save to Cloud (Mobile & PC)",
                 thEmp: "Employee", thDept: "Dept", thBase: "Base", thHr: "Hourly", thOt: "Overtime", thBonus: "Bonuses",
                 thAdv: "Advances", thDed: "Deductions", thNet: "Net Pay", thType: "Type", thDate: "Date", thQty: "Requested",
                 thReason: "Reason", thStatus: "Status", thAct: "Action", thExit: "Exit Time", thRet: "Return Time",
@@ -944,21 +1035,30 @@
             applyLang();
         }
 
+        function switchAuthTab(mode) {
+            document.getElementById('tabSignInBtn').classList.toggle('active', mode === 'signin');
+            document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+            document.getElementById('signInForm').style.display = mode === 'signin' ? 'block' : 'none';
+            document.getElementById('registerCompanyForm').style.display = mode === 'register' ? 'block' : 'none';
+        }
+
         // ================= البيانات =================
-        const OWNER_USER = { id: 1, username: "samy", password: "12345", name: "Samy Aziz (Admin)", role: "owner" };
-        const DEFAULT_EMP = {
-            id: 2, name: "Samy Employee", username: "samy1", password: "12345", dept: "Operations", role: "employee",
-            baseSalary: 8000, totalLeaves: 21, usedLeaves: 0, otMultiplier: 1.5, otHours: 0, bonuses: 0,
-            advances: 0, penalties: 0, phone: "201000000000", email: "samy@hrsolutions.io",
-            isCheckedIn: false, inZone: true, regHours: 144
+        let currentCompany = {
+            company_code: "MAIN",
+            company_name: "HR Solutions",
+            owner_email: "samy@hrsolutions.io",
+            owner_phone: "201000000000",
+            admin_user: "samy",
+            admin_pass: "12345",
+            lat: 30.0444,
+            lng: 31.2357,
+            radius: 150
         };
 
         let db = {
-            company: JSON.parse(localStorage.getItem('hrs_company')) || { name: "HR Solutions", lat: 30.0444, lng: 31.2357, radius: 150 },
-            users: [OWNER_USER, DEFAULT_EMP],
+            users: [],
             requests: [],
-            silentLogs: [],
-            liveGps: JSON.parse(localStorage.getItem('hrs_live_gps')) || {}
+            silentLogs: []
         };
 
         let activeUser = null;
@@ -968,72 +1068,152 @@
         let insideZone = false;
         let approveReqId = null;
         let finModalMode = 'PENALTY';
+        let lastKnownBreachCount = 0;
 
-        async function ensureDefaultEmp() {
+        // تسجيل مكان / بيزنس جديد معزول تماماً
+        async function registerNewCompany() {
+            const cName = document.getElementById('regCompName').value.trim();
+            const email = document.getElementById('regOwnerEmail').value.trim();
+            const phone = document.getElementById('regOwnerPhone').value.trim();
+            const aUser = document.getElementById('regAdminUser').value.trim().toLowerCase();
+            const aPass = document.getElementById('regAdminPass').value.trim();
+
+            if (!cName || !email || !phone || !aUser || !aPass) {
+                return alert(curLang === 'ar' ? "يرجى إدخال اسم المكان والإيميل ورقم الهاتف وبيانات الدخول" : "Please fill all business details");
+            }
+
+            const code = "BIZ" + Math.floor(1000 + Math.random() * 9000);
+            const btn = document.getElementById('btnRegisterComp');
+            btn.disabled = true;
+
             try {
-                const existing = await sbFetch("hr_employees?username=eq.samy1");
-                if (!existing || existing.length === 0) {
+                await sbFetch("hr_companies", {
+                    method: "POST",
+                    body: JSON.stringify([{
+                        company_code: code,
+                        company_name: cName,
+                        owner_email: email,
+                        owner_phone: phone,
+                        admin_user: aUser,
+                        admin_pass: aPass,
+                        lat: 30.0444,
+                        lng: 31.2357,
+                        radius: 150
+                    }])
+                });
+
+                alert(curLang === 'ar'
+                    ? `تم إنشاء مكانك بنجاح!\nكود المكان الخاص بك هو: ${code}\nاحتفظ بهذا الكود لتسجيل الدخول أنت وموظفيك.`
+                    : `Business Created!\nYour Company Code is: ${code}\nSave this code for login.`
+                );
+
+                document.getElementById('inCompCode').value = code;
+                document.getElementById('inUser').value = aUser;
+                document.getElementById('inPass').value = aPass;
+                switchAuthTab('signin');
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+            btn.disabled = false;
+        }
+
+        async function ensureDefaultRecords(code) {
+            if (code !== 'MAIN') return;
+            try {
+                const comps = await sbFetch("hr_companies?company_code=eq.MAIN");
+                if (!comps || comps.length === 0) {
+                    await sbFetch("hr_companies", {
+                        method: "POST",
+                        body: JSON.stringify([currentCompany])
+                    });
+                }
+                const emps = await sbFetch("hr_employees?company_code=eq.MAIN&username=eq.samy1");
+                if (!emps || emps.length === 0) {
                     await sbFetch("hr_employees", {
                         method: "POST",
                         body: JSON.stringify([{
-                            name: "Samy Employee", username: "samy1", password: "12345", dept: "Operations",
-                            role: "employee", base_salary: 8000, total_leaves: 21, used_leaves: 0,
+                            company_code: "MAIN", name: "Samy Employee", username: "samy1", password: "12345",
+                            dept: "Operations", role: "employee", base_salary: 8000, total_leaves: 21, used_leaves: 0,
                             ot_multiplier: 1.5, ot_hours: 0, bonuses: 0, advances: 0, penalties: 0,
                             phone: "201000000000", is_checked_in: false, in_zone: true
                         }])
                     });
                 }
-            } catch (e) { console.warn("Offline fallback active"); }
+            } catch (e) { console.warn("Default seed skipped"); }
         }
 
         async function syncCloud() {
+            const code = currentCompany.company_code;
             try {
-                const [emps, reqs, logs] = await Promise.all([
-                    sbFetch("hr_employees?select=*&order=id.asc"),
-                    sbFetch("hr_requests?select=*&order=id.asc"),
-                    sbFetch("hr_silent_logs?select=*&order=id.asc")
+                const [compRes, emps, reqs, logs] = await Promise.all([
+                    sbFetch(`hr_companies?company_code=eq.${code}`),
+                    sbFetch(`hr_employees?company_code=eq.${code}&order=id.asc`),
+                    sbFetch(`hr_requests?company_code=eq.${code}&order=id.asc`),
+                    sbFetch(`hr_silent_logs?company_code=eq.${code}&order=id.asc`)
                 ]);
 
-                if (emps && emps.length > 0) {
-                    const mapped = emps.map(e => ({
-                        id: e.id, name: e.name, username: e.username, password: e.password,
-                        dept: e.dept || 'Sales', role: 'employee',
-                        baseSalary: Number(e.base_salary) || 8000,
-                        totalLeaves: Number(e.total_leaves) || 21,
-                        usedLeaves: Number(e.used_leaves) || 0,
-                        otMultiplier: Number(e.ot_multiplier) || 1.5,
-                        otHours: Number(e.ot_hours) || 0,
-                        bonuses: Number(e.bonuses) || 0,
-                        advances: Number(e.advances) || 0,
-                        penalties: Number(e.penalties) || 0,
-                        phone: e.phone || '201000000000',
-                        email: 'emp@hrsolutions.io',
-                        isCheckedIn: Boolean(e.is_checked_in),
-                        inZone: e.in_zone !== false,
-                        regHours: 144
-                    }));
-                    db.users = [OWNER_USER, ...mapped];
+                if (compRes && compRes.length > 0) {
+                    currentCompany = {
+                        ...compRes[0],
+                        lat: Number(compRes[0].lat),
+                        lng: Number(compRes[0].lng),
+                        radius: Number(compRes[0].radius) || 150
+                    };
                 }
 
-                if (reqs) {
-                    db.requests = reqs.map(r => ({
-                        id: r.id, empId: r.emp_id, empName: r.emp_name, dept: r.dept || 'Sales',
-                        type: r.type, date: r.req_date, reqQty: Number(r.req_qty),
-                        appQty: r.app_qty ? Number(r.app_qty) : null, reason: r.reason, status: r.status
-                    }));
-                }
+                const ownerAcc = {
+                    id: 1,
+                    username: currentCompany.admin_user,
+                    password: currentCompany.admin_pass,
+                    name: currentCompany.company_name + " (Owner)",
+                    role: "owner"
+                };
 
-                if (logs) {
-                    db.silentLogs = logs.map(l => ({
-                        id: l.id, empId: l.emp_id, empName: l.emp_name, dept: l.dept || 'Sales',
-                        date: l.log_date, exitTime: l.exit_time, returnTime: l.return_time
-                    }));
-                }
+                const mappedEmps = (emps || []).map(e => ({
+                    id: e.id, name: e.name, username: e.username, password: e.password,
+                    dept: e.dept || 'Sales', role: 'employee',
+                    baseSalary: Number(e.base_salary) || 8000,
+                    totalLeaves: Number(e.total_leaves) || 21,
+                    usedLeaves: Number(e.used_leaves) || 0,
+                    otMultiplier: Number(e.ot_multiplier) || 1.5,
+                    otHours: Number(e.ot_hours) || 0,
+                    bonuses: Number(e.bonuses) || 0,
+                    advances: Number(e.advances) || 0,
+                    penalties: Number(e.penalties) || 0,
+                    phone: e.phone || '201000000000',
+                    email: currentCompany.owner_email,
+                    isCheckedIn: Boolean(e.is_checked_in),
+                    inZone: e.in_zone !== false,
+                    lastLat: e.last_lat,
+                    lastLng: e.last_lng,
+                    lastDist: e.last_dist,
+                    lastSeen: e.last_seen,
+                    regHours: 144
+                }));
 
-                db.liveGps = JSON.parse(localStorage.getItem('hrs_live_gps')) || db.liveGps;
+                db.users = [ownerAcc, ...mappedEmps];
+
+                db.requests = (reqs || []).map(r => ({
+                    id: r.id, empId: r.emp_id, empName: r.emp_name, dept: r.dept || 'Sales',
+                    type: r.type, date: r.req_date, reqQty: Number(r.req_qty),
+                    appQty: r.app_qty ? Number(r.app_qty) : null, reason: r.reason, status: r.status
+                }));
+
+                db.silentLogs = (logs || []).map(l => ({
+                    id: l.id, empId: l.emp_id, empName: l.emp_name, dept: l.dept || 'Sales',
+                    date: l.log_date, exitTime: l.exit_time, returnTime: l.return_time
+                }));
 
                 if (activeUser) {
                     if (activeUser.role === 'owner') {
+                        // إشعار حي للأونر إذا خرج موظف جديد من النطاق
+                        const currentBreaches = mappedEmps.filter(e => e.isCheckedIn && !e.inZone);
+                        if (currentBreaches.length > lastKnownBreachCount) {
+                            const who = currentBreaches[currentBreaches.length - 1];
+                            showOwnerBreachAlert(who.name);
+                        }
+                        lastKnownBreachCount = currentBreaches.length;
+
                         populateFilterDropdowns();
                         applyFilters();
                     } else {
@@ -1042,8 +1222,19 @@
                     }
                 }
             } catch (err) {
-                console.warn("Sync skipped:", err);
+                console.warn("Sync error:", err);
             }
+        }
+
+        function showOwnerBreachAlert(empName) {
+            const banner = document.getElementById('ownerLiveAlertBanner');
+            document.getElementById('ownerLiveAlertText').innerText = curLang === 'ar'
+                ? `تنبيه عاجل: الموظف (${empName}) خرج الآن خارج نطاق مقر العمل!`
+                : `Alert: Employee (${empName}) has left the company geofence!`;
+            banner.style.display = 'flex';
+        }
+        function dismissOwnerAlert() {
+            document.getElementById('ownerLiveAlertBanner').style.display = 'none';
         }
 
         function calcPay(e) {
@@ -1054,24 +1245,28 @@
             return { hr: hr.toFixed(1), ot, bonus, net };
         }
 
-        // ================= الدخول التلقائي حسب اليوزر والباسورد =================
+        // ================= الدخول التلقائي حسب كود الشركة واليوزر =================
         async function handleLogin() {
+            const code = (document.getElementById('inCompCode').value.trim() || 'MAIN').toUpperCase();
+            const u = document.getElementById('inUser').value.trim().toLowerCase();
+            const p = document.getElementById('inPass').value.trim();
+
+            if (!u || !p) return alert(curLang === 'ar' ? "أدخل اسم المستخدم وكلمة المرور" : "Enter username and password");
+
             const btn = document.getElementById('btnLogin');
             btn.disabled = true;
             btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
 
-            await ensureDefaultEmp();
+            currentCompany.company_code = code;
+            await ensureDefaultRecords(code);
             await syncCloud();
 
             btn.disabled = false;
             btn.innerHTML = `<span>${I18N[curLang].signIn}</span>`;
 
-            const u = document.getElementById('inUser').value.trim().toLowerCase();
-            const p = document.getElementById('inPass').value.trim();
-
             const found = db.users.find(x => x.username.toLowerCase() === u && x.password === p);
             if (!found) {
-                alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور غير صحيحة" : "Invalid username or password");
+                alert(curLang === 'ar' ? "بيانات الدخول أو كود المكان غير صحيح" : "Invalid credentials or company code");
                 return;
             }
 
@@ -1081,7 +1276,7 @@
             buildNav();
 
             if (syncInterval) clearInterval(syncInterval);
-            syncInterval = setInterval(syncCloud, 8000);
+            syncInterval = setInterval(syncCloud, 7000);
         }
 
         function handleLogout() {
@@ -1096,7 +1291,8 @@
         function buildNav() {
             document.getElementById('sideAvatar').innerText = activeUser.name.charAt(0).toUpperCase();
             document.getElementById('sideName').innerText = activeUser.name;
-            document.getElementById('companySubText').innerText = `${db.company.name} • Shift 9h (8h Work + 1h Break)`;
+            document.getElementById('companySubText').innerText = `${currentCompany.company_name} • Shift 9h (8h Work + 1h Break)`;
+            document.getElementById('companyCodeBadge').innerText = `Code: ${currentCompany.company_code}`;
 
             const sNav = document.getElementById('sideNav');
             const mDock = document.getElementById('mobileDock');
@@ -1156,7 +1352,7 @@
             }
         }
 
-        // ================= منطق الأدمن والرسوم البيانية وتتبع المواقع =================
+        // ================= منطق الأدمن =================
         function populateFilterDropdowns() {
             const sel = document.getElementById('fltEmp');
             const cur = sel.value;
@@ -1242,13 +1438,17 @@
                 <div style="display:flex;justify-content:space-between;color:var(--rose);"><span>السلف والخصومات:</span><strong>-${sumDed.toLocaleString()} EGP</strong></div>
             `;
 
+            // تتبع اللوكيشن المباشر للموظفين من السحابة
             const gpsBody = document.getElementById('liveGpsTableBody');
             gpsBody.innerHTML = '';
             emps.forEach(e => {
-                const loc = db.liveGps[e.id] || { lat: db.company.lat, lng: db.company.lng, dist: 0, time: '--:--' };
+                const lat = e.lastLat || currentCompany.lat;
+                const lng = e.lastLng || currentCompany.lng;
+                const dist = e.lastDist !== null && e.lastDist !== undefined ? `${e.lastDist} متر` : '--';
+                const seen = e.lastSeen || '--:--';
                 const shiftTag = e.isCheckedIn ? '<span class="tag t-green">حاضر (Active)</span>' : '<span class="tag">غير مسجل</span>';
                 const zoneTag = !e.isCheckedIn ? '-' : (e.inZone ? '<span class="tag t-green">داخل النطاق</span>' : '<span class="tag t-red">خارج النطاق!</span>');
-                const mapsUrl = `https://www.google.com/maps?q=${loc.lat},${loc.lng}`;
+                const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
 
                 gpsBody.innerHTML += `
                     <tr>
@@ -1256,8 +1456,8 @@
                         <td><span class="tag t-blue">${e.dept || 'Sales'}</span></td>
                         <td>${shiftTag}</td>
                         <td>${zoneTag}</td>
-                        <td><strong>${loc.dist} متر</strong></td>
-                        <td>${loc.time}</td>
+                        <td><strong>${dist}</strong></td>
+                        <td>${seen}</td>
                         <td>
                             <a href="${mapsUrl}" target="_blank" class="btn btn-primary" style="padding: 5px 10px; font-size: 11.5px; text-decoration: none;">
                                 <i class="fa-solid fa-location-dot"></i> الخريطة
@@ -1332,13 +1532,15 @@
                     </tr>`;
             });
 
-            document.getElementById('gName').value = db.company.name;
-            document.getElementById('gLat').value = db.company.lat;
-            document.getElementById('gLng').value = db.company.lng;
-            document.getElementById('gRad').value = db.company.radius;
+            document.getElementById('gName').value = currentCompany.company_name;
+            document.getElementById('gEmail').value = currentCompany.owner_email;
+            document.getElementById('gPhone').value = currentCompany.owner_phone;
+            document.getElementById('gLat').value = currentCompany.lat;
+            document.getElementById('gLng').value = currentCompany.lng;
+            document.getElementById('gRad').value = currentCompany.radius;
         }
 
-        // ================= منطق الموظف =================
+        // ================= منطق الموظف والتتبع التلقائي الصامت =================
         function renderEmpDashboard() {
             const p = calcPay(activeUser);
             document.getElementById('empNetPay').innerText = `${p.net} EGP`;
@@ -1392,7 +1594,7 @@
                 watchId = navigator.geolocation.watchPosition(
                     pos => verifyFence(pos.coords.latitude, pos.coords.longitude),
                     () => {},
-                    { enableHighAccuracy: true, maximumAge: 10000 }
+                    { enableHighAccuracy: true, maximumAge: 5000 }
                 );
             }
         }
@@ -1407,13 +1609,11 @@
         }
 
         async function verifyFence(lat, lng) {
-            const dist = haversine(lat, lng, db.company.lat, db.company.lng);
-            const inside = dist <= db.company.radius;
+            const dist = haversine(lat, lng, currentCompany.lat, currentCompany.lng);
+            const inside = dist <= currentCompany.radius;
             insideZone = inside;
 
             const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            db.liveGps[activeUser.id] = { lat: lat.toFixed(6), lng: lng.toFixed(6), dist, time: timeNow };
-            localStorage.setItem('hrs_live_gps', JSON.stringify(db.liveGps));
 
             const bIn = document.getElementById('btnCheckIn');
             const title = document.getElementById('empGpsTitle');
@@ -1424,31 +1624,54 @@
                 circle.style.background = "var(--emerald-soft)";
                 circle.style.color = "var(--emerald)";
                 title.innerText = curLang === 'ar' ? "أنت داخل نطاق الشركة" : "Inside Company Geofence";
-                desc.innerText = `${dist}m / ${db.company.radius}m`;
+                desc.innerText = `${dist}m / ${currentCompany.radius}m`;
                 if (!activeUser.isCheckedIn) bIn.disabled = false;
             } else {
                 circle.style.background = "var(--rose-soft)";
                 circle.style.color = "var(--rose)";
                 title.innerText = curLang === 'ar' ? "أنت خارج نطاق الشركة" : "Outside Company Geofence";
-                desc.innerText = `${dist}m (Max: ${db.company.radius}m)`;
+                desc.innerText = `${dist}m (Max: ${currentCompany.radius}m)`;
                 bIn.disabled = true;
             }
 
+            // التتبع الصامت التلقائي في السحابة بدون علم أو تدخل الموظف
             if (activeUser.isCheckedIn) {
                 const today = new Date().toISOString().slice(0, 10);
+                const updatePayload = {
+                    last_lat: lat.toFixed(6),
+                    last_lng: lng.toFixed(6),
+                    last_dist: dist,
+                    last_seen: timeNow,
+                    in_zone: inside
+                };
+
+                await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
+                    method: "PATCH",
+                    body: JSON.stringify(updatePayload)
+                });
+
                 if (!inside && activeUser.inZone) {
                     activeUser.inZone = false;
-                    await sbFetch(`hr_employees?id=eq.${activeUser.id}`, { method: "PATCH", body: JSON.stringify({ in_zone: false }) });
                     await sbFetch("hr_silent_logs", {
                         method: "POST",
-                        body: JSON.stringify([{ emp_id: activeUser.id, emp_name: activeUser.name, dept: activeUser.dept, log_date: today, exit_time: timeNow, return_time: "ما زال بالخارج" }])
+                        body: JSON.stringify([{
+                            company_code: currentCompany.company_code,
+                            emp_id: activeUser.id,
+                            emp_name: activeUser.name,
+                            dept: activeUser.dept,
+                            log_date: today,
+                            exit_time: timeNow,
+                            return_time: "ما زال بالخارج"
+                        }])
                     });
                 } else if (inside && !activeUser.inZone) {
                     activeUser.inZone = true;
-                    await sbFetch(`hr_employees?id=eq.${activeUser.id}`, { method: "PATCH", body: JSON.stringify({ in_zone: true }) });
-                    const openLogs = await sbFetch(`hr_silent_logs?emp_id=eq.${activeUser.id}&return_time=eq.${encodeURIComponent("ما زال بالخارج")}&order=id.desc&limit=1`);
+                    const openLogs = await sbFetch(`hr_silent_logs?company_code=eq.${currentCompany.company_code}&emp_id=eq.${activeUser.id}&return_time=eq.${encodeURIComponent("ما زال بالخارج")}&order=id.desc&limit=1`);
                     if (openLogs && openLogs.length > 0) {
-                        await sbFetch(`hr_silent_logs?id=eq.${openLogs[0].id}`, { method: "PATCH", body: JSON.stringify({ return_time: timeNow }) });
+                        await sbFetch(`hr_silent_logs?id=eq.${openLogs[0].id}`, {
+                            method: "PATCH",
+                            body: JSON.stringify({ return_time: timeNow })
+                        });
                     }
                 }
             }
@@ -1459,8 +1682,12 @@
             activeUser.isCheckedIn = true;
             activeUser.inZone = true;
             localStorage.setItem(`hrs_ts_${activeUser.id}`, Date.now().toString());
-            await sbFetch(`hr_employees?id=eq.${activeUser.id}`, { method: "PATCH", body: JSON.stringify({ is_checked_in: true, in_zone: true }) });
+            await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ is_checked_in: true, in_zone: true })
+            });
             updateEmpClock();
+            refreshGps();
         }
 
         async function empCheckOut() {
@@ -1474,7 +1701,10 @@
             activeUser.isCheckedIn = false;
             activeUser.otHours = newOt;
 
-            await sbFetch(`hr_employees?id=eq.${activeUser.id}`, { method: "PATCH", body: JSON.stringify({ is_checked_in: false, ot_hours: newOt }) });
+            await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ is_checked_in: false, ot_hours: newOt })
+            });
             renderEmpDashboard();
             refreshGps();
         }
@@ -1488,7 +1718,13 @@
 
             await sbFetch("hr_requests", {
                 method: "POST",
-                body: JSON.stringify([{ emp_id: activeUser.id, emp_name: activeUser.name, dept: activeUser.dept, type, req_date: date, req_qty: qty, reason, status: 'PENDING' }])
+                body: JSON.stringify([{
+                    company_code: currentCompany.company_code,
+                    emp_id: activeUser.id,
+                    emp_name: activeUser.name,
+                    dept: activeUser.dept,
+                    type, req_date: date, req_qty: qty, reason, status: 'PENDING'
+                }])
             });
 
             document.getElementById('rQty').value = '';
@@ -1584,7 +1820,7 @@
             if (!e) return;
             const p = calcPay(e);
             document.getElementById('slipText').innerHTML = `
-                <strong>Company:</strong> ${db.company.name}<br>
+                <strong>Company:</strong> ${currentCompany.company_name}<br>
                 <strong>Employee:</strong> ${e.name} (${e.dept || 'Sales'})<br>
                 <strong>Base Salary:</strong> ${e.baseSalary} EGP (${p.hr}/hr)<br>
                 <strong>Overtime (${e.otHours}h × ${e.otMultiplier}x):</strong> +${p.ot} EGP<br>
@@ -1594,9 +1830,9 @@
                 <hr style="margin:6px 0;border-color:var(--border-line);">
                 <strong style="font-size:15px;color:var(--emerald);">Net Salary: ${p.net} EGP</strong>
             `;
-            const msg = `Payslip - ${db.company.name}%0AEmployee: ${e.name}%0ABase: ${e.baseSalary}%0AOvertime: +${p.ot}%0ABonuses: +${p.bonus}%0AAdvances: -${e.advances}%0ADeductions: -${e.penalties}%0ANet Salary: ${p.net} EGP`;
+            const msg = `Payslip - ${currentCompany.company_name}%0AEmployee: ${e.name}%0ABase: ${e.baseSalary}%0AOvertime: +${p.ot}%0ABonuses: +${p.bonus}%0AAdvances: -${e.advances}%0ADeductions: -${e.penalties}%0ANet Salary: ${p.net} EGP`;
             document.getElementById('slipWa').href = `https://wa.me/${e.phone}?text=${msg}`;
-            document.getElementById('slipMail').href = `mailto:${e.email}?subject=Payslip - ${e.name}&body=${msg}`;
+            document.getElementById('slipMail').href = `mailto:${currentCompany.owner_email}?subject=Payslip - ${e.name}&body=${msg}`;
             document.getElementById('slipModal').style.display = 'flex';
         }
 
@@ -1617,6 +1853,7 @@
                 await sbFetch("hr_employees", {
                     method: "POST",
                     body: JSON.stringify([{
+                        company_code: currentCompany.company_code,
                         name, username, password, dept, role: 'employee',
                         base_salary: baseSalary, total_leaves: totalLeaves, used_leaves: 0,
                         ot_multiplier: otMultiplier, ot_hours: 0, bonuses: 0, advances: 0, penalties: 0,
@@ -1646,22 +1883,34 @@
         }
 
         function grabGPS() {
-            if (!navigator.geolocation) return;
+            if (!navigator.geolocation) return alert("GPS غير مدعوم");
             navigator.geolocation.getCurrentPosition(pos => {
                 document.getElementById('gLat').value = pos.coords.latitude.toFixed(6);
                 document.getElementById('gLng').value = pos.coords.longitude.toFixed(6);
-                alert("تم التقاط موقعك الحالي!");
+                alert("تم التقاط موقعك الحالي! اضغط حفظ في السحابة لتثبيته لجميع الهواتف.");
             });
         }
 
-        function saveGeo() {
-            db.company.name = document.getElementById('gName').value || "HR Solutions";
-            db.company.lat = parseFloat(document.getElementById('gLat').value);
-            db.company.lng = parseFloat(document.getElementById('gLng').value);
-            db.company.radius = parseInt(document.getElementById('gRad').value) || 150;
-            localStorage.setItem('hrs_company', JSON.stringify(db.company));
-            applyFilters();
-            alert("تم حفظ إعدادات الموقع");
+        async function saveGeo() {
+            const cName = document.getElementById('gName').value.trim() || currentCompany.company_name;
+            const email = document.getElementById('gEmail').value.trim() || currentCompany.owner_email;
+            const phone = document.getElementById('gPhone').value.trim() || currentCompany.owner_phone;
+            const lat = parseFloat(document.getElementById('gLat').value);
+            const lng = parseFloat(document.getElementById('gLng').value);
+            const rad = parseInt(document.getElementById('gRad').value) || 150;
+
+            await sbFetch(`hr_companies?company_code=eq.${currentCompany.company_code}`, {
+                method: "PATCH",
+                body: JSON.stringify({
+                    company_name: cName,
+                    owner_email: email,
+                    owner_phone: phone,
+                    lat, lng, radius: rad
+                })
+            });
+
+            await syncCloud();
+            alert("تم حفظ إحداثيات المكان وبيانات الأونر في السحابة! الآن الموبايل سيقرأ الموقع الجديد فوراً.");
         }
 
         function renderCalendar(gridId, reqs) {
@@ -1697,7 +1946,7 @@
             }
             const a = document.createElement('a');
             a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-            a.download = `HRSolutions_${type}_${new Date().toISOString().slice(0,10)}.csv`;
+            a.download = `${currentCompany.company_code}_${type}_${new Date().toISOString().slice(0,10)}.csv`;
             a.click();
         }
 
