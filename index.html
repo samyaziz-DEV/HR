@@ -43,7 +43,6 @@
             position: relative;
         }
 
-        /* خلفية ضوئية فاتحة متحركة */
         .light-mesh-bg {
             position: fixed;
             inset: 0;
@@ -67,7 +66,6 @@
             100% { transform: translate(35px, -30px) scale(1.08); }
         }
 
-        /* بطاقة زجاجية فاتحة Light Glass */
         .light-glass {
             background: var(--glass-bg);
             backdrop-filter: blur(22px) saturate(160%);
@@ -136,8 +134,8 @@
         }
         .login-card {
             width: 100%;
-            max-width: 410px;
-            padding: 34px 26px;
+            max-width: 400px;
+            padding: 36px 28px;
             text-align: center;
             background: var(--glass-strong);
         }
@@ -148,12 +146,12 @@
             font-size: 26px; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
         }
 
-        .inp-wrap { text-align: start; margin-bottom: 14px; }
+        .inp-wrap { text-align: start; margin-bottom: 16px; }
         .inp-wrap label { display: block; font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-weight: 700; }
         .clean-input, .clean-select {
             width: 100%;
-            padding: 12px 14px;
-            border-radius: 13px;
+            padding: 13px 15px;
+            border-radius: 14px;
             border: 1.5px solid var(--border-line);
             background: #ffffff;
             color: var(--text-main);
@@ -188,7 +186,7 @@
         .btn-rose { background: var(--rose); color: #fff; border-color: var(--rose); }
         .btn-wa { background: #25D366; color: #fff; border-color: #25D366; }
 
-        /* ================= 2. هيكل التطبيق الرئيسي ================= */
+        /* ================= 2. واجهة التطبيق الرئيسي ================= */
         #mainApp { display: none; min-height: 100vh; }
         .shell-grid {
             display: grid;
@@ -263,7 +261,6 @@
         .section-pane.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* بطاقات الإحصائيات والرسوم البيانية */
         .kpi-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -290,7 +287,6 @@
         }
         .panel-header h3 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
-        /* رسم الأعمدة */
         .bar-chart {
             display: flex; align-items: flex-end; justify-content: space-around;
             height: 190px; padding: 20px 8px 0;
@@ -301,7 +297,6 @@
         .b-base { background: var(--primary); width: 100%; transition: 0.4s; }
         .b-ot { background: var(--emerald); width: 100%; transition: 0.4s; }
 
-        /* رسم دائري لتوزيع التكلفة */
         .donut-box {
             display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0;
         }
@@ -314,7 +309,6 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
 
-        /* الجداول المتجاوبة */
         .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table { width: 100%; border-collapse: collapse; min-width: 620px; }
         th, td { padding: 11px 12px; text-align: start; border-bottom: 1px solid var(--border-line); font-size: 13px; }
@@ -328,7 +322,6 @@
 
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin-bottom: 12px; }
 
-        /* التقويم */
         .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
         .cal-head { text-align: center; font-size: 11px; color: var(--text-muted); font-weight: 700; padding-bottom: 4px; }
         .cal-cell {
@@ -338,7 +331,6 @@
         .cal-cell.today { border: 2px solid var(--primary); background: var(--primary-soft); }
         .cal-ev { font-size: 10px; padding: 2px 4px; border-radius: 5px; background: var(--amber-soft); color: #b45309; display: block; margin-top: 2px; }
 
-        /* المودال */
         .modal-bg {
             display: none; position: fixed; inset: 0;
             background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px);
@@ -349,7 +341,6 @@
             box-shadow: 0 25px 50px rgba(0,0,0,0.2);
         }
 
-        /* شريط الموبايل السفلي */
         .mobile-dock {
             display: none; position: fixed; bottom: 0; left: 0; right: 0;
             z-index: 950; padding: 6px 4px;
@@ -382,7 +373,7 @@
         <div class="mesh-orb orb-c"></div>
     </div>
 
-    <!-- ================= 1. شاشة تسجيل الدخول ================= -->
+    <!-- ================= 1. شاشة تسجيل الدخول (بدون قائمة نوع الحساب) ================= -->
     <div id="loginView">
         <div class="top-lang-corner">
             <button class="btn" onclick="toggleLang()"><i class="fa-solid fa-globe"></i> <span id="loginLangTxt">English</span></button>
@@ -391,31 +382,23 @@
         <div class="light-glass login-card">
             <div class="brand-emblem"><i class="fa-solid fa-layer-group"></i></div>
             <h1 style="font-size: 25px; font-weight: 900; margin-bottom: 4px;">HR Solutions</h1>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 22px;" data-i18n="loginSub">نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي</p>
-
-            <div class="inp-wrap">
-                <label data-i18n="roleLbl">نوع الحساب</label>
-                <select id="loginRole" class="clean-select">
-                    <option value="owner" data-i18n="roleAdmin">الإدارة / الأونر (Admin)</option>
-                    <option value="employee" data-i18n="roleEmp">بوابة الموظف (Employee)</option>
-                </select>
-            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 24px;" data-i18n="loginSub">نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي</p>
 
             <div class="inp-wrap">
                 <label data-i18n="userLbl">اسم المستخدم</label>
-                <input type="text" id="inUser" class="clean-input" placeholder="samy" autocomplete="username">
+                <input type="text" id="inUser" class="clean-input" autocomplete="username">
             </div>
 
             <div class="inp-wrap">
                 <label data-i18n="passLbl">كلمة المرور</label>
-                <input type="password" id="inPass" class="clean-input" placeholder="•••••" autocomplete="current-password">
+                <input type="password" id="inPass" class="clean-input" autocomplete="current-password">
             </div>
 
-            <button id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 15px; margin-top: 4px;" onclick="handleLogin()">
+            <button id="btnLogin" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 6px;" onclick="handleLogin()">
                 <span data-i18n="signIn">تسجيل الدخول</span>
             </button>
 
-            <div style="margin-top: 22px;">
+            <div style="margin-top: 24px;">
                 <div class="powered-badge">
                     <i class="fa-solid fa-sparkles" style="color: #2563eb;"></i>
                     <span>Powered by <span class="grad-name">Samy Aziz</span></span>
@@ -427,7 +410,6 @@
     <!-- ================= 2. واجهة التطبيق الرئيسية ================= -->
     <div id="mainApp">
         <div class="shell-grid">
-            <!-- القائمة الجانبية -->
             <aside class="light-glass sidebar">
                 <div class="user-chip">
                     <div class="avatar-box" id="sideAvatar">S</div>
@@ -442,7 +424,6 @@
                 </button>
             </aside>
 
-            <!-- المحتوى -->
             <main class="main-stage">
                 <header class="light-glass top-header">
                     <div>
@@ -561,7 +542,6 @@
                 </section>
 
                 <!-- ==================== شاشات الأونر (Admin Dashboard & Analytics) ==================== -->
-                <!-- 1. الداشبورد الرئيسية: رسوم بيانية + تحاليل + تتبع اللوكيشن المباشر -->
                 <section id="admDashPane" class="section-pane">
                     <div class="kpi-row">
                         <div class="light-glass kpi-card">
@@ -586,7 +566,6 @@
                         </div>
                     </div>
 
-                    <!-- الرسوم البيانية والتحليلات -->
                     <div class="charts-grid">
                         <div class="light-glass card-panel" style="margin-bottom: 0;">
                             <div class="panel-header">
@@ -615,7 +594,6 @@
                         </div>
                     </div>
 
-                    <!-- تتبع اللوكيشن المباشر للموظفين من صفحة الأدمن -->
                     <div class="light-glass card-panel">
                         <div class="panel-header">
                             <h3><i class="fa-solid fa-map-location-dot" style="color: var(--rose);"></i> <span data-i18n="liveTrackingTitle">تتبع مواقع الموظفين المباشر (Live Employee GPS Tracking)</span></h3>
@@ -863,7 +841,6 @@
     </div>
 
     <script>
-        // ================= اتصال مباشر وسريع بقاعدة البيانات (Mobile & Desktop Safe) =================
         const SB_URL = "https://dhjzsiddhhlfuqrdqery.supabase.co";
         const SB_KEY = "sb_publishable_VLX1XN3t71LNu3hIkrQYtg_o9vtrgTK";
 
@@ -883,11 +860,9 @@
             return text ? JSON.parse(text) : [];
         }
 
-        // ================= الترجمة =================
         const I18N = {
             ar: {
                 loginSub: "نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي",
-                roleLbl: "نوع الحساب", roleAdmin: "الإدارة / الأونر (Admin)", roleEmp: "بوابة الموظف (Employee)",
                 userLbl: "اسم المستخدم", passLbl: "كلمة المرور", signIn: "تسجيل الدخول",
                 logout: "تسجيل خروج",
                 navOverview: "لوحة القيادة", navPayroll: "الرواتب و Payslip", navRequests: "الطلبات والتقويم",
@@ -919,7 +894,6 @@
             },
             en: {
                 loginSub: "Smart HR, Automated Payroll & Live GPS Tracking",
-                roleLbl: "Account Type", roleAdmin: "Owner / Admin", roleEmp: "Employee Portal",
                 userLbl: "Username", passLbl: "Password", signIn: "Sign In",
                 logout: "Sign Out",
                 navOverview: "Dashboard & Analytics", navPayroll: "Payroll & Payslip", navRequests: "Requests & Calendar",
@@ -973,7 +947,7 @@
         // ================= البيانات =================
         const OWNER_USER = { id: 1, username: "samy", password: "12345", name: "Samy Aziz (Admin)", role: "owner" };
         const DEFAULT_EMP = {
-            id: 2, name: "Samy", username: "samy", password: "12345", dept: "Operations", role: "employee",
+            id: 2, name: "Samy Employee", username: "samy1", password: "12345", dept: "Operations", role: "employee",
             baseSalary: 8000, totalLeaves: 21, usedLeaves: 0, otMultiplier: 1.5, otHours: 0, bonuses: 0,
             advances: 0, penalties: 0, phone: "201000000000", email: "samy@hrsolutions.io",
             isCheckedIn: false, inZone: true, regHours: 144
@@ -997,12 +971,12 @@
 
         async function ensureDefaultEmp() {
             try {
-                const existing = await sbFetch("hr_employees?username=eq.samy");
+                const existing = await sbFetch("hr_employees?username=eq.samy1");
                 if (!existing || existing.length === 0) {
                     await sbFetch("hr_employees", {
                         method: "POST",
                         body: JSON.stringify([{
-                            name: "Samy", username: "samy", password: "12345", dept: "Operations",
+                            name: "Samy Employee", username: "samy1", password: "12345", dept: "Operations",
                             role: "employee", base_salary: 8000, total_leaves: 21, used_leaves: 0,
                             ot_multiplier: 1.5, ot_hours: 0, bonuses: 0, advances: 0, penalties: 0,
                             phone: "201000000000", is_checked_in: false, in_zone: true
@@ -1080,7 +1054,7 @@
             return { hr: hr.toFixed(1), ot, bonus, net };
         }
 
-        // ================= الدخول والخروج (مضمون 100% على الموبايل) =================
+        // ================= الدخول التلقائي حسب اليوزر والباسورد =================
         async function handleLogin() {
             const btn = document.getElementById('btnLogin');
             btn.disabled = true;
@@ -1092,13 +1066,12 @@
             btn.disabled = false;
             btn.innerHTML = `<span>${I18N[curLang].signIn}</span>`;
 
-            const role = document.getElementById('loginRole').value;
             const u = document.getElementById('inUser').value.trim().toLowerCase();
             const p = document.getElementById('inPass').value.trim();
 
-            const found = db.users.find(x => x.role === role && x.username.toLowerCase() === u && x.password === p);
+            const found = db.users.find(x => x.username.toLowerCase() === u && x.password === p);
             if (!found) {
-                alert(curLang === 'ar' ? "بيانات الدخول أو نوع الحساب غير صحيح" : "Invalid username, password, or account type");
+                alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور غير صحيحة" : "Invalid username or password");
                 return;
             }
 
@@ -1243,7 +1216,6 @@
             document.getElementById('kpiPending').innerText = pend;
             document.getElementById('kpiBreaches').innerText = breaches;
 
-            // الرسم البياني للأعمدة (ساعات العمل والأوفرتايم)
             const bars = document.getElementById('hoursBarChart');
             bars.innerHTML = '';
             emps.forEach(e => {
@@ -1260,7 +1232,6 @@
                     </div>`;
             });
 
-            // الرسم الدائري لتوزيع الرواتب
             const totalGross = Math.max(1, sumBase + sumOt);
             const basePct = Math.round((sumBase / totalGross) * 100);
             document.getElementById('payrollDonut').style.background = `conic-gradient(var(--primary) 0% ${basePct}%, var(--emerald) ${basePct}% 100%)`;
@@ -1271,7 +1242,6 @@
                 <div style="display:flex;justify-content:space-between;color:var(--rose);"><span>السلف والخصومات:</span><strong>-${sumDed.toLocaleString()} EGP</strong></div>
             `;
 
-            // جدول تتبع المواقع المباشر للموظفين (Live GPS Tracking)
             const gpsBody = document.getElementById('liveGpsTableBody');
             gpsBody.innerHTML = '';
             emps.forEach(e => {
@@ -1296,7 +1266,6 @@
                     </tr>`;
             });
 
-            // جدول الرواتب
             const pBody = document.getElementById('payrollBody');
             pBody.innerHTML = '';
             emps.forEach(e => {
@@ -1316,7 +1285,6 @@
                     </tr>`;
             });
 
-            // جدول الطلبات
             const rBody = document.getElementById('admReqTable');
             rBody.innerHTML = '';
             [...reqs].reverse().forEach(r => {
@@ -1331,7 +1299,6 @@
 
             renderCalendar('admCalGrid', reqs);
 
-            // التقارير
             const repGeo = document.getElementById('repGeoBody');
             repGeo.innerHTML = '';
             [...logs].reverse().forEach(l => {
@@ -1345,7 +1312,6 @@
                 repBal.innerHTML += `<tr><td><strong>${e.name}</strong></td><td>${e.totalLeaves - e.usedLeaves} / ${e.totalLeaves} d</td><td>${e.otHours} hrs</td><td style="color:var(--rose);font-weight:700;">${e.advances + e.penalties} EGP</td></tr>`;
             });
 
-            // إدارة الموظفين
             const sBody = document.getElementById('staffManageBody');
             sBody.innerHTML = '';
             emps.forEach(e => {
@@ -1445,7 +1411,6 @@
             const inside = dist <= db.company.radius;
             insideZone = inside;
 
-            // حفظ آخر إحداثيات للموظف ليراها الأدمن
             const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             db.liveGps[activeUser.id] = { lat: lat.toFixed(6), lng: lng.toFixed(6), dist, time: timeNow };
             localStorage.setItem('hrs_live_gps', JSON.stringify(db.liveGps));
@@ -1529,7 +1494,7 @@
             document.getElementById('rQty').value = '';
             document.getElementById('rNote').value = '';
             await syncCloud();
-            alert(curLang === 'ar' ? "تم إرسال الطلب بنجاح" : "Request sent successfully");
+            alert(curLang === 'ar' ? "تم إرسال الطلب للإدارة بنجاح" : "Request sent successfully");
         }
 
         function renderEmpReqs() {
