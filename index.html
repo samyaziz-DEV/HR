@@ -497,7 +497,6 @@
                             <span>Powered by <span class="grad-name">Samy Aziz</span></span>
                         </div>
 
-                        <!-- جرس الإشعارات للأونر -->
                         <div id="ownerBellBox" class="bell-wrapper" style="display: none;">
                             <button class="btn" style="padding: 8px 12px;" onclick="toggleNotifDropdown()">
                                 <i class="fa-solid fa-bell" style="color: var(--amber);"></i>
@@ -518,7 +517,6 @@
                     </div>
                 </header>
 
-                <!-- بانر إشعار مباشر عند خروج أو عودة موظف -->
                 <div id="ownerLiveAlertBanner" class="live-toast-banner">
                     <div>
                         <i id="ownerLiveAlertIcon" class="fa-solid fa-triangle-exclamation"></i>
@@ -527,7 +525,6 @@
                     <button class="btn" style="padding: 5px 12px; font-size: 12px;" onclick="dismissOwnerAlert()">إغلاق</button>
                 </div>
 
-                <!-- شريط الفلاتر للأدمن -->
                 <div id="adminFiltersBar" class="light-glass filter-bar" style="display: none;">
                     <div>
                         <label style="font-size: 11px; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;" data-i18n="fltEmp">فلتر الموظف:</label>
@@ -1079,8 +1076,10 @@
             }
         };
 
-        let curLang = localStorage.getItem('hrs_lang') || 'ar';
-        function applyLang() {
+        let curLang = 'ar';
+        try { curLang = localStorage.getItem('hrs_lang') || 'ar'; } catch(e) {}
+
+        function applyLang(skipNav) {
             const doc = document.getElementById('htmlDoc');
             doc.lang = curLang;
             doc.dir = curLang === 'ar' ? 'rtl' : 'ltr';
@@ -1090,12 +1089,12 @@
                 const k = el.getAttribute('data-i18n');
                 if (I18N[curLang][k]) el.innerText = I18N[curLang][k];
             });
-            if (activeUser) buildNav();
+            if (activeUser && !skipNav) buildNav();
         }
         function toggleLang() {
             curLang = curLang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('hrs_lang', curLang);
-            applyLang();
+            try { localStorage.setItem('hrs_lang', curLang); } catch(e) {}
+            applyLang(false);
         }
 
         // ================= البيانات =================
@@ -1128,40 +1127,76 @@
         let officeMarker = null;
         let officeCircle = null;
 
-        // ================= حفظ واسترجاع الجلسة عند الريفريش =================
+        // ================= حفظ الجلسة بـ 3 طرق معاً (URL Hash + Cookie + Storage) =================
         function saveCurrentSession() {
             if (!activeUser) return;
-            localStorage.setItem('hrs_saved_session', JSON.stringify({
+            const payload = JSON.stringify({
                 user: activeUser,
                 companyCode: currentCompany.company_code
-            }));
+            });
+            const encoded = btoa(encodeURIComponent(payload));
+
+            // 1. في رابط الصفحة نفسه (لا يضيع مع أي Refresh أبداً)
+            try { history.replaceState(null, '', '#hrs=' + encoded); } catch(e) {}
+
+            // 2. في الكوكيز لمدة 30 يوم
+            try { document.cookie = `hrs_sess=${encoded}; path=/; max-age=2592000; SameSite=Lax`; } catch(e) {}
+
+            // 3. في localStorage
+            try { localStorage.setItem('hrs_saved_session', payload); } catch(e) {}
+        }
+
+        function readSavedSession() {
+            // محاولة 1: قراءة من رابط الصفحة #hrs=...
+            try {
+                const hash = window.location.hash;
+                if (hash && hash.includes('hrs=')) {
+                    const encoded = hash.split('hrs=')[1].split('&')[0];
+                    return JSON.parse(decodeURIComponent(atob(encoded)));
+                }
+            } catch(e) {}
+
+            // محاولة 2: قراءة من الكوكيز
+            try {
+                const match = document.cookie.match(/(?:^|; )hrs_sess=([^;]*)/);
+                if (match && match[1]) {
+                    return JSON.parse(decodeURIComponent(atob(match[1])));
+                }
+            } catch(e) {}
+
+            // محاولة 3: قراءة من localStorage
+            try {
+                const raw = localStorage.getItem('hrs_saved_session');
+                if (raw) return JSON.parse(raw);
+            } catch(e) {}
+
+            return null;
+        }
+
+        function clearAllSessions() {
+            try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch(e) {}
+            try { document.cookie = "hrs_sess=; path=/; max-age=0"; } catch(e) {}
+            try { localStorage.removeItem('hrs_saved_session'); } catch(e) {}
         }
 
         async function restoreSessionOnRefresh() {
-            const raw = localStorage.getItem('hrs_saved_session');
-            if (!raw) return;
+            const session = readSavedSession();
+            if (!session || !session.user) return;
 
-            try {
-                const session = JSON.parse(raw);
-                if (!session || !session.user) return;
+            activeUser = session.user;
+            currentCompany.company_code = session.companyCode || 'MAIN';
 
-                activeUser = session.user;
-                currentCompany.company_code = session.companyCode || 'MAIN';
+            document.getElementById('loginView').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
 
-                document.getElementById('loginView').style.display = 'none';
-                document.getElementById('mainApp').style.display = 'block';
-
-                if (activeUser.role === 'superadmin') {
-                    buildNav();
-                    await loadSuperAdminData();
-                } else {
-                    await syncCloud();
-                    buildNav();
-                    if (syncInterval) clearInterval(syncInterval);
-                    syncInterval = setInterval(syncCloud, 7000);
-                }
-            } catch (e) {
-                localStorage.removeItem('hrs_saved_session');
+            if (activeUser.role === 'superadmin') {
+                buildNav();
+                await loadSuperAdminData();
+            } else {
+                await syncCloud();
+                buildNav();
+                if (syncInterval) clearInterval(syncInterval);
+                syncInterval = setInterval(syncCloud, 7000);
             }
         }
 
@@ -1511,7 +1546,7 @@
             if (timerId) clearInterval(timerId);
             if (watchId) navigator.geolocation.clearWatch(watchId);
             if (syncInterval) clearInterval(syncInterval);
-            localStorage.removeItem('hrs_saved_session');
+            clearAllSessions();
             activeUser = null;
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginView').style.display = 'flex';
@@ -1869,7 +1904,8 @@
             const bIn = document.getElementById('btnCheckIn');
             const bOut = document.getElementById('btnCheckOut');
             const otLiveEl = document.getElementById('empShiftOtLive');
-            const startTs = parseInt(localStorage.getItem(`hrs_ts_${activeUser.id}`));
+            let startTs = null;
+            try { startTs = parseInt(localStorage.getItem(`hrs_ts_${activeUser.id}`)); } catch(e) {}
 
             if (activeUser.isCheckedIn) {
                 bIn.style.display = 'none';
@@ -1997,7 +2033,7 @@
             if (!insideZone) return;
             activeUser.isCheckedIn = true;
             activeUser.inZone = true;
-            localStorage.setItem(`hrs_ts_${activeUser.id}`, Date.now().toString());
+            try { localStorage.setItem(`hrs_ts_${activeUser.id}`, Date.now().toString()); } catch(e) {}
             saveCurrentSession();
             await sbFetch(`hr_employees?id=eq.${activeUser.id}`, {
                 method: "PATCH",
@@ -2008,7 +2044,8 @@
         }
 
         async function empCheckOut() {
-            const startTs = parseInt(localStorage.getItem(`hrs_ts_${activeUser.id}`));
+            let startTs = null;
+            try { startTs = parseInt(localStorage.getItem(`hrs_ts_${activeUser.id}`)); } catch(e) {}
             let autoOtCreated = false;
             let extraHours = 0;
 
@@ -2037,7 +2074,7 @@
                 }
             }
 
-            localStorage.removeItem(`hrs_ts_${activeUser.id}`);
+            try { localStorage.removeItem(`hrs_ts_${activeUser.id}`); } catch(e) {}
             activeUser.isCheckedIn = false;
             saveCurrentSession();
 
@@ -2288,7 +2325,7 @@
             a.click();
         }
 
-        applyLang();
+        applyLang(true);
         restoreSessionOnRefresh();
     </script>
 </body>
