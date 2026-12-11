@@ -3,16 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AuraOS HR | Liquid Glass Enterprise Workforce</title>
+    <title>AuraOS HR | Cloud Liquid Glass Workforce</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- مكتبة Supabase جاهزة للربط الفوري -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --glass-surface: rgba(255, 255, 255, 0.08);
-            --glass-surface-hover: rgba(255, 255, 255, 0.13);
-            --glass-sidebar: rgba(12, 18, 32, 0.72);
+            --glass-sidebar: rgba(12, 18, 32, 0.78);
             --glass-border: rgba(255, 255, 255, 0.18);
             --glass-specular: rgba(255, 255, 255, 0.35);
             --text-primary: #ffffff;
@@ -42,7 +40,6 @@
             position: relative;
         }
 
-        /* خلفية Liquid Mesh متحركة بأسلوب Apple VisionOS / iOS */
         .ambient-canvas {
             position: fixed;
             inset: 0;
@@ -67,7 +64,6 @@
             100% { transform: translate(-30px, 25px) scale(0.95); }
         }
 
-        /* المكون الأساسي للزجاج السائل Liquid Glass */
         .glass {
             background: var(--glass-surface);
             backdrop-filter: blur(28px) saturate(190%);
@@ -86,16 +82,9 @@
             padding: 20px;
             position: relative;
         }
-        .lang-float {
-            position: absolute;
-            top: 22px;
-            inset-inline-end: 22px;
-        }
+        .lang-float { position: absolute; top: 22px; inset-inline-end: 22px; }
         .login-panel {
-            width: 100%;
-            max-width: 420px;
-            padding: 38px 30px;
-            text-align: center;
+            width: 100%; max-width: 420px; padding: 38px 30px; text-align: center;
             animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes scaleIn {
@@ -106,8 +95,7 @@
             width: 66px; height: 66px; margin: 0 auto 16px; border-radius: 20px;
             background: linear-gradient(135deg, rgba(56,189,248,0.35), rgba(16,185,129,0.35));
             border: 1px solid var(--glass-specular);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 28px; box-shadow: 0 12px 30px rgba(56,189,248,0.25);
+            display: flex; align-items: center; justify-content: center; font-size: 28px;
         }
 
         .field-box { text-align: start; margin-bottom: 14px; }
@@ -118,11 +106,7 @@
             border: 1px solid rgba(255, 255, 255, 0.16);
             color: #fff; font-size: 14px; outline: none; transition: 0.2s;
         }
-        .g-input:focus, .g-select:focus {
-            border-color: var(--accent-cyan);
-            background: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
-        }
+        .g-input:focus, .g-select:focus { border-color: var(--accent-cyan); background: rgba(255, 255, 255, 0.12); }
         .g-select option { background: #0f172a; color: #fff; }
 
         .btn-glass {
@@ -131,22 +115,13 @@
             background: rgba(255, 255, 255, 0.1);
             color: #fff; font-size: 13.5px; font-weight: 700;
             cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.22s;
         }
         .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
         .btn-glass:disabled { opacity: 0.4; cursor: not-allowed; }
-
-        .btn-primary-glow {
-            background: linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.9));
-            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
-        }
-        .btn-blue-glow {
-            background: linear-gradient(135deg, rgba(56,189,248,0.85), rgba(37,99,235,0.9));
-            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
-        }
-        .btn-rose-glow {
-            background: linear-gradient(135deg, rgba(251,113,133,0.85), rgba(225,29,72,0.9));
-        }
+        .btn-primary-glow { background: linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.9)); }
+        .btn-blue-glow { background: linear-gradient(135deg, rgba(56,189,248,0.85), rgba(37,99,235,0.9)); }
+        .btn-rose-glow { background: linear-gradient(135deg, rgba(251,113,133,0.85), rgba(225,29,72,0.9)); }
 
         .demo-row {
             display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -154,40 +129,29 @@
         }
         .demo-tile {
             padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.12); cursor: pointer; font-size: 12px; transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.12); cursor: pointer; font-size: 12px;
         }
-        .demo-tile:hover { border-color: var(--accent-cyan); background: rgba(56,189,248,0.1); }
+        .demo-tile:hover { border-color: var(--accent-cyan); }
 
-        /* ================= هيكل التطبيق المقسم بدقة ================= */
+        /* ================= هيكل التطبيق ================= */
         #mainApp { display: none; min-height: 100vh; }
         .app-grid {
-            display: grid;
-            grid-template-columns: 265px 1fr;
-            gap: 20px;
-            padding: 18px;
-            max-width: 1540px;
-            margin: 0 auto;
+            display: grid; grid-template-columns: 265px 1fr; gap: 20px;
+            padding: 18px; max-width: 1540px; margin: 0 auto;
         }
 
-        /* القائمة الجانبية */
         .sidebar {
             background: var(--glass-sidebar);
             backdrop-filter: blur(30px);
             -webkit-backdrop-filter: blur(30px);
             border: 1px solid var(--glass-border);
-            border-radius: 26px;
-            padding: 20px 14px;
-            display: flex;
-            flex-direction: column;
-            position: sticky;
-            top: 18px;
-            height: calc(100vh - 36px);
+            border-radius: 26px; padding: 20px 14px;
+            display: flex; flex-direction: column;
+            position: sticky; top: 18px; height: calc(100vh - 36px);
         }
         .profile-chip {
-            display: flex; align-items: center; gap: 12px;
-            padding: 10px; border-radius: 16px;
-            background: rgba(255,255,255,0.06);
-            margin-bottom: 18px;
+            display: flex; align-items: center; gap: 12px; padding: 10px;
+            border-radius: 16px; background: rgba(255,255,255,0.06); margin-bottom: 18px;
         }
         .avatar-circle {
             width: 42px; height: 42px; border-radius: 13px;
@@ -206,49 +170,33 @@
         .side-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
         .side-link.active {
             background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(16,185,129,0.22));
-            color: #fff;
-            border: 1px solid rgba(56,189,248,0.35);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            color: #fff; border: 1px solid rgba(56,189,248,0.35);
         }
         .count-pill {
             background: var(--accent-rose); color: #fff; font-size: 10.5px;
             padding: 2px 8px; border-radius: 20px; font-weight: 800;
         }
 
-        /* منطقة العمل */
         .stage { display: flex; flex-direction: column; gap: 18px; }
-
         .top-glass-bar {
-            padding: 16px 22px;
-            display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 12px;
+            padding: 16px 22px; display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 12px;
         }
-
-        /* شريط الفلاتر الشامل للأدمن (Global Filter Bar) */
         .filter-ribbon {
-            padding: 14px 18px;
-            display: grid;
+            padding: 14px 18px; display: grid;
             grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 10px;
-            align-items: center;
-            background: rgba(15, 23, 42, 0.55);
+            gap: 10px; align-items: center; background: rgba(15, 23, 42, 0.55);
         }
 
-        .view-section { display: none; animation: fadeRise 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .view-section { display: none; animation: fadeRise 0.3s ease; }
         .view-section.active { display: block; }
-        @keyframes fadeRise {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* تقسيم الشبكات Bento */
         .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 14px; margin-bottom: 18px;
         }
-        .kpi-tile { padding: 20px; position: relative; overflow: hidden; }
+        .kpi-tile { padding: 20px; }
         .kpi-tile span { font-size: 12.5px; color: var(--text-secondary); font-weight: 600; }
         .kpi-tile h2 { font-size: 28px; font-weight: 900; margin: 6px 0 4px; }
         .kpi-tile small { font-size: 11px; color: var(--accent-emerald); font-weight: 700; }
@@ -260,18 +208,14 @@
         .panel-head {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 16px; padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            flex-wrap: wrap; gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 10px;
         }
         .panel-head h3 { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
-        /* كوكبة الموظفين 3D Orbital */
         .orbit-stage {
             background: radial-gradient(circle at center, rgba(15,23,42,0.9) 0%, rgba(5,8,17,0.95) 100%);
-            border-radius: 18px;
-            border: 1px solid rgba(56,189,248,0.2);
-            position: relative;
-            overflow: hidden;
+            border-radius: 18px; border: 1px solid rgba(56,189,248,0.2);
+            position: relative; overflow: hidden;
         }
         #constellationCanvas { width: 100%; height: 270px; display: block; cursor: pointer; }
         .node-tip {
@@ -280,7 +224,6 @@
             padding: 8px 12px; border-radius: 12px; font-size: 12px; pointer-events: none; z-index: 20;
         }
 
-        /* رسم الأعمدة الزجاجي */
         .chart-bars {
             display: flex; align-items: flex-end; justify-content: space-around;
             height: 200px; padding: 20px 8px 0;
@@ -291,7 +234,6 @@
         .seg-base { background: rgba(56, 189, 248, 0.75); width: 100%; transition: 0.4s; }
         .seg-ot { background: var(--accent-emerald); width: 100%; transition: 0.4s; }
 
-        /* الجداول الزجاجية */
         .tbl-scroll { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; min-width: 650px; }
         th, td { padding: 12px 14px; text-align: start; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
@@ -305,7 +247,6 @@
 
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 14px; }
 
-        /* التقويم */
         .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
         .cal-head { text-align: center; font-size: 11.5px; color: var(--text-secondary); font-weight: 700; padding-bottom: 6px; }
         .cal-cell {
@@ -315,7 +256,6 @@
         .cal-cell.today { border-color: var(--accent-cyan); background: rgba(56,189,248,0.12); }
         .cal-tag { font-size: 10px; padding: 2px 5px; border-radius: 6px; background: rgba(251,191,36,0.25); color: #fcd34d; display: block; margin-top: 3px; }
 
-        /* المودال */
         .modal-mask {
             display: none; position: fixed; inset: 0;
             background: rgba(5, 8, 17, 0.78); backdrop-filter: blur(12px);
@@ -323,7 +263,6 @@
         }
         .modal-glass { width: 100%; max-width: 470px; padding: 26px; }
 
-        /* شريط الموبايل السفلي */
         .mobile-dock {
             display: none; position: fixed; bottom: 12px; left: 12px; right: 12px;
             z-index: 950; padding: 6px; border-radius: 20px;
@@ -374,7 +313,7 @@
                 <input type="password" id="inPass" class="g-input" placeholder="123">
             </div>
 
-            <button class="btn-glass btn-primary-glow" style="width: 100%; padding: 14px; font-size: 15px;" onclick="login()">
+            <button id="btnDoLogin" class="btn-glass btn-primary-glow" style="width: 100%; padding: 14px; font-size: 15px;" onclick="login()">
                 <span data-i18n="signIn">تسجيل الدخول</span>
             </button>
 
@@ -394,7 +333,6 @@
     <!-- ================= 2. التطبيق الرئيسي ================= -->
     <div id="mainApp">
         <div class="app-grid">
-            <!-- القائمة الجانبية -->
             <aside class="sidebar">
                 <div class="profile-chip">
                     <div class="avatar-circle" id="sideAvatar">A</div>
@@ -409,7 +347,6 @@
                 </button>
             </aside>
 
-            <!-- المحتوى -->
             <main class="stage">
                 <header class="glass top-glass-bar">
                     <div>
@@ -417,13 +354,14 @@
                         <small style="color: var(--text-secondary);" id="companySub">AuraOS • Shift 9h (8h Work + 1h Break)</small>
                     </div>
                     <div style="display: flex; gap: 8px; align-items: center;">
-                        <span id="dbModeBadge" class="badge b-blue">Local Mode</span>
+                        <span id="dbModeBadge" class="badge b-green"><i class="fa-solid fa-cloud"></i> Supabase Live</span>
+                        <button class="btn-glass" style="padding: 8px 12px;" onclick="syncFromCloud()" title="تحديث من السحابة"><i class="fa-solid fa-arrows-rotate"></i></button>
                         <button class="btn-glass" onclick="toggleLang()"><i class="fa-solid fa-language"></i> <span id="appLangBtn">English</span></button>
                         <button class="btn-glass btn-rose-glow" onclick="logout()"><i class="fa-solid fa-power-off"></i></button>
                     </div>
                 </header>
 
-                <!-- شريط الفلاتر المتقدم للأدمن فقط -->
+                <!-- شريط الفلاتر للأدمن -->
                 <div id="adminGlobalFilters" class="glass filter-ribbon" style="display: none;">
                     <div>
                         <label style="font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 4px;" data-i18n="fltEmp">فلتر الموظف:</label>
@@ -432,7 +370,7 @@
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 4px;" data-i18n="fltDept">القسم / الاستوديو:</label>
+                        <label style="font-size: 11px; color: var(--text-secondary); display: block; margin-bottom: 4px;" data-i18n="fltDept">القسم:</label>
                         <select id="fltDept" class="g-select" style="padding: 8px 12px;" onchange="applyAdminFilters()">
                             <option value="ALL">جميع الأقسام (All)</option>
                             <option value="Sales">Sales</option>
@@ -455,7 +393,7 @@
                     </div>
                 </div>
 
-                <!-- ==================== شاشات الموظف (Employee Only) ==================== -->
+                <!-- ==================== شاشات الموظف ==================== -->
                 <section id="empHomeView" class="view-section">
                     <div class="kpi-grid">
                         <div class="glass kpi-tile">
@@ -524,8 +462,7 @@
                     </div>
                 </section>
 
-                <!-- ==================== شاشات الأونر (Owner Command Center) ==================== -->
-                <!-- 1. لوحة القيادة والتحليلات -->
+                <!-- ==================== شاشات الأونر ==================== -->
                 <section id="admDashView" class="view-section">
                     <div class="kpi-grid">
                         <div class="glass kpi-tile">
@@ -546,18 +483,14 @@
                         <div class="glass kpi-tile">
                             <span data-i18n="exitAlerts">حالات الخروج الصامت</span>
                             <h2 style="color: var(--accent-rose);" id="kpiBreaches">0</h2>
-                            <small data-i18n="autoLogged">مسجلة تلقائياً في الخلفية</small>
+                            <small data-i18n="autoLogged">مسجلة تلقائياً في السحابة</small>
                         </div>
                     </div>
 
                     <div class="split-2-1">
-                        <!-- كوكبة الموظفين 3D Orbital -->
                         <div class="glass panel-box" style="margin-bottom: 0;">
                             <div class="panel-head">
                                 <h3><i class="fa-solid fa-atom" style="color: var(--accent-cyan);"></i> <span data-i18n="constellation">كوكبة الموظفين الحية (3D Constellation)</span></h3>
-                                <button class="btn-glass" style="padding: 7px 12px; font-size: 12px;" onclick="simulateBreach()">
-                                    <i class="fa-solid fa-vial"></i> <span data-i18n="simBtn">محاكاة خروج/عودة</span>
-                                </button>
                             </div>
                             <div class="orbit-stage">
                                 <canvas id="constellationCanvas"></canvas>
@@ -565,7 +498,6 @@
                             </div>
                         </div>
 
-                        <!-- رسم ساعات العمل والأوفرتايم -->
                         <div class="glass panel-box" style="margin-bottom: 0;">
                             <div class="panel-head">
                                 <h3><i class="fa-solid fa-chart-column" style="color: var(--accent-emerald);"></i> <span data-i18n="hoursChart">ساعات العمل والأوفرتايم</span></h3>
@@ -579,7 +511,6 @@
                     </div>
                 </section>
 
-                <!-- 2. مركز الرواتب و Payslip -->
                 <section id="admPayrollView" class="view-section">
                     <div class="glass panel-box">
                         <div class="panel-head">
@@ -615,7 +546,6 @@
                     </div>
                 </section>
 
-                <!-- 3. الطلبات والتقويم -->
                 <section id="admRequestsView" class="view-section">
                     <div class="glass panel-box">
                         <div class="panel-head">
@@ -645,7 +575,6 @@
                     </div>
                 </section>
 
-                <!-- 4. التقارير الشاملة والتصدير -->
                 <section id="admReportsView" class="view-section">
                     <div class="split-1-1">
                         <div class="glass panel-box">
@@ -691,10 +620,9 @@
                     </div>
                 </section>
 
-                <!-- 5. إدارة الموظفين، النطاق، وربط Supabase -->
                 <section id="admSettingsView" class="view-section">
                     <div class="glass panel-box">
-                        <div class="panel-head"><h3><i class="fa-solid fa-user-plus" style="color: var(--accent-emerald);"></i> <span data-i18n="addEmpHead">إضافة موظف جديد وتحديد صلاحياته ومعدلاته</span></h3></div>
+                        <div class="panel-head"><h3><i class="fa-solid fa-user-plus" style="color: var(--accent-emerald);"></i> <span data-i18n="addEmpHead">إضافة موظف جديد (يُحفظ في السحابة فوراً)</span></h3></div>
                         <div class="form-grid">
                             <input type="text" id="nName" class="g-input" placeholder="اسم الموظف">
                             <input type="text" id="nUser" class="g-input" placeholder="اسم الدخول (Username)">
@@ -715,7 +643,7 @@
                             </select>
                             <input type="text" id="nPhone" class="g-input" placeholder="رقم الواتساب (2010...)">
                         </div>
-                        <button class="btn-glass btn-primary-glow" onclick="createStaff()"><i class="fa-solid fa-check"></i> <span data-i18n="saveEmp">حفظ الموظف</span></button>
+                        <button class="btn-glass btn-primary-glow" onclick="createStaff()"><i class="fa-solid fa-check"></i> <span data-i18n="saveEmp">حفظ الموظف في السحابة</span></button>
                     </div>
 
                     <div class="glass panel-box">
@@ -750,28 +678,14 @@
                             <button class="btn-glass btn-primary-glow" onclick="saveGeo()"><span data-i18n="saveLoc">حفظ الإعدادات</span></button>
                         </div>
                     </div>
-
-                    <!-- إعدادات الربط السحابي Supabase -->
-                    <div class="glass panel-box">
-                        <div class="panel-head"><h3><i class="fa-solid fa-database" style="color: var(--accent-emerald);"></i> <span>ربط قاعدة البيانات السحابية الحية (Supabase Cloud Sync)</span></h3></div>
-                        <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 12px;">
-                            أدخل بيانات مشروعك من Supabase ليعمل النظام بين هواتف الموظفين وشاشة الأدمن لحظياً:
-                        </p>
-                        <div class="form-grid">
-                            <input type="text" id="sbUrl" class="g-input" placeholder="Supabase Project URL (https://xxx.supabase.co)">
-                            <input type="text" id="sbKey" class="g-input" placeholder="Supabase Anon Public Key">
-                        </div>
-                        <button class="btn-glass btn-blue-glow" onclick="saveSupabaseConfig()"><i class="fa-solid fa-cloud-arrow-up"></i> تفعيل الربط السحابي</button>
-                    </div>
                 </section>
             </main>
         </div>
     </div>
 
-    <!-- شريط الموبايل السفلي -->
     <nav class="mobile-dock" id="mobileDock"></nav>
 
-    <!-- مودال الموافقة وتحديد القيمة -->
+    <!-- مودال الموافقة -->
     <div class="modal-mask" id="appModal">
         <div class="glass modal-glass">
             <h3 style="margin-bottom: 6px; font-weight: 800;" data-i18n="approveTitle">اعتماد طلب الموظف</h3>
@@ -814,6 +728,11 @@
     </div>
 
     <script>
+        // ================= إعدادات Supabase المدمجة لمشروعك =================
+        const SUPABASE_URL = "https://dhjzsiddhhlfuqrdqery.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_VLX1XN3t71LNu3hIkrQYtg_o9vtrgTK";
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
         // ================= الترجمة =================
         const I18N = {
             ar: {
@@ -830,13 +749,13 @@
                 onSiteTeam: "المتواجدين بالمقر الآن", silentGpsOn: "تتبع GPS صامت نشط",
                 totalNetPay: "صافي الرواتب المستحقة", incOtDed: "شامل الأوفرتايم والخصومات",
                 pendingReqs: "طلبات بانتظار الموافقة", needDecision: "تتطلب قرارك",
-                exitAlerts: "حالات الخروج الصامت", autoLogged: "مسجلة تلقائياً في الخلفية",
-                constellation: "كوكبة الموظفين الحية (3D Constellation)", simBtn: "محاكاة خروج/عودة",
+                exitAlerts: "حالات الخروج الصامت", autoLogged: "مسجلة تلقائياً في السحابة",
+                constellation: "كوكبة الموظفين الحية (3D Constellation)",
                 hoursChart: "ساعات العمل والأوفرتايم", regHrs: "أساسي (8h)", otHrs: "أوفرتايم (OT)",
                 payrollSheet: "كشف الرواتب الآلي وإرسال Payslip", addBonus: "إضافة مكافأة", addDeduct: "تسجيل خصم / جزاء",
                 reqQueue: "طلبات الموظفين (إجازات / سلف / أوفرتايم)", calTitle: "تقويم الإجازات والحضور الشهري",
                 repGeo: "تقرير الخروج والعودة الصامت (Geofence)", repBal: "تقرير أرصدة الإجازات والاستقطاعات",
-                addEmpHead: "إضافة موظف جديد وتحديد صلاحياته ومعدلاته", saveEmp: "حفظ الموظف",
+                addEmpHead: "إضافة موظف جديد (يُحفظ في السحابة فوراً)", saveEmp: "حفظ الموظف في السحابة",
                 manageStaff: "إدارة الموظفين ومعامل الأوفرتايم", geoHead: "إعدادات موقع الشركة ونطاق السماح (GPS)",
                 grabLoc: "التقط موقعي الحالي كمقر", saveLoc: "حفظ الإعدادات",
                 thEmp: "الموظف", thDept: "القسم", thBase: "الأساسي", thHr: "أجر الساعة", thOt: "الأوفرتايم", thBonus: "المكافآت",
@@ -846,7 +765,7 @@
                 approveTitle: "اعتماد طلب الموظف", confirm: "تأكيد", cancel: "إلغاء", apply: "تطبيق"
             },
             en: {
-                loginSub: "Liquid Glass Enterprise HR, Payroll & Geofence Intelligence",
+                loginSub: "Cloud Liquid Glass HR, Payroll & Geofence Intelligence",
                 userLbl: "Username", passLbl: "Password", signIn: "Sign In",
                 ownerTile: "Owner (Admin)", empTile: "Employee", logout: "Sign Out",
                 navOverview: "Command Center", navPayroll: "Payroll & Payslip", navRequests: "Requests & Calendar",
@@ -859,13 +778,13 @@
                 onSiteTeam: "On-Site Active Team", silentGpsOn: "Silent GPS Monitor Active",
                 totalNetPay: "Total Net Payroll", incOtDed: "Includes OT, Bonuses & Deductions",
                 pendingReqs: "Pending Approvals", needDecision: "Action Required",
-                exitAlerts: "Silent Exit Alerts", autoLogged: "Auto-Logged in Background",
-                constellation: "3D People Constellation", simBtn: "Simulate Exit/Return",
+                exitAlerts: "Silent Exit Alerts", autoLogged: "Auto-Logged in Cloud",
+                constellation: "3D People Constellation",
                 hoursChart: "Tracked Hours & Overtime", regHrs: "Regular (8h)", otHrs: "Overtime (OT)",
                 payrollSheet: "Automated Payroll & Payslip Dispatch", addBonus: "Add Bonus", addDeduct: "Add Deduction",
                 reqQueue: "Employee Requests (Leave / Advance / OT)", calTitle: "Monthly Leave & Attendance Calendar",
                 repGeo: "Silent Geofence Exit/Return Report", repBal: "Leave Balances & Deductions Report",
-                addEmpHead: "Add Employee & Set Rates", saveEmp: "Save Employee",
+                addEmpHead: "Add Employee (Saves to Cloud Instantly)", saveEmp: "Save Employee",
                 manageStaff: "Manage Team & Overtime Multipliers", geoHead: "Company Geofence Settings",
                 grabLoc: "Capture Current Location", saveLoc: "Save Geofence",
                 thEmp: "Employee", thDept: "Dept", thBase: "Base", thHr: "Hourly", thOt: "Overtime", thBonus: "Bonuses",
@@ -895,60 +814,134 @@
             applyLang();
         }
 
-        // ================= البيانات =================
-        const SEED = {
-            company: { name: "AuraOS Corp", lat: 30.0444, lng: 31.2357, radius: 150 },
+        // ================= حالة النظام السحابية =================
+        let db = {
+            company: JSON.parse(localStorage.getItem('aura_company_cfg')) || { name: "AuraOS Corp", lat: 30.0444, lng: 31.2357, radius: 150 },
             users: [
-                { id: 1, username: "admin", password: "123", name: "تامر المنصوري (Owner)", role: "owner" },
-                { id: 2, username: "emp", password: "123", name: "أحمد طارق", dept: "Sales", role: "employee", baseSalary: 9600, totalLeaves: 21, usedLeaves: 2, otMultiplier: 1.5, otHours: 6, regHours: 144, bonuses: 500, advances: 1000, penalties: 150, phone: "201000000000", email: "ahmed@aura.io", isCheckedIn: true, checkInTs: Date.now() - 7200000, inZone: true },
-                { id: 3, username: "sara", password: "123", name: "سارة خالد", dept: "Operations", role: "employee", baseSalary: 12000, totalLeaves: 21, usedLeaves: 1, otMultiplier: 2, otHours: 4, regHours: 152, bonuses: 0, advances: 0, penalties: 0, phone: "201100000000", email: "sara@aura.io", isCheckedIn: true, checkInTs: Date.now() - 5400000, inZone: false },
-                { id: 4, username: "omar", password: "123", name: "عمر حسن", dept: "Finance", role: "employee", baseSalary: 8400, totalLeaves: 21, usedLeaves: 4, otMultiplier: 1.5, otHours: 8, regHours: 160, bonuses: 200, advances: 500, penalties: 0, phone: "201200000000", email: "omar@aura.io", isCheckedIn: true, checkInTs: Date.now() - 3600000, inZone: true }
+                { id: 1, username: "admin", password: "123", name: "المدير العام (Owner)", role: "owner" }
             ],
-            requests: [
-                { id: 101, empId: 2, empName: "أحمد طارق", dept: "Sales", type: "سلفة مالية", date: "2026-12-10", reqQty: 1500, appQty: 1000, reason: "ظرف شخصي", status: "APPROVED" },
-                { id: 102, empId: 3, empName: "سارة خالد", dept: "Operations", type: "إجازة اعتيادية", date: "2026-12-12", reqQty: 2, appQty: null, reason: "سفر", status: "PENDING" }
-            ],
-            silentLogs: [
-                { id: 1, empId: 3, empName: "سارة خالد", dept: "Operations", date: "2026-12-11", exitTime: "04:45 PM", returnTime: "ما زال بالخارج" }
-            ]
+            requests: [],
+            silentLogs: []
         };
 
-        let db = JSON.parse(localStorage.getItem('aura_glass_v6')) || SEED;
         let activeUser = null;
         let orbitAnim = null;
         let orbitNodes = [];
         let timerId = null;
         let watchId = null;
+        let syncInterval = null;
         let insideZone = false;
         let approveReqId = null;
         let finModalMode = 'PENALTY';
-        let supabaseClient = null;
 
-        function save() { localStorage.setItem('aura_glass_v6', JSON.stringify(db)); }
-
-        // تهيئة Supabase إذا تم إدخال بياناته
-        function initSupabase() {
-            const url = localStorage.getItem('sb_url');
-            const key = localStorage.getItem('sb_key');
-            if (url && key && window.supabase) {
-                supabaseClient = window.supabase.createClient(url, key);
-                document.getElementById('dbModeBadge').innerText = "Supabase Cloud Connected";
-                document.getElementById('dbModeBadge').className = "badge b-green";
+        // تهيئة حساب موظف افتراضي في Supabase إذا كانت قاعدة البيانات فارغة
+        async function seedInitialCloudEmployee() {
+            const { data } = await sb.from('hr_employees').select('*');
+            if (!data || data.length === 0) {
+                await sb.from('hr_employees').insert([{
+                    name: "أحمد طارق",
+                    username: "emp",
+                    password: "123",
+                    dept: "Sales",
+                    role: "employee",
+                    base_salary: 9600,
+                    total_leaves: 21,
+                    used_leaves: 0,
+                    ot_multiplier: 1.5,
+                    ot_hours: 0,
+                    bonuses: 0,
+                    advances: 0,
+                    penalties: 0,
+                    phone: "201000000000",
+                    is_checked_in: false,
+                    in_zone: true
+                }]);
             }
         }
 
-        function saveSupabaseConfig() {
-            const url = document.getElementById('sbUrl').value.trim();
-            const key = document.getElementById('sbKey').value.trim();
-            if (!url || !key) return alert("يرجى إدخال URL و Anon Key");
-            localStorage.setItem('sb_url', url);
-            localStorage.setItem('sb_key', key);
-            initSupabase();
-            alert("تم حفظ بيانات الربط السحابي وتفعيلها!");
+        // مزامنة البيانات الحية من Supabase
+        async function syncFromCloud() {
+            try {
+                const [empRes, reqRes, logRes] = await Promise.all([
+                    sb.from('hr_employees').select('*').order('id', { ascending: true }),
+                    sb.from('hr_requests').select('*').order('id', { ascending: true }),
+                    sb.from('hr_silent_logs').select('*').order('id', { ascending: true })
+                ]);
+
+                if (empRes.data) {
+                    const cloudEmps = empRes.data.map(e => ({
+                        id: e.id,
+                        name: e.name,
+                        username: e.username,
+                        password: e.password,
+                        dept: e.dept || 'Sales',
+                        role: e.role || 'employee',
+                        baseSalary: Number(e.base_salary) || 8000,
+                        totalLeaves: Number(e.total_leaves) || 21,
+                        usedLeaves: Number(e.used_leaves) || 0,
+                        otMultiplier: Number(e.ot_multiplier) || 1.5,
+                        otHours: Number(e.ot_hours) || 0,
+                        bonuses: Number(e.bonuses) || 0,
+                        advances: Number(e.advances) || 0,
+                        penalties: Number(e.penalties) || 0,
+                        phone: e.phone || '201000000000',
+                        email: 'emp@aura.io',
+                        isCheckedIn: Boolean(e.is_checked_in),
+                        inZone: e.in_zone !== false,
+                        regHours: 144
+                    }));
+                    db.users = [
+                        { id: 1, username: "admin", password: "123", name: "المدير العام (Owner)", role: "owner" },
+                        ...cloudEmps
+                    ];
+                }
+
+                if (reqRes.data) {
+                    db.requests = reqRes.data.map(r => ({
+                        id: r.id,
+                        empId: r.emp_id,
+                        empName: r.emp_name,
+                        dept: r.dept || 'Sales',
+                        type: r.type,
+                        date: r.req_date,
+                        reqQty: Number(r.req_qty),
+                        appQty: r.app_qty ? Number(r.app_qty) : null,
+                        reason: r.reason,
+                        status: r.status
+                    }));
+                }
+
+                if (logRes.data) {
+                    db.silentLogs = logRes.data.map(l => ({
+                        id: l.id,
+                        empId: l.emp_id,
+                        empName: l.emp_name,
+                        dept: l.dept || 'Sales',
+                        date: l.log_date,
+                        exitTime: l.exit_time,
+                        returnTime: l.return_time
+                    }));
+                }
+
+                if (activeUser) {
+                    if (activeUser.role === 'owner') {
+                        populateFilterDropdowns();
+                        applyAdminFilters();
+                    } else {
+                        const updatedMe = db.users.find(u => u.id === activeUser.id);
+                        if (updatedMe) {
+                            activeUser = updatedMe;
+                            renderEmpDashboard();
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Cloud Sync Error:", err);
+            }
         }
 
         function calcPay(e) {
-            const hr = e.baseSalary / 30 / 8; // 9h shift - 1h break = 8h net
+            const hr = e.baseSalary / 30 / 8;
             const ot = Math.round(e.otHours * hr * e.otMultiplier);
             const bonus = e.bonuses || 0;
             const net = Math.round(e.baseSalary + ot + bonus - e.advances - e.penalties);
@@ -961,22 +954,33 @@
             document.getElementById('inPass').value = '123';
         }
 
-        function login() {
+        async function login() {
+            const btn = document.getElementById('btnDoLogin');
+            btn.disabled = true;
+            await seedInitialCloudEmployee();
+            await syncFromCloud();
+            btn.disabled = false;
+
             const u = document.getElementById('inUser').value.trim().toLowerCase();
             const p = document.getElementById('inPass').value.trim();
             const found = db.users.find(x => x.username.toLowerCase() === u && x.password === p);
-            if (!found) return alert("بيانات الدخول غير صحيحة");
+            if (!found) return alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور غير صحيحة" : "Invalid credentials");
 
             activeUser = found;
             document.getElementById('loginView').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             buildNav();
+
+            // تحديث تلقائي كل 8 ثوانٍ
+            if (syncInterval) clearInterval(syncInterval);
+            syncInterval = setInterval(syncFromCloud, 8000);
         }
 
         function logout() {
             if (orbitAnim) cancelAnimationFrame(orbitAnim);
             if (timerId) clearInterval(timerId);
             if (watchId) navigator.geolocation.clearWatch(watchId);
+            if (syncInterval) clearInterval(syncInterval);
             activeUser = null;
             document.getElementById('mainApp').style.display = 'none';
             document.getElementById('loginView').style.display = 'flex';
@@ -1045,7 +1049,7 @@
             }
         }
 
-        // ================= منطق الفلاتر الشاملة للأدمن =================
+        // ================= منطق الفلاتر والأدمن =================
         function populateFilterDropdowns() {
             const sel = document.getElementById('fltEmployee');
             const currentVal = sel.value;
@@ -1102,15 +1106,14 @@
             document.getElementById('kpiPending').innerText = pend;
             document.getElementById('kpiBreaches').innerText = breaches;
 
-            // أعمدة ساعات العمل والأوفرتايم
             const bars = document.getElementById('hoursBarsContainer');
             bars.innerHTML = '';
             emps.forEach(e => {
-                const hBase = Math.min(135, (e.regHours / 176) * 135);
+                const hBase = Math.min(135, ((e.regHours || 144) / 176) * 135);
                 const hOt = Math.min(45, e.otHours * 4);
                 bars.innerHTML += `
                     <div class="bar-item">
-                        <small style="font-size:10.5px; font-weight:800;">${e.regHours + e.otHours}h</small>
+                        <small style="font-size:10.5px; font-weight:800;">${(e.regHours || 144) + e.otHours}h</small>
                         <div class="bar-col-wrap">
                             <div class="seg-base" style="height:${hBase}px"></div>
                             <div class="seg-ot" style="height:${hOt}px"></div>
@@ -1119,7 +1122,6 @@
                     </div>`;
             });
 
-            // جدول الرواتب
             const pBody = document.getElementById('payrollBody');
             pBody.innerHTML = '';
             emps.forEach(e => {
@@ -1139,7 +1141,6 @@
                     </tr>`;
             });
 
-            // جدول الطلبات
             const rBody = document.getElementById('admReqTable');
             rBody.innerHTML = '';
             [...reqs].reverse().forEach(r => {
@@ -1152,10 +1153,8 @@
                 rBody.innerHTML += `<tr><td><strong>${r.empName}</strong></td><td>${r.type}</td><td>${r.date}</td><td>${r.reqQty}</td><td>${r.reason||'-'}</td><td>${st}</td><td>${act}</td></tr>`;
             });
 
-            // التقويم
             renderCalendar('admCalGrid', reqs);
 
-            // التقارير
             const repGeo = document.getElementById('repGeoBody');
             repGeo.innerHTML = '';
             [...logs].reverse().forEach(l => {
@@ -1169,7 +1168,6 @@
                 repBal.innerHTML += `<tr><td><strong>${e.name}</strong></td><td>${e.totalLeaves - e.usedLeaves} / ${e.totalLeaves} d</td><td>${e.otHours} hrs</td><td style="color:var(--accent-rose);font-weight:700;">${e.advances + e.penalties} EGP</td></tr>`;
             });
 
-            // إدارة الموظفين
             const sBody = document.getElementById('staffManageBody');
             sBody.innerHTML = '';
             emps.forEach(e => {
@@ -1194,13 +1192,11 @@
             document.getElementById('gLat').value = db.company.lat;
             document.getElementById('gLng').value = db.company.lng;
             document.getElementById('gRad').value = db.company.radius;
-            document.getElementById('sbUrl').value = localStorage.getItem('sb_url') || '';
-            document.getElementById('sbKey').value = localStorage.getItem('sb_key') || '';
 
             startConstellation(emps);
         }
 
-        // ================= كوكبة الموظفين 3D Orbital =================
+        // ================= كوكبة الموظفين 3D =================
         function startConstellation(emps) {
             if (orbitAnim) cancelAnimationFrame(orbitAnim);
             const canvas = document.getElementById('constellationCanvas');
@@ -1210,8 +1206,7 @@
 
             canvas.onmousemove = (ev) => {
                 const rect = canvas.getBoundingClientRect();
-                const mx = ev.clientX - rect.left;
-                const my = ev.clientY - rect.top;
+                const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
                 const tip = document.getElementById('nodeTip');
                 let hit = orbitNodes.find(n => Math.hypot(mx - n.x, my - n.y) < 18);
                 if (hit) {
@@ -1219,9 +1214,7 @@
                     tip.style.left = `${mx + 12}px`;
                     tip.style.top = `${my - 10}px`;
                     tip.innerHTML = `<strong>${hit.emp.name}</strong> (${hit.emp.dept})<br>${hit.emp.inZone ? 'In Zone' : 'Out of Zone!'}`;
-                } else {
-                    tip.style.display = 'none';
-                }
+                } else tip.style.display = 'none';
             };
 
             function draw() {
@@ -1287,18 +1280,15 @@
             draw();
         }
 
-        // ================= منطق الموظف =================
+        // ================= منطق الموظف السحابي =================
         function renderEmpDashboard() {
-            const emp = db.users.find(u => u.id === activeUser.id);
-            activeUser = emp;
-            const p = calcPay(emp);
-
+            const p = calcPay(activeUser);
             document.getElementById('empNetPay').innerText = `${p.net} EGP`;
-            document.getElementById('empNetSub').innerText = `${emp.baseSalary} + ${p.ot} OT + ${p.bonus} - ${emp.advances + emp.penalties}`;
-            document.getElementById('empLeavesLeft').innerText = `${emp.totalLeaves - emp.usedLeaves} d`;
-            document.getElementById('empLeavesSub').innerText = `${emp.usedLeaves} / ${emp.totalLeaves}`;
+            document.getElementById('empNetSub').innerText = `${activeUser.baseSalary} + ${p.ot} OT + ${p.bonus} - ${activeUser.advances + activeUser.penalties}`;
+            document.getElementById('empLeavesLeft').innerText = `${activeUser.totalLeaves - activeUser.usedLeaves} d`;
+            document.getElementById('empLeavesSub').innerText = `${activeUser.usedLeaves} / ${activeUser.totalLeaves}`;
             document.getElementById('empOtEarned').innerText = `${p.ot} EGP`;
-            document.getElementById('empOtSub').innerText = `${emp.otHours}h (${emp.otMultiplier}x)`;
+            document.getElementById('empOtSub').innerText = `${activeUser.otHours}h (${activeUser.otMultiplier}x)`;
 
             updateEmpClock();
             renderEmpReqs();
@@ -1308,12 +1298,14 @@
             if (timerId) clearInterval(timerId);
             const bIn = document.getElementById('btnIn');
             const bOut = document.getElementById('btnOut');
+            const startTs = parseInt(localStorage.getItem(`shift_ts_${activeUser.id}`));
 
-            if (activeUser.isCheckedIn && activeUser.checkInTs) {
+            if (activeUser.isCheckedIn) {
                 bIn.style.display = 'none';
                 bOut.style.display = 'inline-flex';
+                const baseTs = startTs || Date.now();
                 const tick = () => {
-                    const sec = Math.floor((Date.now() - activeUser.checkInTs) / 1000);
+                    const sec = Math.floor((Date.now() - baseTs) / 1000);
                     const h = String(Math.floor(sec / 3600)).padStart(2, '0');
                     const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
                     const s = String(sec % 60).padStart(2, '0');
@@ -1356,7 +1348,7 @@
             );
         }
 
-        function verifyFence(lat, lng) {
+        async function verifyFence(lat, lng) {
             const dist = haversine(lat, lng, db.company.lat, db.company.lng);
             const inside = dist <= db.company.radius;
             insideZone = inside;
@@ -1380,65 +1372,71 @@
                 bIn.disabled = true;
             }
 
-            // التتبع الصامت التلقائي في الخلفية
-            const emp = db.users.find(u => u.id === activeUser.id);
-            if (emp && emp.isCheckedIn) {
+            // التتبع الصامت التلقائي ورفعه إلى Supabase في الخلفية
+            if (activeUser.isCheckedIn) {
                 const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const today = new Date().toISOString().slice(0, 10);
-                if (!inside && emp.inZone) {
-                    emp.inZone = false;
-                    db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, dept: emp.dept, date: today, exitTime: t, returnTime: "ما زال بالخارج" });
-                    save();
-                } else if (inside && !emp.inZone) {
-                    emp.inZone = true;
-                    const open = [...db.silentLogs].reverse().find(l => l.empId === emp.id && l.returnTime === "ما زال بالخارج");
-                    if (open) open.returnTime = t;
-                    save();
+
+                if (!inside && activeUser.inZone) {
+                    activeUser.inZone = false;
+                    await sb.from('hr_employees').update({ in_zone: false }).eq('id', activeUser.id);
+                    await sb.from('hr_silent_logs').insert([{
+                        emp_id: activeUser.id, emp_name: activeUser.name, dept: activeUser.dept,
+                        log_date: today, exit_time: t, return_time: "ما زال بالخارج"
+                    }]);
+                } else if (inside && !activeUser.inZone) {
+                    activeUser.inZone = true;
+                    await sb.from('hr_employees').update({ in_zone: true }).eq('id', activeUser.id);
+                    const { data: openLogs } = await sb.from('hr_silent_logs')
+                        .select('*').eq('emp_id', activeUser.id).eq('return_time', 'ما زال بالخارج').order('id', { ascending: false }).limit(1);
+                    if (openLogs && openLogs.length > 0) {
+                        await sb.from('hr_silent_logs').update({ return_time: t }).eq('id', openLogs[0].id);
+                    }
                 }
             }
         }
 
-        function empCheckIn() {
+        async function empCheckIn() {
             if (!insideZone) return;
-            const emp = db.users.find(u => u.id === activeUser.id);
-            emp.isCheckedIn = true;
-            emp.checkInTs = Date.now();
-            emp.inZone = true;
-            activeUser = emp;
-            save();
+            activeUser.isCheckedIn = true;
+            activeUser.inZone = true;
+            localStorage.setItem(`shift_ts_${activeUser.id}`, Date.now().toString());
+            await sb.from('hr_employees').update({ is_checked_in: true, in_zone: true }).eq('id', activeUser.id);
             updateEmpClock();
         }
 
-        function empCheckOut() {
-            const emp = db.users.find(u => u.id === activeUser.id);
-            if (emp.checkInTs) {
-                const hrs = (Date.now() - emp.checkInTs) / 3600000;
-                emp.regHours += Math.min(8, Math.round(hrs));
-                if (hrs > 9) emp.otHours = parseFloat((emp.otHours + (hrs - 9)).toFixed(2));
+        async function empCheckOut() {
+            const startTs = parseInt(localStorage.getItem(`shift_ts_${activeUser.id}`));
+            let newOt = activeUser.otHours;
+            if (startTs) {
+                const hrs = (Date.now() - startTs) / 3600000;
+                if (hrs > 9) newOt = parseFloat((activeUser.otHours + (hrs - 9)).toFixed(2));
             }
-            emp.isCheckedIn = false;
-            emp.checkInTs = null;
-            activeUser = emp;
-            save();
+            localStorage.removeItem(`shift_ts_${activeUser.id}`);
+            activeUser.isCheckedIn = false;
+            activeUser.otHours = newOt;
+
+            await sb.from('hr_employees').update({ is_checked_in: false, ot_hours: newOt }).eq('id', activeUser.id);
             renderEmpDashboard();
             refreshGps();
         }
 
-        function submitReq() {
+        async function submitReq() {
             const type = document.getElementById('rType').value;
             const date = document.getElementById('rDate').value;
             const qty = parseFloat(document.getElementById('rQty').value);
             const reason = document.getElementById('rNote').value.trim();
-            if (!date || isNaN(qty) || qty <= 0) return alert("يرجى إدخال التاريخ والكمية");
+            if (!date || isNaN(qty) || qty <= 0) return alert(curLang === 'ar' ? "يرجى إدخال التاريخ والكمية" : "Enter date and quantity");
 
-            db.requests.push({
-                id: Date.now(), empId: activeUser.id, empName: activeUser.name, dept: activeUser.dept,
-                type, date, reqQty: qty, appQty: null, reason, status: "PENDING"
-            });
+            await sb.from('hr_requests').insert([{
+                emp_id: activeUser.id, emp_name: activeUser.name, dept: activeUser.dept,
+                type, req_date: date, req_qty: qty, reason, status: 'PENDING'
+            }]);
+
             document.getElementById('rQty').value = '';
             document.getElementById('rNote').value = '';
-            save();
-            renderEmpReqs();
+            await syncFromCloud();
+            alert(curLang === 'ar' ? "تم إرسال الطلب للإدارة بنجاح" : "Request sent successfully");
         }
 
         function renderEmpReqs() {
@@ -1455,7 +1453,7 @@
             });
         }
 
-        // ================= إجراءات الأدمن =================
+        // ================= إجراءات الأدمن السحابية =================
         function openApprove(id) {
             const r = db.requests.find(x => x.id === id);
             if (!r) return;
@@ -1465,27 +1463,28 @@
             document.getElementById('appModal').style.display = 'flex';
         }
 
-        function confirmApprove() {
+        async function confirmApprove() {
             const r = db.requests.find(x => x.id === approveReqId);
             const val = parseFloat(document.getElementById('appQty').value);
             if (!r || isNaN(val) || val <= 0) return;
-            r.status = 'APPROVED';
-            r.appQty = val;
+
+            await sb.from('hr_requests').update({ status: 'APPROVED', app_qty: val }).eq('id', r.id);
 
             const e = db.users.find(u => u.id === r.empId);
             if (e) {
-                if (r.type.includes('سلفة')) e.advances += val;
-                else if (r.type.includes('إجازة')) e.usedLeaves += val;
-                else if (r.type.includes('أوفرتايم')) e.otHours += val;
+                if (r.type.includes('سلفة')) await sb.from('hr_employees').update({ advances: e.advances + val }).eq('id', e.id);
+                else if (r.type.includes('إجازة')) await sb.from('hr_employees').update({ used_leaves: e.usedLeaves + val }).eq('id', e.id);
+                else if (r.type.includes('أوفرتايم')) await sb.from('hr_employees').update({ ot_hours: e.otHours + val }).eq('id', e.id);
             }
             closeModals();
-            save();
+            await syncFromCloud();
             buildNav();
         }
 
-        function rejectReq(id) {
-            const r = db.requests.find(x => x.id === id);
-            if (r) { r.status = 'REJECTED'; save(); buildNav(); }
+        async function rejectReq(id) {
+            await sb.from('hr_requests').update({ status: 'REJECTED' }).eq('id', id);
+            await syncFromCloud();
+            buildNav();
         }
 
         function openPenaltyModal() {
@@ -1508,19 +1507,18 @@
             db.users.filter(u => u.role === 'employee').forEach(e => sel.innerHTML += `<option value="${e.id}">${e.name}</option>`);
         }
 
-        function submitFinAction() {
+        async function submitFinAction() {
             const id = parseInt(document.getElementById('finEmp').value);
             const amt = parseFloat(document.getElementById('finAmt').value);
             if (isNaN(amt) || amt <= 0) return;
             const e = db.users.find(u => u.id === id);
             if (e) {
-                if (finModalMode === 'PENALTY') e.penalties += amt;
-                else e.bonuses = (e.bonuses || 0) + amt;
+                if (finModalMode === 'PENALTY') await sb.from('hr_employees').update({ penalties: e.penalties + amt }).eq('id', e.id);
+                else await sb.from('hr_employees').update({ bonuses: (e.bonuses || 0) + amt }).eq('id', e.id);
             }
             document.getElementById('finAmt').value = '';
             closeModals();
-            save();
-            applyAdminFilters();
+            await syncFromCloud();
         }
 
         function openSlip(id) {
@@ -1546,7 +1544,7 @@
 
         function closeModals() { document.querySelectorAll('.modal-mask').forEach(m => m.style.display = 'none'); }
 
-        function createStaff() {
+        async function createStaff() {
             const name = document.getElementById('nName').value.trim();
             const username = document.getElementById('nUser').value.trim();
             const password = document.getElementById('nPass').value.trim();
@@ -1557,28 +1555,30 @@
             const phone = document.getElementById('nPhone').value.trim() || "201000000000";
             if (!name || !username || !password) return alert("أكمل بيانات الموظف");
 
-            db.users.push({
-                id: Date.now(), name, username, password, dept, role: "employee",
-                baseSalary, totalLeaves, usedLeaves: 0, otMultiplier, otHours: 0, regHours: 0,
-                bonuses: 0, advances: 0, penalties: 0, phone, email: "emp@aura.io",
-                isCheckedIn: false, checkInTs: null, inZone: true
-            });
-            save();
-            populateFilterDropdowns();
-            applyAdminFilters();
+            const { error } = await sb.from('hr_employees').insert([{
+                name, username, password, dept, role: 'employee',
+                base_salary: baseSalary, total_leaves: totalLeaves, used_leaves: 0,
+                ot_multiplier: otMultiplier, ot_hours: 0, bonuses: 0, advances: 0, penalties: 0,
+                phone, is_checked_in: false, in_zone: true
+            }]);
+
+            if (error) return alert("خطأ أثناء الحفظ: " + error.message);
+            document.getElementById('nName').value = '';
+            document.getElementById('nUser').value = '';
+            document.getElementById('nPass').value = '';
+            await syncFromCloud();
+            alert("تم حفظ الموظف في السحابة بنجاح!");
         }
 
-        function setOtRate(id, val) {
-            const e = db.users.find(u => u.id === id);
-            if (e) { e.otMultiplier = parseFloat(val); save(); applyAdminFilters(); }
+        async function setOtRate(id, val) {
+            await sb.from('hr_employees').update({ ot_multiplier: parseFloat(val) }).eq('id', id);
+            await syncFromCloud();
         }
 
-        function delStaff(id) {
-            if (confirm("Delete staff?")) {
-                db.users = db.users.filter(u => u.id !== id);
-                save();
-                populateFilterDropdowns();
-                applyAdminFilters();
+        async function delStaff(id) {
+            if (confirm("حذف الموظف نهائياً من قاعدة البيانات؟")) {
+                await sb.from('hr_employees').delete().eq('id', id);
+                await syncFromCloud();
             }
         }
 
@@ -1587,7 +1587,7 @@
             navigator.geolocation.getCurrentPosition(pos => {
                 document.getElementById('gLat').value = pos.coords.latitude.toFixed(6);
                 document.getElementById('gLng').value = pos.coords.longitude.toFixed(6);
-                alert("Location Captured!");
+                alert("تم التقاط موقعك الحالي!");
             });
         }
 
@@ -1596,24 +1596,9 @@
             db.company.lat = parseFloat(document.getElementById('gLat').value);
             db.company.lng = parseFloat(document.getElementById('gLng').value);
             db.company.radius = parseInt(document.getElementById('gRad').value) || 150;
-            save();
+            localStorage.setItem('aura_company_cfg', JSON.stringify(db.company));
             applyAdminFilters();
-        }
-
-        function simulateBreach() {
-            const emp = db.users.find(u => u.id === 3) || db.users.find(u => u.role === 'employee');
-            if (!emp) return;
-            emp.isCheckedIn = true;
-            emp.inZone = !emp.inZone;
-            const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            const today = new Date().toISOString().slice(0, 10);
-            if (!emp.inZone) db.silentLogs.push({ id: Date.now(), empId: emp.id, empName: emp.name, dept: emp.dept, date: today, exitTime: t, returnTime: "ما زال بالخارج" });
-            else {
-                const open = [...db.silentLogs].reverse().find(l => l.empId === emp.id && l.returnTime === "ما زال بالخارج");
-                if (open) open.returnTime = t;
-            }
-            save();
-            applyAdminFilters();
+            alert("تم حفظ إعدادات النطاق الجغرافي");
         }
 
         function renderCalendar(gridId, reqs) {
@@ -1653,7 +1638,6 @@
             a.click();
         }
 
-        initSupabase();
         applyLang();
     </script>
 </body>
