@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AuraOS HR | Cloud Liquid Glass Workforce</title>
+    <title>HR Solutions  | Cloud Liquid Glass Workforce</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -122,16 +122,6 @@
         .btn-primary-glow { background: linear-gradient(135deg, rgba(16,185,129,0.85), rgba(5,150,105,0.9)); }
         .btn-blue-glow { background: linear-gradient(135deg, rgba(56,189,248,0.85), rgba(37,99,235,0.9)); }
         .btn-rose-glow { background: linear-gradient(135deg, rgba(251,113,133,0.85), rgba(225,29,72,0.9)); }
-
-        .demo-row {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-            margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12);
-        }
-        .demo-tile {
-            padding: 10px; border-radius: 14px; background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.12); cursor: pointer; font-size: 12px;
-        }
-        .demo-tile:hover { border-color: var(--accent-cyan); }
 
         /* ================= هيكل التطبيق ================= */
         #mainApp { display: none; min-height: 100vh; }
@@ -301,32 +291,29 @@
 
         <div class="glass login-panel">
             <div class="vision-icon"><i class="fa-solid fa-atom"></i></div>
-            <h1 style="font-size: 25px; font-weight: 900; margin-bottom: 4px;">AuraOS HR</h1>
+            <h1 style="font-size: 25px; font-weight: 900; margin-bottom: 4px;">HR Solutions </h1>
             <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;" data-i18n="loginSub">نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي</p>
 
             <div class="field-box">
+                <label data-i18n="roleSelectLbl">نوع الحساب</label>
+                <select id="loginRoleSel" class="g-select">
+                    <option value="owner" data-i18n="roleOwnerOpt">الإدارة / الأونر (Admin)</option>
+                    <option value="employee" data-i18n="roleEmpOpt">بوابة الموظف (Employee)</option>
+                </select>
+            </div>
+
+            <div class="field-box">
                 <label data-i18n="userLbl">اسم المستخدم</label>
-                <input type="text" id="inUser" class="g-input" placeholder="admin / emp">
+                <input type="text" id="inUser" class="g-input" placeholder="samy">
             </div>
             <div class="field-box">
                 <label data-i18n="passLbl">كلمة المرور</label>
-                <input type="password" id="inPass" class="g-input" placeholder="123">
+                <input type="password" id="inPass" class="g-input" placeholder="•••••">
             </div>
 
-            <button id="btnDoLogin" class="btn-glass btn-primary-glow" style="width: 100%; padding: 14px; font-size: 15px;" onclick="login()">
+            <button id="btnDoLogin" class="btn-glass btn-primary-glow" style="width: 100%; padding: 14px; font-size: 15px; margin-top: 6px;" onclick="login()">
                 <span data-i18n="signIn">تسجيل الدخول</span>
             </button>
-
-            <div class="demo-row">
-                <div class="demo-tile" onclick="fillDemo('admin')">
-                    <strong style="color: var(--accent-cyan); display: block;" data-i18n="ownerTile">الأونر (Admin)</strong>
-                    <span>admin / 123</span>
-                </div>
-                <div class="demo-tile" onclick="fillDemo('emp')">
-                    <strong style="color: var(--accent-emerald); display: block;" data-i18n="empTile">موظف (Employee)</strong>
-                    <span>emp / 123</span>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -335,7 +322,7 @@
         <div class="app-grid">
             <aside class="sidebar">
                 <div class="profile-chip">
-                    <div class="avatar-circle" id="sideAvatar">A</div>
+                    <div class="avatar-circle" id="sideAvatar">S</div>
                     <div style="overflow: hidden;">
                         <div style="font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="sideName">User</div>
                         <small style="color: var(--accent-cyan); font-weight: 700;" id="sideRole">Role</small>
@@ -737,8 +724,9 @@
         const I18N = {
             ar: {
                 loginSub: "نظام إدارة الموارد البشرية، الرواتب، والتتبع الجغرافي الذكي",
+                roleSelectLbl: "نوع الحساب", roleOwnerOpt: "الإدارة / الأونر (Admin)", roleEmpOpt: "بوابة الموظف (Employee)",
                 userLbl: "اسم المستخدم", passLbl: "كلمة المرور", signIn: "تسجيل الدخول",
-                ownerTile: "الأونر (Admin)", empTile: "موظف (Employee)", logout: "تسجيل خروج",
+                logout: "تسجيل خروج",
                 navOverview: "لوحة القيادة", navPayroll: "الرواتب و Payslip", navRequests: "الطلبات والتقويم",
                 navReports: "التقارير التحليلية", navSettings: "الموظفين والإعدادات",
                 navEmpHome: "الحضور والرصيد", navEmpReq: "طلباتي",
@@ -766,8 +754,9 @@
             },
             en: {
                 loginSub: "Cloud Liquid Glass HR, Payroll & Geofence Intelligence",
+                roleSelectLbl: "Account Type", roleOwnerOpt: "Owner / Admin", roleEmpOpt: "Employee Portal",
                 userLbl: "Username", passLbl: "Password", signIn: "Sign In",
-                ownerTile: "Owner (Admin)", empTile: "Employee", logout: "Sign Out",
+                logout: "Sign Out",
                 navOverview: "Command Center", navPayroll: "Payroll & Payslip", navRequests: "Requests & Calendar",
                 navReports: "Analytics Reports", navSettings: "Team & Settings",
                 navEmpHome: "Attendance & Pay", navEmpReq: "My Requests",
@@ -815,11 +804,11 @@
         }
 
         // ================= حالة النظام السحابية =================
+        const OWNER_ACCOUNT = { id: 1, username: "samy", password: "12345", name: "Samy (Owner)", role: "owner" };
+
         let db = {
             company: JSON.parse(localStorage.getItem('aura_company_cfg')) || { name: "AuraOS Corp", lat: 30.0444, lng: 31.2357, radius: 150 },
-            users: [
-                { id: 1, username: "admin", password: "123", name: "المدير العام (Owner)", role: "owner" }
-            ],
+            users: [OWNER_ACCOUNT],
             requests: [],
             silentLogs: []
         };
@@ -834,17 +823,17 @@
         let approveReqId = null;
         let finModalMode = 'PENALTY';
 
-        // تهيئة حساب موظف افتراضي في Supabase إذا كانت قاعدة البيانات فارغة
-        async function seedInitialCloudEmployee() {
-            const { data } = await sb.from('hr_employees').select('*');
+        // التأكد من وجود حساب الموظف samy / 12345 في Supabase
+        async function ensureDefaultEmployee() {
+            const { data } = await sb.from('hr_employees').select('*').eq('username', 'samy');
             if (!data || data.length === 0) {
                 await sb.from('hr_employees').insert([{
-                    name: "أحمد طارق",
-                    username: "emp",
-                    password: "123",
-                    dept: "Sales",
+                    name: "Samy",
+                    username: "samy",
+                    password: "12345",
+                    dept: "Operations",
                     role: "employee",
-                    base_salary: 9600,
+                    base_salary: 8000,
                     total_leaves: 21,
                     used_leaves: 0,
                     ot_multiplier: 1.5,
@@ -875,7 +864,7 @@
                         username: e.username,
                         password: e.password,
                         dept: e.dept || 'Sales',
-                        role: e.role || 'employee',
+                        role: 'employee',
                         baseSalary: Number(e.base_salary) || 8000,
                         totalLeaves: Number(e.total_leaves) || 21,
                         usedLeaves: Number(e.used_leaves) || 0,
@@ -890,10 +879,7 @@
                         inZone: e.in_zone !== false,
                         regHours: 144
                     }));
-                    db.users = [
-                        { id: 1, username: "admin", password: "123", name: "المدير العام (Owner)", role: "owner" },
-                        ...cloudEmps
-                    ];
+                    db.users = [OWNER_ACCOUNT, ...cloudEmps];
                 }
 
                 if (reqRes.data) {
@@ -928,7 +914,7 @@
                         populateFilterDropdowns();
                         applyAdminFilters();
                     } else {
-                        const updatedMe = db.users.find(u => u.id === activeUser.id);
+                        const updatedMe = db.users.find(u => u.id === activeUser.id && u.role === 'employee');
                         if (updatedMe) {
                             activeUser = updatedMe;
                             renderEmpDashboard();
@@ -949,29 +935,25 @@
         }
 
         // ================= الدخول والخروج =================
-        function fillDemo(u) {
-            document.getElementById('inUser').value = u;
-            document.getElementById('inPass').value = '123';
-        }
-
         async function login() {
             const btn = document.getElementById('btnDoLogin');
             btn.disabled = true;
-            await seedInitialCloudEmployee();
+            await ensureDefaultEmployee();
             await syncFromCloud();
             btn.disabled = false;
 
+            const selectedRole = document.getElementById('loginRoleSel').value;
             const u = document.getElementById('inUser').value.trim().toLowerCase();
             const p = document.getElementById('inPass').value.trim();
-            const found = db.users.find(x => x.username.toLowerCase() === u && x.password === p);
-            if (!found) return alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور غير صحيحة" : "Invalid credentials");
+
+            const found = db.users.find(x => x.role === selectedRole && x.username.toLowerCase() === u && x.password === p);
+            if (!found) return alert(curLang === 'ar' ? "اسم المستخدم أو كلمة المرور أو نوع الحساب غير صحيح" : "Invalid credentials or account role");
 
             activeUser = found;
             document.getElementById('loginView').style.display = 'none';
             document.getElementById('mainApp').style.display = 'block';
             buildNav();
 
-            // تحديث تلقائي كل 8 ثوانٍ
             if (syncInterval) clearInterval(syncInterval);
             syncInterval = setInterval(syncFromCloud, 8000);
         }
@@ -987,7 +969,7 @@
         }
 
         function buildNav() {
-            document.getElementById('sideAvatar').innerText = activeUser.name.charAt(0);
+            document.getElementById('sideAvatar').innerText = activeUser.name.charAt(0).toUpperCase();
             document.getElementById('sideName').innerText = activeUser.name;
             document.getElementById('companySub').innerText = `${db.company.name} • Shift 9h (8h Work + 1h Break)`;
 
@@ -1265,7 +1247,7 @@
 
                     ctx.fillStyle = '#fff';
                     ctx.font = 'bold 11px sans-serif';
-                    ctx.fillText(emp.name.charAt(0), nx, ny + 4);
+                    ctx.fillText(emp.name.charAt(0).toUpperCase(), nx, ny + 4);
 
                     ctx.fillStyle = '#e2e8f0';
                     ctx.font = '10.5px sans-serif';
@@ -1372,7 +1354,6 @@
                 bIn.disabled = true;
             }
 
-            // التتبع الصامت التلقائي ورفعه إلى Supabase في الخلفية
             if (activeUser.isCheckedIn) {
                 const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const today = new Date().toISOString().slice(0, 10);
